@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""AIRCALL Aircon static site generator.
+"""AIRCALL Aircon static site generator (v5).
 Reads ../site-config.json + ../content/*.json and writes ../dist/.
 Run: python3 src/build.py
+All copy is original; photos are licensed stock (see IMAGE-CREDITS.md);
+service icons are original inline SVG drawn for this project.
 """
 import json, os, re, shutil, html
 from urllib.parse import quote
@@ -13,12 +15,87 @@ SERV = json.load(open(os.path.join(ROOT, "content/services.json"), encoding="utf
 ART = json.load(open(os.path.join(ROOT, "content/articles.json"), encoding="utf-8"))
 LOC = json.load(open(os.path.join(ROOT, "content/locations-policies.json"), encoding="utf-8"))
 IMAGES = {m["file"]: m for m in json.load(open(os.path.join(ROOT, "content/images.json"), encoding="utf-8"))}
+PR = CFG["pricing"]
+LEDGE_WASH = "$%s" % PR["ledge_wash_per_unit"]
+
+NAME = CFG["business_name"]
+DOMAIN = CFG["domain"]
+EMAIL = CFG["email"]
+PAGES = []
+
+def esc(s):
+    return html.escape(str(s).replace("{ledge_wash}", LEDGE_WASH), quote=True)
+def is_todo(v): return (not v) or str(v).strip().upper().startswith("TODO")
 
 def img(file, cls="photo", eager=False):
     m = IMAGES[file]
     return ('<img class="%s" src="/assets/images/%s" alt="%s" width="1200" height="800" '
             'loading="%s" decoding="async">') % (cls, file, esc(m["alt"]), "eager" if eager else "lazy")
 
+WA_NUM = CFG.get("whatsapp_number_e164", "")
+WA_OK = bool(re.fullmatch(r"\d{8,15}", str(WA_NUM).strip()))
+def wa_link():
+    if WA_OK:
+        return "https://wa.me/%s?text=%s" % (WA_NUM.strip(), quote(CFG["whatsapp_prefilled_message"]))
+    return "/contact/"  # TODO: set whatsapp_number_e164 in site-config.json, then rebuild
+
+PHONE = CFG.get("phone_display", "")
+PHONE_OK = not is_todo(PHONE)
+def tel_link():
+    digits = re.sub(r"\D", "", str(PHONE))
+    if digits and not digits.startswith("65"): digits = "65" + digits
+    return "tel:+" + digits
+
+WA_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+ '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>')
+
+def logo_svg(light=False):
+    """Compact one-line wordmark (~150x28 rendered, small in header)."""
+    word = "#ffffff" if light else "#111111"
+    return ('<svg height="28" viewBox="0 0 196 32" role="img" aria-label="%s logo">'
+      '<circle cx="15" cy="16" r="13" fill="#0a6dbe"/>'
+      '<g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">'
+      '<path d="M15 7v18M7.2 11.5l15.6 9M22.8 11.5l-15.6 9"/></g>'
+      '<circle cx="15" cy="16" r="2.6" fill="#bfe6f7"/>'
+      '<text x="35" y="21" font-family="Inter,Arial,sans-serif" font-size="16.5" font-weight="800" fill="%s">AIRCALL</text>'
+      '<text x="112" y="21" font-family="Inter,Arial,sans-serif" font-size="16.5" font-weight="600" fill="#0a6dbe">AIRCON</text></svg>') % (NAME, word)
+
+# ---- original line icons (drawn for this project) ----
+_B = "#0a6dbe"
+ICONS = {
+ "snow": '<g stroke="%s" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 5v38M7.5 14.5l33 19M40.5 14.5l-33 19"/><path d="M24 5l-5 6M24 5l5 6M24 43l-5-6M24 43l5-6"/></g>' % _B,
+ "drop": '<path d="M24 4c7.5 10.5 13.5 17.5 13.5 25a13.5 13.5 0 1 1-27 0C10.5 21.5 16.5 14.5 24 4z" fill="none" stroke="%s" stroke-width="2.6"/><path d="M17.5 29a6.5 6.5 0 0 0 5 7" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (_B, _B),
+ "shield": '<path d="M24 3.5l16.5 6v12.5c0 10.5-7.2 18.8-16.5 22.5C14.7 40.8 7.5 32.5 7.5 22V9.5z" fill="none" stroke="%s" stroke-width="2.6"/><path d="M15.5 24l6 6 11-12" fill="none" stroke="%s" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' % (_B, _B),
+ "clock": '<circle cx="24" cy="24" r="18.5" fill="none" stroke="%s" stroke-width="2.6"/><path d="M24 13.5V24l8 5" fill="none" stroke="%s" stroke-width="2.8" stroke-linecap="round"/>' % (_B, _B),
+ "tag": '<path d="M6 6h17.5L42 24.5 24.5 42 6 23.5z" fill="none" stroke="%s" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15" cy="15" r="3.2" fill="%s"/>' % (_B, _B),
+ "home": '<path d="M5.5 24L24 7.5 42.5 24M11.5 20.5V41h25V20.5" fill="none" stroke="%s" stroke-width="2.6" stroke-linejoin="round"/><path d="M19.5 41V31h9v10" fill="none" stroke="%s" stroke-width="2.4"/>' % (_B, _B),
+ "tool": '<path d="M30.5 5.5a10.5 10.5 0 0 0-9.6 15.4L6.6 35.2a5.2 5.2 0 0 0 7.3 7.3l14.3-14.3A10.5 10.5 0 0 0 43.5 18l-8.3 8.3-7.4-2-2-7.4z" fill="none" stroke="%s" stroke-width="2.5" stroke-linejoin="round"/>' % _B,
+ "gauge": '<path d="M7 37a19 19 0 1 1 34 0" fill="none" stroke="%s" stroke-width="2.6"/><path d="M24 35L35 17" stroke="%s" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="35" r="3.4" fill="%s"/><path d="M10 29h4M38 29h-4M24 12v4" stroke="%s" stroke-width="2.2" stroke-linecap="round"/>' % (_B, _B, _B, _B),
+ "net": '<rect x="6.5" y="6.5" width="35" height="35" rx="3" fill="none" stroke="%s" stroke-width="2.6"/><path d="M6.5 18h35M6.5 30h35M18 6.5v35M30 6.5v35" stroke="%s" stroke-width="1.8"/>' % (_B, _B),
+ "wind": '<path d="M5 17h25a7.5 7.5 0 1 0-7.5-7.5M3.5 27h33a7.5 7.5 0 1 1-7.5 7.5M6 37h14" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % _B,
+ "spark": '<path d="M24 3.5l4.2 15.3L43.5 23l-15.3 4.2L24 42.5l-4.2-15.3L4.5 23l15.3-4.2z" fill="none" stroke="%s" stroke-width="2.5" stroke-linejoin="round"/>' % _B,
+ "install": '<rect x="4.5" y="11" width="39" height="18" rx="4" fill="none" stroke="%s" stroke-width="2.6"/><path d="M10 23h28M10 36.5c3.2 3.2 7.3 3.2 10.5 0M26 36.5c3.2 3.2 7.3 3.2 10.5 0" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (_B, _B),
+ "fan": '<circle cx="24" cy="24" r="19" fill="none" stroke="%s" stroke-width="2.6"/><path d="M24 24c0-6 2-11 7-13 1 6-1 11-7 13zm0 0c5.5 2.5 11 2.5 15-1-4.5-4-10.5-3.5-15 1zm0 0c-5.5 2.5-8.5 7-8.5 12.5C21 36 24 30.5 24 24z" fill="none" stroke="%s" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="%s"/>' % (_B, _B, _B),
+ "wash": '<path d="M8 40h32M12 40V22l12-9 12 9v18" fill="none" stroke="%s" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 27c2.5-2.5 5-2.5 7 0s4.5 2.5 7 0M17 33c2.5-2.5 5-2.5 7 0s4.5 2.5 7 0" fill="none" stroke="%s" stroke-width="2.3" stroke-linecap="round"/>' % (_B, _B),
+ "pin": '<path d="M24 43S10 31.5 10 19.5a14 14 0 1 1 28 0C38 31.5 24 43 24 43z" fill="none" stroke="%s" stroke-width="2.6"/><circle cx="24" cy="19.5" r="5" fill="none" stroke="%s" stroke-width="2.4"/>' % (_B, _B),
+ "train": '<rect x="11" y="5" width="26" height="27" rx="6" fill="none" stroke="%s" stroke-width="2.6"/><path d="M11 20h26M17 38l-4 6M31 38l4 6" stroke="%s" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="26.5" r="2" fill="%s"/><circle cx="30" cy="26.5" r="2" fill="%s"/>' % (_B, _B, _B, _B),
+}
+def icon(name, size=40):
+    return '<svg width="%d" height="%d" viewBox="0 0 48 48" aria-hidden="true">%s</svg>' % (size, size, ICONS.get(name, ICONS["snow"]))
+
+SERVICE_ICON = {
+ "aircon-ledge-netting": "net",
+ "ledge-wash": "wash",
+ "aircon-general-servicing-singapore": "snow",
+ "aircon-chemical-wash-singapore": "drop",
+ "aircon-chemical-overhaul-singapore": "spark",
+ "aircon-steam-boost-chemical-treatment-singapore": "wind",
+ "aircon-gas-top-up-singapore": "gauge",
+ "aircon-compressor-wash-singapore": "fan",
+ "aircon-installation-singapore": "install",
+ "aircon-pressure-test-singapore": "gauge",
+ "aircon-troubleshooting-repair-singapore": "tool",
+}
 SERVICE_IMAGES = {
  "aircon-general-servicing-singapore": "tech-indoors.webp",
  "aircon-chemical-wash-singapore": "tech-closeup.webp",
@@ -33,132 +110,46 @@ SERVICE_IMAGES = {
  "ledge-wash": "outdoor-sky.webp",
 }
 CATEGORY_IMAGES = {
- "Ledge Netting": "pigeons-balcony.webp",
+ "Bird Control": "pigeons-balcony.webp",
  "Aircon Ledge": "outdoor-sky.webp",
- "Bird Control": "pigeon-closeup.webp",
- "Bird Control Singapore": "pigeons-roof.webp",
  "Aircon Repair Singapore": "tech-gauges.webp",
  "Aircon Servicing": "tech-indoors.webp",
  "Aircon Tips & Maintenance": "wall-ac-room.webp",
  "Buying Guides": "living-room.webp",
- "AIRCALL News": "family-couch.webp",
 }
 def article_image(a):
     return CATEGORY_IMAGES.get(a["category"], "wall-ac-room.webp")
 
-NAME = CFG["business_name"]
-DOMAIN = CFG["domain"]
-EMAIL = CFG["email"]
-PAGES = []  # (url_path, title) for sitemap
-
-def esc(s): return html.escape(str(s), quote=True)
-def is_todo(v): return (not v) or str(v).strip().upper().startswith("TODO")
-
-WA_NUM = CFG.get("whatsapp_number_e164", "")
-WA_OK = bool(re.fullmatch(r"\d{8,15}", str(WA_NUM).strip()))
-def wa_link():
-    if WA_OK:
-        return "https://wa.me/%s?text=%s" % (WA_NUM.strip(), quote(CFG["whatsapp_prefilled_message"]))
-    return "/contact/"  # TODO: set whatsapp_number_e164 in site-config.json, then rebuild
-
-WA_ICON = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
- '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>')
-
-def logo_svg(h=44, light=False):
-    word = "#ffffff" if light else "#0a2a4d"
-    disc = "#ffffff" if light else "#0a2a4d"
-    hub = "#0a2a4d" if light else "#ffffff"
-    return ('<svg height="%d" viewBox="0 0 210 48" role="img" aria-label="%s logo">'
-      '<circle cx="24" cy="24" r="21" fill="%s"/>'
-      '<g stroke="#35c4e8" stroke-width="3.4" stroke-linecap="round">'
-      '<path d="M24 10v28M12 17l24 14M36 17L12 31"/></g>'
-      '<circle cx="24" cy="24" r="4" fill="%s"/>'
-      '<text x="54" y="25" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="800" fill="%s">AIRCALL</text>'
-      '<text x="55" y="41" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.5" fill="#0aa6c2">AIRCON</text></svg>') % (h, NAME, disc, hub, word)
-
-ICONS = {
- "snow": '<path d="M24 6v36M8 15l32 18M40 15L8 33" stroke="#0aa6c2" stroke-width="3.4" stroke-linecap="round" fill="none"/>',
- "drop": '<path d="M24 5c7 10 13 16.5 13 24a13 13 0 1 1-26 0c0-7.5 6-14 13-24z" fill="none" stroke="#0aa6c2" stroke-width="3.2"/>',
- "shield": '<path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="none" stroke="#0aa6c2" stroke-width="3.2"/><path d="M16 24l6 6 11-12" fill="none" stroke="#22b85c" stroke-width="3.4" stroke-linecap="round"/>',
- "clock": '<circle cx="24" cy="24" r="18" fill="none" stroke="#0aa6c2" stroke-width="3.2"/><path d="M24 14v10l8 5" fill="none" stroke="#0a2a4d" stroke-width="3.4" stroke-linecap="round"/>',
- "tag": '<path d="M6 6h18l18 18-18 18L6 24z" fill="none" stroke="#0aa6c2" stroke-width="3.2"/><circle cx="15" cy="15" r="3.4" fill="#22b85c"/>',
- "home": '<path d="M6 24L24 8l18 16M12 21v19h24V21" fill="none" stroke="#0aa6c2" stroke-width="3.2" stroke-linejoin="round"/>',
- "tool": '<path d="M30 6a10 10 0 0 0-9 15L7 35a5 5 0 0 0 7 7l14-14a10 10 0 0 0 15-9l-8 8-7-2-2-7z" fill="none" stroke="#0aa6c2" stroke-width="3" stroke-linejoin="round"/>',
- "gauge": '<path d="M8 36a18 18 0 1 1 32 0" fill="none" stroke="#0aa6c2" stroke-width="3.2"/><path d="M24 34L34 18" stroke="#0a2a4d" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="34" r="3.4" fill="#22b85c"/>',
- "net": '<rect x="7" y="7" width="34" height="34" rx="4" fill="none" stroke="#0aa6c2" stroke-width="3"/><path d="M7 18h34M7 30h34M18 7v34M30 7v34" stroke="#0aa6c2" stroke-width="2"/>',
- "wind": '<path d="M6 18h24a7 7 0 1 0-7-7M4 27h32a7 7 0 1 1-7 7" fill="none" stroke="#0aa6c2" stroke-width="3.2" stroke-linecap="round"/>',
- "spark": '<path d="M24 4l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="none" stroke="#0aa6c2" stroke-width="3" stroke-linejoin="round"/>',
- "install": '<rect x="5" y="12" width="38" height="17" rx="4" fill="none" stroke="#0aa6c2" stroke-width="3.2"/><path d="M11 36c3 3 7 3 10 0M24 36c3 3 7 3 10 0" fill="none" stroke="#22b85c" stroke-width="3" stroke-linecap="round"/>',
-}
-def icon(name, size=34):
-    return '<svg width="%d" height="%d" viewBox="0 0 48 48" aria-hidden="true">%s</svg>' % (size, size, ICONS.get(name, ICONS["snow"]))
-
-SERVICE_ICONS = ["snow","drop","spark","wind","gauge","install","install","gauge","tool"]
-
-def hero_art():
-    return '''<svg viewBox="0 0 520 360" role="img" aria-label="Illustration of a wall-mounted aircon cooling a living room" style="width:100%;height:auto;display:block">
-<rect x="8" y="8" width="504" height="344" rx="20" fill="#eaf5fb"/>
-<rect x="8" y="286" width="504" height="66" rx="20" fill="#d3e9f4"/>
-<rect x="150" y="46" width="220" height="62" rx="14" fill="#ffffff" stroke="#bcd9ea" stroke-width="3"/>
-<rect x="166" y="88" width="188" height="7" rx="3.5" fill="#0aa6c2"/>
-<circle cx="340" cy="66" r="5" fill="#22b85c"/>
-<g stroke="#35c4e8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85">
-<path d="M185 128c-6 22 6 30 0 52"/><path d="M235 128c-6 22 6 30 0 52"/>
-<path d="M285 128c-6 22 6 30 0 52"/><path d="M335 128c-6 22 6 30 0 52"/></g>
-<g stroke="#0aa6c2" stroke-width="4" stroke-linecap="round"><path d="M96 66v44M74 77l44 22M118 77L74 99"/></g>
-<g stroke="#0aa6c2" stroke-width="3.4" stroke-linecap="round"><path d="M432 56v36M414 65l36 18M450 65l-36 18"/></g>
-<rect x="120" y="238" width="280" height="58" rx="16" fill="#0d3a68"/>
-<rect x="104" y="214" width="72" height="62" rx="14" fill="#14508c"/>
-<rect x="344" y="214" width="72" height="62" rx="14" fill="#14508c"/>
-<rect x="196" y="222" width="58" height="40" rx="10" fill="#35c4e8"/>
-<rect x="266" y="222" width="58" height="40" rx="10" fill="#7fd7ee"/>
-<rect x="52" y="196" width="10" height="92" rx="5" fill="#8fb8cf"/>
-<path d="M57 196c-16-26-4-44 14-52 2 20-2 40-14 52zm0 0c16-26 4-44-14-52-2 20 2 40 14 52z" fill="#22b85c"/>
-<rect x="448" y="150" width="44" height="58" rx="6" fill="#ffffff" stroke="#bcd9ea" stroke-width="3"/>
-<path d="M456 196l10-18 8 10 10-22" fill="none" stroke="#0aa6c2" stroke-width="3.4" stroke-linecap="round"/>
-</svg>'''
-
-def ledge_art(seed=0, label="Aircon ledge with protective netting illustration"):
-    hues = ["#0d3a68","#0a6d8c","#14508c","#07849c","#0a2a4d","#0aa6c2"]
-    c = hues[seed % len(hues)]
-    birds = ""
-    if seed % 3 == 0:
-        birds = '<path d="M392 84q10-12 22-2M420 70q9-11 20-2" stroke="#5a7186" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
-    return '''<svg viewBox="0 0 520 340" role="img" aria-label="%s" style="width:100%%;height:auto;display:block">
-<rect width="520" height="340" fill="#eaf5fb"/>
-<rect x="0" y="0" width="520" height="70" fill="#cfe8f5"/>
-%s
-<rect x="60" y="70" width="400" height="270" fill="#ffffff"/>
-<rect x="60" y="70" width="400" height="270" fill="none" stroke="#bcd9ea" stroke-width="3"/>
-<rect x="96" y="104" width="120" height="96" rx="6" fill="#dff2f8" stroke="#bcd9ea" stroke-width="3"/>
-<rect x="304" y="104" width="120" height="96" rx="6" fill="#dff2f8" stroke="#bcd9ea" stroke-width="3"/>
-<rect x="150" y="224" width="220" height="74" rx="10" fill="#f2f8fb" stroke="#9fc6da" stroke-width="3"/>
-<circle cx="216" cy="261" r="26" fill="none" stroke="%s" stroke-width="4"/>
-<path d="M216 240v42M195 250l42 22M237 250l-42 22" stroke="%s" stroke-width="3.4" stroke-linecap="round"/>
-<rect x="262" y="244" width="88" height="9" rx="4.5" fill="#bcd9ea"/><rect x="262" y="262" width="88" height="9" rx="4.5" fill="#bcd9ea"/>
-<g stroke="#22b85c" stroke-width="2.2" opacity=".8">
-<path d="M130 214v96M170 214v96M210 214v96M250 214v96M290 214v96M330 214v96M370 214v96"/>
-<path d="M118 238h284M118 262h284M118 286h284"/></g>
-<rect x="118" y="214" width="284" height="96" fill="none" stroke="#189a4a" stroke-width="4"/>
-<rect x="104" y="310" width="312" height="14" rx="6" fill="#8fb8cf"/>
-</svg>''' % (esc(label), birds, c, c)
-
-ALL_SERVICES = SERV["services"] + SERV["extra_services"]
+EXTRA = {s["slug"]: s for s in SERV["extra_services"]}
+# Reference order: netting, ledge wash first, then the 9 services.
+ALL_SERVICES = [EXTRA["aircon-ledge-netting"], EXTRA["ledge-wash"]] + SERV["services"]
 AREAS = LOC["areas"]
 AREA_BY_SLUG = {a["slug"]: a for a in AREAS}
+REGION_ORDER = ["North", "North-East", "East", "Central", "West", "South"]
 ARTICLES = sorted(ART["articles"], key=lambda a: a["date"], reverse=True)
-CATS = []
+CAT_ORDER = ["Bird Control", "Aircon Ledge", "Aircon Servicing",
+             "Aircon Repair Singapore", "Aircon Tips & Maintenance", "Buying Guides"]
+CATS = [c for c in CAT_ORDER if any(a["category"] == c for a in ARTICLES)]
 for a in ARTICLES:
     if a["category"] not in CATS: CATS.append(a["category"])
 def cat_slug(c): return re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
+def fmt_date(d):
+    y, m, dd = d.split("-")
+    months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    return "%s %s %s" % (int(dd), months[int(m)-1], y)
+
+def service_href(s):
+    if s["slug"] == "aircon-ledge-netting": return "/aircon-ledge-netting/"
+    if s["slug"] == "ledge-wash": return "/rates/#ledge-wash"
+    return "/services/%s/" % s["slug"]
 
 def nav_html():
-    svc = "".join('<li><a href="/services/%s/">%s</a></li>' % (s["slug"], esc(s["name"])) for s in SERV["services"])
-    svc += '<li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>'
+    svc = "".join('<li><a href="%s">%s</a></li>' % (service_href(s), esc(s["name"])) for s in ALL_SERVICES)
     svc += '<li><a class="areas" href="/locations/">Service Areas</a></li>'
+    msvc = "".join('<a href="%s">%s</a>' % (service_href(s), esc(s["name"])) for s in ALL_SERVICES)
+    msvc += '<a href="/locations/">Service Areas</a>'
     return '''<header class="site"><div class="wrap header-in">
 <a class="logo" href="/" aria-label="%(name)s home">%(logo)s</a>
-<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="main" aria-label="Main navigation"><ul>
 <li><a class="top" href="/aircon-ledge-netting/">Bird / Ledge Netting <span class="caret">▼</span></a>
 <ul class="dropdown"><li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
@@ -171,7 +162,8 @@ def nav_html():
 <li><a class="top" href="/testimonials/">Reviews</a></li>
 <li><a class="top" href="/contact/">Contact</a></li>
 </ul></nav>
-<a class="btn btn-wa book-now" href="%(wa)s">%(waicon)s Book Now</a>
+<a class="btn btn-wa book-now" href="%(wa)s">Book Now</a>
+<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div>
 <div class="mobile-menu">
 <details><summary>Bird / Ledge Netting</summary><div class="sub">
@@ -182,9 +174,7 @@ def nav_html():
 <a href="/rates/">Rates</a><a href="/blogs/">Blogs</a>
 <a href="/testimonials/">Reviews</a><a href="/contact/">Contact</a>
 <a href="%(wa)s" style="color:var(--green-d)">Book Now on WhatsApp</a>
-</div></header>''' % {"name": NAME, "logo": logo_svg(), "svc": svc, "wa": wa_link(), "waicon": WA_ICON,
-  "msvc": "".join('<a href="/services/%s/">%s</a>' % (s["slug"], esc(s["name"])) for s in SERV["services"]) +
-          '<a href="/aircon-ledge-netting/">Bird / Ledge Netting</a><a href="/locations/">Service Areas</a>'}
+</div></header>''' % {"name": NAME, "logo": logo_svg(), "svc": svc, "msvc": msvc, "wa": wa_link()}
 
 SOCIAL_ICONS = {
  "facebook": '<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z" fill="currentColor"/>',
@@ -192,12 +182,10 @@ SOCIAL_ICONS = {
  "tiktok": '<path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3c-1.5 0-2.9-.5-4-1.3v6.5a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3z" fill="currentColor"/>',
 }
 def social_html():
-    """Social icons, always visible. Real links come from site-config.json;
-    until then each icon is a non-link placeholder (no fake/broken URLs)."""
     out = '<div class="socials">'
     for k, label in [("facebook","Facebook"),("instagram","Instagram"),("tiktok","TikTok")]:
         v = CFG.get("social",{}).get(k,"")
-        svg = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % SOCIAL_ICONS[k]
+        svg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % SOCIAL_ICONS[k]
         if not is_todo(v) and str(v).startswith("http"):
             out += '<a class="social-ic" href="%s" rel="noopener" aria-label="%s on %s">%s</a>' % (esc(v), NAME, label, svg)
         else:
@@ -207,18 +195,21 @@ def social_html():
 
 def footer_html():
     addr = CFG.get("address","")
-    addr_html = esc(addr) if not is_todo(addr) else "Singapore"
-    phone = CFG.get("phone_display","")
-    phone_html = ('<li><a href="%s">WhatsApp %s</a></li>' % (wa_link(), esc(phone))) if not is_todo(phone) else \
-                 '<li><a href="%s">WhatsApp us</a></li>' % wa_link()
+    addr_html = esc(addr) if not is_todo(addr) else "Singapore<br>Islandwide service"
+    hours = CFG.get("opening_hours","")
+    hours_html = ("<br>" + esc(hours)) if not is_todo(hours) else ""
     legal = CFG.get("legal_name",""); uen = CFG.get("uen","")
+    # Structure ready for legal name + registration no.; nothing invented in public.
     legal_html = esc(legal) if not is_todo(legal) else NAME
-    if not is_todo(uen): legal_html += "<br>UEN: " + esc(uen)
-    social_block = '<h4 style="margin-top:22px">Follow Us</h4>' + social_html()
+    if not is_todo(uen): legal_html += "<br>Reg. No. " + esc(uen)
+    phone_html = ('<li><a href="%s">Call %s</a></li>' % (tel_link(), esc(PHONE))) if PHONE_OK else ""
     return '''<footer class="site"><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="%(name)s home">%(logo)s</a>
-<p style="margin-top:16px">%(legal)s<br>%(addr)s</p></div>
-<div><h4>Contact</h4><ul>%(phone)s
+<p class="foot-legal">%(legal)s</p>
+<p>Aircon servicing, repairs, installation and aircon ledge bird netting across Singapore.</p></div>
+<div><h4>Address</h4><p>%(addr)s%(hours)s</p></div>
+<div><h4>Contact</h4><ul>
+<li><a href="%(wa)s">WhatsApp us</a></li>%(phone)s
 <li><a href="mailto:%(email)s">%(email)s</a></li></ul>%(social)s</div>
 <div><h4>Quick Links</h4><ul>
 <li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
@@ -227,18 +218,18 @@ def footer_html():
 <li><a href="/rates/">Rates</a></li>
 <li><a href="/blogs/">Blogs</a></li>
 <li><a href="/testimonials/">Reviews</a></li>
-<li><a href="/contact/">Contact</a></li></ul></div>
-<div><h4>Policies</h4><ul>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/locations/">Service Areas</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
-<li><a href="/et-policy/">Deposit, Cancellation &amp; Early Termination Policy</a></li>
-<li><a href="/warranty/">Service Warranty Terms</a></li>
-<li><a href="/locations/">Service Areas</a></li></ul></div>
+<li><a href="/et-policy/">Deposit &amp; Cancellation Policy</a></li>
+<li><a href="/warranty/">Service Warranty Terms</a></li></ul></div>
 </div><div class="bottom"><span>© 2026 %(name)s. All rights reserved.</span>
 <span>Aircon servicing &amp; ledge netting in Singapore</span></div></div></footer>
 <a class="wa-float" href="%(wa)s" aria-label="Chat with us on WhatsApp"><span style="color:#fff;display:grid;place-items:center">%(waicon)s</span></a>
 <script src="/assets/app.js" defer></script>''' % {
   "name": NAME, "logo": logo_svg(light=True), "legal": legal_html, "addr": addr_html,
-  "phone": phone_html, "email": EMAIL, "social": social_block, "wa": wa_link(), "waicon": WA_ICON}
+  "hours": hours_html, "phone": phone_html, "email": EMAIL, "social": social_html(),
+  "wa": wa_link(), "waicon": WA_ICON}
 
 def layout(url, title, desc, body, schema_extra=""):
     canonical = "https://%s%s" % (DOMAIN, url)
@@ -263,6 +254,9 @@ def layout(url, title, desc, body, schema_extra=""):
 <meta property="og:image" content="https://%s/assets/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">%s</script>%s
@@ -285,264 +279,426 @@ def write_page(url, title, desc, body, schema_extra=""):
     with open(path, "w", encoding="utf-8") as f:
         f.write(layout(url, title, desc, body, schema_extra))
 
-def page_hero(title, sub, crumbs=""):
-    c = '<div class="crumbs">%s</div>' % crumbs if crumbs else ""
-    return '<div class="page-hero"><div class="wrap">%s<h1>%s</h1><p>%s</p></div></div>' % (c, esc(title), esc(sub))
+def page_head(title, sub="", back=None):
+    b = '<p class="back-link"><a href="%s">← %s</a></p>' % (back[0], esc(back[1])) if back else ""
+    s = "<p class=\"page-sub\">%s</p>" % esc(sub) if sub else ""
+    return '<div class="page-head"><div class="wrap">%s<h1>%s</h1>%s</div></div>' % (b, esc(title), s)
 
 def faq_html(faqs, heading="Frequently Asked Questions"):
     items = ""
     for i, f in enumerate(faqs):
         items += '<details%s><summary>%s</summary><div class="a"><p>%s</p></div></details>' % (
             " open" if i == 0 else "", esc(f["q"]), esc(f["a"]))
-    return '''<section class="soft"><div class="wrap">
-<div class="section-head center"><span class="eyebrow">FAQ</span><h2>%s</h2></div>
-<div class="faq">%s</div></div></section>''' % (esc(heading), items)
+    return '''<section class="faq-section"><div class="wrap"><div class="faq-wrap">
+<h2 class="center">%s</h2><div class="faq">%s</div></div></div></section>''' % (esc(heading), items)
 
-def cta_band(title="Ready to Book?", text="Message us on WhatsApp with your aircon type, number of units and preferred timing, and we will confirm the price and slot with you."):
-    return '''<section class="band cta-band"><div class="wrap"><h2>%s</h2><p>%s</p>
-<a class="btn btn-wa" href="%s">%s Get a Quote on WhatsApp</a></div></section>''' % (
+def cta_band(title="Ready to Book?",
+             text="Message us on WhatsApp with your aircon type, number of units and preferred timing, and we will confirm the price and slot with you."):
+    return '''<section class="cta-band"><div class="wrap"><h2>%s</h2><p>%s</p>
+<div class="cta-row center"><a class="btn btn-wa" href="%s">%s Get a Quote on WhatsApp</a>
+<a class="btn btn-outline-w" href="/rates/">View Rates</a></div></div></section>''' % (
         esc(title), esc(text), wa_link(), WA_ICON)
 
-def service_card(s, idx=0):
-    href = "/aircon-ledge-netting/" if s["slug"] == "aircon-ledge-netting" else (
-           "/rates/" if s["slug"] == "ledge-wash" else "/services/%s/" % s["slug"])
-    return '''<article class="card card-photo"><div class="card-img">%s</div><div class="card-body"><h3>%s</h3>
-<p class="price">%s</p><p>%s</p><a class="more" href="%s">Learn More →</a></div></article>''' % (
-        img(SERVICE_IMAGES.get(s["slug"], "wall-ac-room.webp")),
-        esc(s["name"]), esc(s["from_price"]), esc(s["short"]), href)
+def price_line(s):
+    if s["slug"] == "aircon-ledge-netting":
+        return "from $%s · ledge wash included" % PR["netting_hdpe_from"]
+    return esc(s["from_price"])
 
-def post_card(a):
-    return '''<article class="post-card" data-cat="%s"><div class="thumb">%s</div>
-<div class="body"><span class="cat">%s</span><h3><a href="/post/%s/" style="color:var(--navy)">%s</a></h3>
+def service_card(s, show_price=True):
+    price = '<p class="price">%s</p>' % price_line(s) if show_price else ""
+    return '''<article class="card icon-card"><div class="ic">%s</div><h3>%s</h3>
+%s<p>%s</p><a class="more" href="%s">Learn More →</a></article>''' % (
+        icon(SERVICE_ICON.get(s["slug"], "snow"), 44), esc(s["name"]), price,
+        esc(s["short"]), service_href(s))
+
+def post_card(a, with_image=False):
+    if with_image:
+        return '''<article class="post-card" data-cat="%s"><a class="thumb" href="/post/%s/">%s</a>
+<div class="body"><div class="meta">%s</div><h3><a href="/post/%s/">%s</a></h3>
+<p>%s</p><a class="more" href="/post/%s/">Read More →</a></div></article>''' % (
+            esc(a["category"]), a["slug"], img(article_image(a)), fmt_date(a["date"]),
+            a["slug"], esc(a["title"]), esc(a["excerpt"]), a["slug"])
+    return '''<article class="post-card text-card" data-cat="%s"><div class="body">
+<span class="cat-text">%s</span><h3><a href="/post/%s/">%s</a></h3>
 <div class="meta">%s · %s min read</div><p>%s</p>
-<a class="more" href="/post/%s/" style="font-weight:700">Read More →</a></div></article>''' % (
-        esc(a["category"]), img(article_image(a)), esc(a["category"]), a["slug"], esc(a["title"]),
-        esc(a["date"]), a["read_minutes"], esc(a["excerpt"]), a["slug"])
+<a class="more" href="/post/%s/">Read More →</a></div></article>''' % (
+        esc(a["category"]), esc(a["category"]), a["slug"], esc(a["title"]),
+        fmt_date(a["date"]), a["read_minutes"], esc(a["excerpt"]), a["slug"])
+
+def unit_table(rows, price_head="Price"):
+    """Vertical two-column table: label | price, plus 7+ quote row handled by caller rows."""
+    trs = "".join('<tr><td>%s</td><td class="num">%s</td></tr>' % (esc(a), b) for a, b in rows)
+    return ('<div class="table-scroll narrow"><table><tr><th>Unit(s)</th>'
+            '<th class="num">%s</th></tr>%s</table></div>' % (esc(price_head), trs))
+
+def units_rows(vals, quote_from=None):
+    rows = [("%d Unit%s" % (i + 1, "s" if i else ""), "$%s" % v) for i, v in enumerate(vals)]
+    if quote_from:
+        rows.append(("%d or more" % quote_from,
+                     '<a href="%s">WhatsApp for quote</a>' % wa_link()))
+    return rows
+
+def warranty_line(text):
+    return '<p class="warranty-line"><b>Warranty:</b> %s</p>' % esc(text)
 
 # ---------------- HOME ----------------
 def build_home():
-    featured = [ALL_SERVICES[-2]] + SERV["services"][:3]  # netting, general, chem wash, overhaul
-    cards = "".join(service_card(s, i) for i, s in enumerate(featured))
-    brand_chips = "".join("<span>%s</span>" % esc(b) for b in CFG["brands_serviced"])
-    brands = ('<div class="brands-marquee" aria-label="Brands we service">'
-              '<div class="brands-track">%s%s</div></div>' % (brand_chips, brand_chips))
+    featured = [EXTRA["aircon-ledge-netting"]] + SERV["services"][:3]
+    cards = "".join(service_card(s) for s in featured)
+    brand_cells = "".join("<span>%s</span>" % esc(b) for b in CFG["brands_serviced"])
+    partners = CFG.get("partners") or []
+    partners_html = ""
+    if partners:  # structure ready; only rendered with real partner data from config
+        cells = ""
+        for p in partners:
+            if p.get("logo_url"):
+                inner = '<img src="%s" alt="%s" loading="lazy">' % (esc(p["logo_url"]), esc(p["name"]))
+            else:
+                inner = esc(p["name"])
+            if p.get("url"):
+                cells += '<a class="partner-cell" href="%s" rel="noopener">%s</a>' % (esc(p["url"]), inner)
+            else:
+                cells += '<span class="partner-cell">%s</span>' % inner
+        partners_html = '''<section class="partners"><div class="wrap">
+<h2 class="small-grey center">Partners We Work With</h2>
+<div class="brand-grid">%s</div></div></section>''' % cells
     about = "".join("<p>%s</p>" % esc(p) for p in SERV["about_paragraphs"])
-    latest = "".join(post_card(a) for a in ARTICLES[:3])
-    trust = [("shield","Transparent Pricing","Prices published upfront"),
-             ("clock","Same-Day Slots","Subject to availability"),
-             ("home","HDB, Condos & Landed","Homes and commercial spaces"),
-             ("net","Ledge Netting Specialists","Bird-proofing for aircon ledges")]
-    trust_html = "".join('<div class="item"><div class="ic">%s</div><div><b>%s</b><small>%s</small></div></div>'
-                         % (icon(i, 28), esc(t), esc(s)) for i, t, s in trust)
-    body = '''<div class="hero"><div class="wrap"><div class="grid">
-<div><span class="sub">Aircon Servicing &amp; Ledge Netting in Singapore</span>
-<h1>Cool Air, Done Right</h1>
-<p>From routine servicing and chemical washes to repairs, installation and bird-proof ledge netting, %(name)s keeps Singapore homes and workplaces comfortably cool — with clear prices agreed before we start.</p>
-<div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s Book on WhatsApp</a>
-<a class="btn btn-outline" href="/rates/">View Rates</a></div></div>
-<div class="hero-art hero-photo">%(art)s
-<div class="hero-badge"><b>Servicing from $50/unit</b><small>Published prices · Book on WhatsApp</small></div></div>
+    latest = "".join(post_card(a, with_image=True) for a in ARTICLES[:3])
+    trust = [("tag", "Transparent Pricing"), ("clock", "Same-Day Slots"),
+             ("home", "HDB, Condos & Landed"), ("net", "Ledge Netting Specialists")]
+    trust_html = "".join('<div class="item"><span class="ic">%s</span><b>%s</b></div>'
+                         % (icon(i, 26), esc(t)) for i, t in trust)
+    slides = "".join('<div class="slide s%d">%s</div>' % (i + 1, img(f, eager=(i == 0)))
+                     for i, f in enumerate(["hero-family.webp", "tech-indoors.webp", "living-room.webp"]))
+    body = '''<div class="hero"><div class="slides" aria-hidden="true">%(slides)s</div>
+<div class="hero-shade"></div><div class="wrap"><div class="hero-in">
+<h1>Cool Homes,<br>Honest Prices</h1>
+<p class="hero-strip">Aircon servicing &amp; ledge netting across Singapore — from $50/unit</p>
+<a class="btn btn-outline-w" href="%(wa)s">Get a Quote</a>
 </div></div></div>
 <div class="trust"><div class="wrap"><div class="box">%(trust)s</div></div></div>
-<section><div class="wrap"><div class="section-head center"><span class="eyebrow">What We Do</span>
-<h2>Our Services</h2><p class="lead">Popular services for HDB flats, condominiums, landed homes and commercial units across Singapore.</p></div>
-<div class="grid4">%(cards)s</div>
-<p style="text-align:center;margin-top:30px"><a class="btn btn-navy" href="/services/">See All Services</a></p></div></section>
-<section class="soft"><div class="wrap"><div class="section-head center"><span class="eyebrow">All Major Brands</span>
-<h2>Brands We Service</h2><p class="lead">Our technicians service wall-mounted, cassette and ducted systems from the brands Singapore homes rely on.</p></div>
-%(brands)s</div></section>
-<section><div class="wrap"><div class="grid2">
-<div><span class="eyebrow">About %(name)s</span><h2>Aircon Care Without the Guesswork</h2>%(about)s
-<div class="stat-tiles">
-<div><b>11</b><small>Services offered</small></div>
-<div><b>32</b><small>Areas covered islandwide</small></div>
-<div><b>$50</b><small>Servicing from, per unit</small></div></div>
-<a class="btn btn-cyan" href="/contact/">Talk to Our Team</a></div>
-<div class="hero-art hero-photo">%(ledge)s</div>
+<section><div class="wrap"><h2 class="left">Our Services</h2>
+<div class="grid4">%(cards)s</div></div></section>
+<section class="brands"><div class="wrap">
+<h2 class="small-grey center">Brands We Service</h2>
+<p class="center muted">Wall-mounted, cassette and ducted systems from the major brands.</p>
+<div class="brand-grid">%(brands)s</div></div></section>
+%(partners)s
+<section><div class="wrap"><div class="grid2 about-grid">
+<div class="collage"><div class="collage-main">%(about_img)s</div>
+<div class="collage-small">%(about_img2)s</div>
+<div class="stat-card"><b>32</b><small>Areas covered islandwide</small></div></div>
+<div><h2 class="left">About %(name)s</h2>%(about)s
+<p class="about-stats"><b>11</b> services offered · <b>$50</b> servicing from, per unit</p>
+<div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s WhatsApp Us</a>
+<a class="btn btn-outline-n" href="/services/">Our Services</a></div></div>
 </div></div></section>
 %(faq)s
 %(cta)s
-<section><div class="wrap"><div class="section-head center"><span class="eyebrow">From the Blog</span>
-<h2>Latest Articles</h2></div><div class="grid3">%(latest)s</div>
-<p style="margin-top:32px;text-align:center"><a class="btn btn-navy" href="/blogs/">Read All Articles</a></p></div></section>
-''' % {"name": NAME, "wa": wa_link(), "waicon": WA_ICON, "art": img("hero-family.webp", eager=True), "trust": trust_html,
-       "cards": cards, "brands": brands, "about": about, "ledge": img("tech-inspect.webp"),
+<section><div class="wrap"><div class="head-row"><h2 class="left">Latest Articles</h2>
+<a class="view-all" href="/blogs/">View All →</a></div>
+<div class="grid3">%(latest)s</div></div></section>
+''' % {"name": NAME, "wa": wa_link(), "waicon": WA_ICON, "slides": slides, "trust": trust_html,
+       "cards": cards, "brands": brand_cells, "partners": partners_html, "about": about,
+       "about_img": img("tech-inspect.webp"), "about_img2": img("family-couch.webp"),
        "faq": faq_html(SERV["home_faqs"]), "cta": cta_band(), "latest": latest}
     write_page("/", "%s | Aircon Servicing & Repair in Singapore" % NAME,
       "Aircon servicing from $50/unit, chemical wash, repairs, installation and aircon ledge bird netting across Singapore. Transparent prices — book on WhatsApp.", body)
 
 # ---------------- SERVICES ----------------
 def build_services_index():
-    cards = "".join(service_card(s, i) for i, s in enumerate(ALL_SERVICES))
-    body = page_hero("Our Services",
-      "Servicing, deep cleaning, repairs, installation and ledge netting for homes and businesses across Singapore. Every price is confirmed with you before work begins.",
-      '<a href="/">Home</a> › Services')
-    body += '<section><div class="wrap"><div class="grid3">' + cards + '</div></div></section>'
-    body += '''<section class="soft"><div class="wrap"><div class="section-head center"><span class="eyebrow">Why %(name)s</span>
-<h2>Straightforward Service, Clear Prices</h2></div><div class="grid3">
-<article class="card"><div class="ic">%(i1)s</div><h3>Prices Upfront</h3><p>Published rates for the common jobs, and a firm quote before anything extra is done.</p></article>
-<article class="card"><div class="ic">%(i2)s</div><h3>All Property Types</h3><p>HDB flats, condominiums, landed homes, offices and retail units, islandwide.</p></article>
-<article class="card"><div class="ic">%(i3)s</div><h3>Book in Minutes</h3><p>Send us your unit type and preferred timing on WhatsApp and we will confirm your slot.</p></article>
-</div></div></section>''' % {"name": NAME, "i1": icon("tag"), "i2": icon("home"), "i3": icon("clock")}
-    body += faq_html(SERV["home_faqs"][:5]) + cta_band()
+    wide = ""
+    for s in ALL_SERVICES[:2]:
+        wide += '''<article class="wide-card"><div class="wide-img">%s</div>
+<div><h3>%s</h3><p>%s</p><a class="more" href="%s">Learn More →</a></div></article>''' % (
+            img(SERVICE_IMAGES[s["slug"]]), esc(s["name"]), esc(s["short"]), service_href(s))
+    cards = "".join(service_card(s, show_price=False) for s in ALL_SERVICES[2:])
+    body = page_head("Our Services",
+      "Professional aircon servicing and ledge netting for HDB, condos, landed and commercial spaces across Singapore.")
+    body += '''<section class="tight"><div class="wrap"><div class="grid2 wide-row">%s</div>
+<div class="grid3">%s</div></div></section>''' % (wide, cards)
     write_page("/services/", "Aircon Services in Singapore | %s" % NAME,
       "General servicing, chemical wash and overhaul, gas top-up, installation, repairs and ledge netting. See services and starting prices.", body)
 
-def build_service_detail(s, idx):
+def service_rates_html(s):
+    """Per-service vertical rate table(s) + warranty line, from central config."""
+    w, c, o = PR["wall_mounted"], PR["cassette_ducted"], PR["other"]
+    slug = s["slug"]; out = ""
+    def block(title, rows, head="Price", note=""):
+        return "<h3>%s</h3>%s%s" % (esc(title), unit_table(rows, head), note)
+    if slug == "aircon-general-servicing-singapore":
+        out += block("Wall-Mounted — One-Time", units_rows(w["general_1_time"], 7))
+        out += block("Wall-Mounted — 4-Time Package", units_rows(w["general_4_time_package"], 7), "Package Price",
+                     '<p class="perks">%s</p>' % esc(" · ".join(PR["package_perks"])))
+        out += block("Wall-Mounted — 8-Time Package", units_rows(w["general_8_time_package"], 7), "Package Price",
+                     '<p class="perks">%s · Best value</p>' % esc(" · ".join(PR["package_perks"])))
+        out += block("Cassette & Ducted", units_rows(c["general"], 7))
+    elif slug == "aircon-chemical-wash-singapore":
+        out += block("Wall-Mounted", units_rows(w["chemical_wash"], 7))
+    elif slug == "aircon-chemical-overhaul-singapore":
+        out += block("Wall-Mounted", units_rows(w["chemical_overhaul"], 4))
+        out += block("Cassette & Ducted", units_rows(c["chemical_overhaul"], 4))
+        out += '<p class="note-line">Additional $%s per unit if capacity exceeds %s BTU.</p>' % (
+            PR["btu_surcharge"]["amount_per_unit"], format(PR["btu_surcharge"]["threshold_btu"], ","))
+    elif slug == "aircon-steam-boost-chemical-treatment-singapore":
+        out += block("Wall-Mounted", units_rows(w["steam_boost"], 7))
+        out += block("Cassette & Ducted", units_rows(c["steam_boost"], 7))
+    elif slug == "aircon-gas-top-up-singapore":
+        out += unit_table([("R22", "$%s" % o["gas_r22"]), ("R32", "$%s" % o["gas_r32"]),
+                           ("R410A", "$%s" % o["gas_r410a"])])
+        out += ('<p class="note-line">If gas keeps dropping, a '
+                '<a href="/services/aircon-pressure-test-singapore/">pressure test</a> finds the leak first.</p>')
+    elif slug == "aircon-compressor-wash-singapore":
+        ad = PR["condenser_wash_addon"]
+        out += unit_table([("Standalone, per unit", "$%s" % o["compressor_wash_per_unit"]),
+                           ("Add-on with another service, per unit",
+                            "$%s <s>u.p. $%s</s>" % (ad["addon_price"], ad["usual_price"]))])
+    elif slug == "aircon-installation-singapore":
+        out += unit_table([("Site survey & sizing", "Quote on WhatsApp"),
+                           ("New system installation", "Quote on WhatsApp"),
+                           ("Replacement of existing system", "Quote on WhatsApp")])
+    elif slug == "aircon-pressure-test-singapore":
+        rows = [("%d System%s" % (i + 1, "s" if i else ""), "$%s" % v)
+                for i, v in enumerate(PR["pressure_test_tiers"])]
+        rows.append(("5 or more systems", '<a href="%s">WhatsApp for quote</a>' % wa_link()))
+        out += unit_table(rows)
+    elif slug == "aircon-troubleshooting-repair-singapore":
+        d = PR["diagnostic_fee"]
+        out += unit_table([("Diagnostic visit", "$%s" % d["amount"]),
+                           ("Diagnostic fee if repair proceeds", "Waived" if d["waived_if_repair_proceeds"] else "$%s" % d["amount"]),
+                           ("Repair works", "Quoted before we start")])
+    if s.get("warranty"):
+        out += warranty_line("%s coverage — see our warranty terms." % s["warranty"])
+    return out
+
+def build_service_detail(s):
     included = "".join("<li>%s</li>" % esc(x) for x in s["included"])
-    steps = "".join('<div class="step"><h3>%s</h3><p>%s</p></div>' % (esc(p["title"]), esc(p["text"])) for p in s["process"])
     benefits = "".join("<li>%s</li>" % esc(x) for x in s["benefits"])
-    related = [x for x in SERV["services"] if x["slug"] != s["slug"]][:3]
-    rel = "".join(service_card(x, i) for i, x in enumerate(related))
-    body = page_hero("%s in Singapore" % s["name"], s["intro"],
-      '<a href="/">Home</a> › <a href="/services/">Services</a> › %s' % esc(s["name"]))
-    body += '''<section><div class="wrap"><div class="grid2">
-<div><span class="eyebrow">Starting Price</span><h2>%(price)s</h2>
-<p class="lead">Final pricing depends on the number of units and their condition. We confirm the total with you before starting — see the full table on our <a href="/rates/">Rates page</a>.</p>
-<a class="btn btn-wa" href="%(wa)s">%(waicon)s Book This Service</a></div>
-<div><h2>What's Included</h2><ul class="check">%(included)s</ul></div>
-</div></div></section>
-<section class="soft"><div class="wrap"><div class="section-head center"><span class="eyebrow">How It Works</span>
-<h2>Our Process</h2></div><div class="steps">%(steps)s</div></div></section>
-<section><div class="wrap"><div class="grid2">
-<div><h2>Why It Helps</h2><ul class="check">%(benefits)s</ul></div>
-<div class="hero-art hero-photo">%(art)s</div>
-</div></div></section>''' % {"price": esc(s["from_price"]), "wa": wa_link(), "waicon": WA_ICON,
-      "included": included, "steps": steps, "benefits": benefits,
-      "art": img(SERVICE_IMAGES.get(s["slug"], "wall-ac-room.webp"))}
+    related = [x for x in ALL_SERVICES if x["slug"] != s["slug"]][:3]
+    rel = "".join(service_card(x) for x in related)
+    body = page_head("%s in Singapore" % s["name"], "", back=("/services/", "All Services"))
+    body += '''<section class="tight"><div class="wrap">
+<div class="svc-hero"><div class="ic">%(icon)s</div><div>
+<h2>%(name)s</h2><p class="svc-price">%(price)s</p><p>%(intro)s</p>
+<div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s Book on WhatsApp</a>
+<a class="btn btn-outline-n" href="/rates/">View All Rates</a></div></div></div>
+<h2 class="left">What's Included</h2><ul class="check two-col">%(included)s</ul>
+<h2 class="left">Benefits</h2><ul class="check two-col">%(benefits)s</ul>
+<h2 class="left">Rates</h2>%(rates)s
+</div></section>''' % {"icon": icon(SERVICE_ICON.get(s["slug"], "snow"), 54),
+      "name": esc(s["name"]), "price": price_line(s), "intro": esc(s["intro"]),
+      "wa": wa_link(), "waicon": WA_ICON, "included": included,
+      "benefits": benefits, "rates": service_rates_html(s)}
     body += faq_html(s["faqs"], "%s — FAQs" % s["name"])
-    body += '''<section><div class="wrap"><div class="section-head"><h2>Related Services</h2></div>
+    body += '''<section><div class="wrap"><h2 class="left">Related Services</h2>
 <div class="grid3">%s</div></div></section>''' % rel
     body += cta_band("Book Your %s" % s["name"])
-    write_page("/services/%s/" % s["slug"], "%s Singapore | %s | %s" % (s["name"], s["from_price"], NAME),
-      "%s in Singapore, %s. %s" % (s["name"], s["from_price"], s["short"]), body)
+    write_page("/services/%s/" % s["slug"], "%s Singapore | %s | %s" % (s["name"], esc(s["from_price"]), NAME),
+      "%s in Singapore, %s. %s" % (s["name"], esc(s["from_price"]), s["short"]), body)
 
 # ---------------- NETTING + GALLERY ----------------
+def group_buy_table():
+    rows = [("Single ledge", "from $%s" % PR["netting_hdpe_from"], "from $%s" % PR["netting_stainless_from"])]
+    for g in PR["netting_group_buy"]:
+        rows.append((g["units"] + " (neighbours together)",
+                     "from $%s/unit" % g["hdpe_from"], "from $%s/unit" % g["stainless_from"]))
+    trs = "".join("<tr><td>%s</td><td class=\"num\">%s</td><td class=\"num\">%s</td></tr>" % (esc(a), b, c)
+                  for a, b, c in rows)
+    return ('<div class="table-scroll"><table><tr><th>Booking</th><th class="num">HDPE</th>'
+            '<th class="num">Stainless Steel</th></tr>%s</table></div>' % trs)
+
 def build_netting():
-    n = SERV["netting"]; pr = CFG["pricing"]
+    n = SERV["netting"]
     problems = "".join("<li>%s</li>" % esc(x) for x in n["problems"])
-    mats = ""
-    for m in n["materials"]:
-        pts = "".join("<li>%s</li>" % esc(x) for x in m["points"])
-        mats += '<article class="card"><h3>%s</h3><p class="price">%s</p><ul class="check">%s</ul></article>' % (
-            esc(m["name"]), esc(m["price"]), pts)
     included = "".join("<li>%s</li>" % esc(x) for x in n["included"])
-    steps = "".join('<div class="step"><h3>%s</h3><p>%s</p></div>' % (esc(p["title"]), esc(p["text"])) for p in n["process"])
-    areas = "".join('<a href="/aircon-ledge-netting/locations/%s/">%s <small>%s</small></a>' % (a["slug"], esc(a["name"]), esc(a["region"])) for a in AREAS)
-    body = page_hero("Aircon Ledge Bird Netting", n["intro"],
-      '<a href="/">Home</a> › Bird / Ledge Netting')
-    body += '''<section><div class="wrap"><div class="grid2">
-<div><span class="eyebrow">Installation from $%(hdpe)s</span><h2>Keep Pigeons Off Your Ledge for Good</h2>
-<p class="lead">A properly fitted net closes the ledge to birds while keeping airflow to your condenser. Every installation includes a ledge clean before the net goes up.</p>
-<a class="btn btn-wa" href="%(wa)s">%(waicon)s Get a Netting Quote</a>
-<a class="btn btn-navy" href="/ledge-netting-gallery/" style="margin-left:10px">See the Gallery</a></div>
-<div class="hero-art hero-photo">%(art)s</div></div></div></section>
-<section class="soft"><div class="wrap"><div class="grid2">
-<div><h2>Problems a Netted Ledge Solves</h2><ul class="check">%(problems)s</ul></div>
-<div><h2>What's Included</h2><ul class="check">%(included)s</ul></div>
-</div></div></section>
-<section><div class="wrap"><div class="section-head center"><span class="eyebrow">Materials</span>
-<h2>Choose Your Netting</h2><p class="lead">Final pricing depends on ledge size and access; we confirm it after a site check or clear photos.</p></div>
-<div class="grid2">%(mats)s</div></div></section>
-<section class="soft"><div class="wrap"><div class="section-head center"><span class="eyebrow">How It Works</span>
-<h2>Installation Process</h2></div><div class="steps">%(steps)s</div></div></section>
-<section><div class="wrap"><div class="section-head"><span class="eyebrow">Coverage</span>
-<h2>Ledge Netting Service Areas</h2></div><div class="area-grid">%(areas)s</div></div></section>
-''' % {"hdpe": pr["netting_hdpe_from"], "wa": wa_link(), "waicon": WA_ICON, "art": img("pigeons-ledge.webp"),
-       "problems": problems, "included": included, "mats": mats, "steps": steps, "areas": areas}
-    body += faq_html(n["faqs"], "Ledge Netting — FAQs") + cta_band("Protect Your Ledge Today")
-    write_page("/aircon-ledge-netting/", "Aircon Ledge Bird Netting Singapore | From $%s | %s" % (pr["netting_hdpe_from"], NAME),
-      "HDPE and stainless steel aircon ledge netting for HDB and condo homes in Singapore, from $%s with ledge cleaning included." % pr["netting_hdpe_from"], body)
+    steps = "".join('<li><b>%s.</b> %s</li>' % (esc(p["title"]), esc(p["text"])) for p in n["process"])
+    comp_rows = ""
+    for r in n.get("comparison", []):
+        comp_rows += "<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % (
+            esc(r["label"]), esc(r["hdpe"]), esc(r["stainless"]))
+    comparison = ('<div class="table-scroll"><table><tr><th></th><th>HDPE Netting</th>'
+                  '<th>Stainless Steel Netting</th></tr>%s</table></div>' % comp_rows) if comp_rows else ""
+    read_more_slugs = ["complete-bird-netting-guide-materials-installation",
+                       "ledge-netting-guide-hdb-condo-owners", "bird-netting-cost-singapore-2026",
+                       "hdb-netting-installation-steps-cost", "diy-vs-professional-netting",
+                       "bird-netting-vs-bird-spikes", "neighbour-group-buy-netting-savings"]
+    by_slug = {a["slug"]: a for a in ARTICLES}
+    read_more = "".join('<li><a href="/post/%s/">%s</a></li>' % (s, esc(by_slug[s]["title"]))
+                        for s in read_more_slugs if s in by_slug)
+    where = ", ".join('<a href="/aircon-ledge-netting/locations/%s/">%s</a>' % (a["slug"], esc(a["name"]))
+                      for a in AREAS[:10])
+    areas = "".join('<a href="/aircon-ledge-netting/locations/%s/">%s <small>%s</small></a>'
+                    % (a["slug"], esc(a["name"]), esc(a["region"])) for a in AREAS)
+    body = '''<div class="full-hero">%s</div>
+<section class="tight"><div class="wrap"><article class="article wide">
+<h1>Bird Netting Installation in Singapore for HDB and Condo Aircon Ledges</h1>
+<p class="lead">Pigeons on your aircon ledge? We fit HDPE and stainless steel bird netting so they cannot land or nest — from $%s, with the ledge wash included in every installation.</p>
+<p>%s</p>
+<ul class="check">
+<li>HDPE netting from $%s · stainless steel from $%s</li>
+<li>Ledge wash included with every netting installation (standalone ledge wash: %s per unit)</li>
+<li>Neighbours booking together pay less per unit — see group-buy rates below</li>
+<li>12-month workmanship warranty on netting installation</li>
+<li>Quote from a photo of your ledge on WhatsApp</li></ul>
+<h2>Why Netting Works When Spikes and Gel Don't</h2>
+<p>Spikes and gel only cover the outer edge of a ledge, and pigeons learn to nest around them. Netting closes the whole opening, so there is nothing left to land on. It also keeps droppings off the outdoor unit, the copper pipes and the ledges below.</p>
+<ul class="check">%s</ul>
+<h2>Materials and Prices</h2>%s
+<p>Final price depends on ledge size, access and the material you choose. Every installation includes the ledge wash, so droppings and nesting debris are cleared before the net goes up.</p>
+<h3>Group-Buy Rates</h3>%s
+<p>Each household pays for its own ledge; the per-unit rate drops when neighbours in the same block or estate book together.</p>
+<h2>What's Included</h2><ul class="check">%s</ul>
+<h2>How Installation Works</h2><ol class="steps-list">%s</ol>
+<h2>Before and After</h2>
+<div class="ba-pair"><figure>%s<figcaption>Before — pigeons roosting on the ledge (representative photo)</figcaption></figure>
+<figure>%s<figcaption>After — ledge closed to birds, airflow kept (representative photo)</figcaption></figure></div>
+<p>See more examples in our <a href="/ledge-netting-gallery/">ledge netting gallery</a>.</p>
+<h2>Is Bird Netting Allowed in HDB and Condos?</h2>
+<ul class="check">
+<li><b>HDB:</b> netting fitted inside your own ledge, within the ledge boundary, generally does not need prior HDB approval. Keep the installation within your unit's ledge and avoid altering the facade.</li>
+<li><b>Condo:</b> check your MCST house rules before booking — many estates allow ledge netting, and stainless steel is a common choice for a neater finish.</li>
+<li><b>Landed:</b> netting can usually be fitted wherever the outdoor unit sits, subject to safe access.</li></ul>
+<h2>Where We Install</h2>
+<p>Islandwide, including %s. See <a href="/aircon-ledge-netting/locations/">all service areas</a>.</p>
+</article></div></section>
+<section class="tight"><div class="wrap"><h2 class="left">Ledge Netting Service Areas</h2>
+<div class="area-grid">%s</div></div></section>
+''' % (img("pigeons-ledge.webp", eager=True), PR["netting_hdpe_from"], esc(n["intro"]),
+       PR["netting_hdpe_from"], PR["netting_stainless_from"], LEDGE_WASH, problems,
+       comparison, group_buy_table(), included, steps,
+       img("pigeons-balcony.webp"), img("outdoor-sky.webp"), where, areas)
+    body += faq_html(n["faqs"], "Ledge Netting — FAQs")
+    body += '''<section class="tight"><div class="wrap"><div class="faq-wrap">
+<h2 class="left">Read More</h2><ul class="read-more">%s</ul></div></div></section>''' % read_more
+    body += cta_band("Ready to Get Your Ledge Netted?")
+    write_page("/aircon-ledge-netting/", "Aircon Ledge Bird Netting Singapore | From $%s | %s" % (PR["netting_hdpe_from"], NAME),
+      "HDPE and stainless steel aircon ledge netting for HDB and condo homes in Singapore, from $%s with ledge wash included." % PR["netting_hdpe_from"], body)
 
 def build_gallery():
-    shots = [
-      ("pigeons-balcony.webp", "Pigeons gathering on a balcony railing"),
-      ("outdoor-sky.webp", "Outdoor condenser unit mounted high on a building wall"),
-      ("tech-inspect.webp", "Technician inspecting an outdoor unit before servicing"),
-      ("brick-building.webp", "Aircon units across a brick residential building"),
-      ("pigeon-closeup.webp", "A pigeon perched on an urban balcony"),
-      ("residential-unit.webp", "Outdoor unit installed on a home's exterior wall"),
-      ("tech-hose.webp", "Checking hose connections during outdoor unit maintenance"),
-      ("ladder-unit.webp", "Condenser and piping on a building wall"),
-      ("pigeons-ledge.webp", "Pigeons resting on a building ledge"),
-      ("hvac-install.webp", "Newly installed outdoor HVAC units"),
-      ("old-house-units.webp", "Aircon units across a residential building exterior"),
-      ("tech-rooftop.webp", "Rooftop aircon repair in progress"),
+    pairs = [("pigeons-balcony.webp", "outdoor-sky.webp"),
+             ("pigeons-ledge.webp", "residential-unit.webp"),
+             ("pigeon-closeup.webp", "ladder-unit.webp")]
+    ba = ""
+    for i, (b, a) in enumerate(pairs):
+        ba += '''<div class="ba-pair"><figure><div class="art">%s</div>
+<figcaption>Before — representative photo</figcaption></figure>
+<figure><div class="art">%s</div>
+<figcaption>After — representative photo</figcaption></figure></div>''' % (img(b), img(a))
+    shots = ["pigeons-balcony.webp","outdoor-sky.webp","tech-inspect.webp","brick-building.webp",
+             "pigeon-closeup.webp","residential-unit.webp","tech-hose.webp","ladder-unit.webp",
+             "pigeons-ledge.webp","hvac-install.webp","old-house-units.webp","tech-rooftop.webp"]
+    figs = "".join('<figure tabindex="0"><div class="art">%s<span class="plus">+</span></div>'
+                   '<figcaption>Representative photo</figcaption></figure>' % img(f) for f in shots)
+    without = [
+      ("pigeons-ledge.webp", "Droppings build up around the outdoor unit"),
+      ("pigeon-closeup.webp", "Birds return to the same roosting spot daily"),
+      ("brick-building.webp", "Staining spreads down the building facade"),
+      ("old-house-units.webp", "Debris collects around condensers and pipes"),
+      ("pigeons-balcony.webp", "Nesting material blocks drainage points"),
+      ("pigeons-roof.webp", "Noise and odour drift into the home"),
     ]
-    figs = "".join('<figure tabindex="0"><div class="art">%s</div><figcaption>%s</figcaption></figure>'
-                   % (img(f), esc(c)) for f, c in shots)
-    body = page_hero("Ledge Netting Gallery",
-      "A look at aircon ledges, outdoor units and the pigeon problem netting solves. Send us a photo of your ledge on WhatsApp for a quote.",
-      '<a href="/">Home</a> › Gallery')
-    body += '''<section><div class="wrap"><div class="gallery">%s</div>
-<div class="note" style="margin-top:28px">Representative stock photos are shown. Photos of completed jobs will be added here as customers give permission to share them.</div>
-</div></section>''' % figs
+    wfigs = "".join('<figure tabindex="0"><div class="art">%s</div><figcaption>%s</figcaption></figure>'
+                    % (img(f), esc(c)) for f, c in without)
+    body = page_head("Ledge Netting Gallery",
+      "Aircon ledges, outdoor units and the pigeon problem netting solves. Send us a photo of your ledge on WhatsApp for a quote.")
+    body += '''<section class="tight"><div class="wrap">
+<h2 class="left">Before &amp; After</h2>
+<p class="muted">How a ledge changes once netting is fitted. Photos shown are representative stock photos; photos of completed jobs will be added as customers give permission to share them.</p>
+%s
+<ul class="check two-col">
+<li>Birds can no longer land or nest on the ledge</li>
+<li>Droppings and debris stay off the outdoor unit</li>
+<li>Airflow to the condenser is maintained</li>
+<li>Ledge wash included with every installation</li></ul>
+</div></section>''' % ba
+    body += cta_band("Want Your Ledge Protected?")
+    body += '''<section class="tight"><div class="wrap">
+<h2 class="left">Ledges &amp; Outdoor Units</h2>
+<div class="gallery">%s</div>
+<h2 class="left" style="margin-top:56px">What Happens Without Netting</h2>
+<div class="gallery">%s</div>
+<div class="note" style="margin-top:28px">Representative stock photos are shown throughout this gallery. They illustrate typical ledges and conditions, not specific completed jobs.</div>
+</div></section>''' % (figs, wfigs)
     body += '''<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><div class="inner">
 <button class="close" aria-label="Close">✕</button><div id="lightbox-body"></div>
 <div class="cap" id="lightbox-cap"></div></div></div>'''
-    body += cta_band("Want Your Ledge Looking Like This?")
     write_page("/ledge-netting-gallery/", "Aircon Ledge Netting Gallery | %s" % NAME,
       "See examples of aircon ledges, outdoor units and bird netting for HDB and condo homes in Singapore.", body)
 
 # ---------------- RATES ----------------
-def price_table(rows, unit_labels):
-    head = "".join('<th class="num">%s</th>' % esc(u) for u in unit_labels)
-    trs = ""
-    for label, vals in rows:
-        cells = ""
-        for i in range(len(unit_labels)):
-            cells += '<td class="num">%s</td>' % (("$%s" % vals[i]) if i < len(vals) else "Quote")
-        trs += "<tr><td><b>%s</b></td>%s</tr>" % (esc(label), cells)
-    return '<div class="table-scroll"><table><tr><th>Service</th>%s</tr>%s</table></div>' % (head, trs)
+def rates_section(title, intro, tables_html, warranty=None):
+    w = warranty_line(warranty) if warranty else ""
+    i = "<p>%s</p>" % esc(intro) if intro else ""
+    return '<div class="rates-block"><h3>%s</h3>%s%s%s</div>' % (esc(title), i, tables_html, w)
 
 def build_rates():
-    pr = CFG["pricing"]; w = pr["wall_mounted"]; c = pr["cassette_ducted"]; o = pr["other"]
-    units = ["1 Unit","2 Units","3 Units","4 Units","5 Units","6 Units"]
-    wall = price_table([
-        ("General Servicing (one-time)", w["general_1_time"]),
-        ("General Servicing — 4-time package", w["general_4_time_package"]),
-        ("General Servicing — 8-time package", w["general_8_time_package"]),
-        ("Chemical Wash", w["chemical_wash"]),
-        ("Steam-Boost Chemical Treatment", w["steam_boost"]),
-        ("Chemical Overhaul", w["chemical_overhaul"]),
-    ], units)
-    cass = price_table([
-        ("General Servicing", c["general"]),
-        ("Steam-Boost Chemical Treatment", c["steam_boost"]),
-        ("Chemical Overhaul", c["chemical_overhaul"]),
-    ], units)
-    other_rows = [
-        ("Gas Top-Up — R22", "$%s" % o["gas_r22"]), ("Gas Top-Up — R32", "$%s" % o["gas_r32"]),
-        ("Gas Top-Up — R410A", "$%s" % o["gas_r410a"]),
-        ("Compressor Wash", "$%s/unit" % o["compressor_wash_per_unit"]),
-        ("Pressure Test", "from $%s" % o["pressure_test_from"]),
-        ("Ledge Wash", "$%s/unit" % pr["ledge_wash_per_unit"]),
-        ("Bird / Ledge Netting — HDPE", "from $%s" % pr["netting_hdpe_from"]),
-        ("Bird / Ledge Netting — Stainless Steel", "from $%s" % pr["netting_stainless_from"]),
-        ("Aircon Installation", "Quote on WhatsApp"),
-        ("Troubleshooting & Repair", "Quote on WhatsApp"),
-    ]
-    other = '<div class="table-scroll"><table><tr><th>Service</th><th class="num">Price</th></tr>%s</table></div>' % "".join(
-        '<tr><td><b>%s</b></td><td class="num">%s</td></tr>' % (esc(a), esc(b)) for a, b in other_rows)
-    body = page_hero("Aircon Servicing Rates 2026",
-      "Published prices in Singapore dollars. The total for your job is confirmed with you before work starts — no surprises afterwards.",
-      '<a href="/">Home</a> › Rates')
-    body += '''<section><div class="wrap"><div data-tabs>
-<div class="tabs" role="tablist">
-<button class="tab-btn active" data-target="tab-wall">Wall-Mounted Units</button>
-<button class="tab-btn" data-target="tab-cassette">Cassette &amp; Ducted</button>
-<button class="tab-btn" data-target="tab-other">Other Services</button></div>
-<div class="tab-panel active" id="tab-wall">%(wall)s
-<p style="margin-top:16px;color:var(--muted)">Package prices cover the stated number of visits for the same units. Chemical overhaul for 4 or more units is quoted based on condition.</p></div>
-<div class="tab-panel" id="tab-cassette">%(cass)s
-<p style="margin-top:16px;color:var(--muted)">Cassette and ducted chemical overhaul for 4 or more units is quoted based on access and condition.</p></div>
-<div class="tab-panel" id="tab-other">%(other)s</div>
-</div>
-<div class="note" style="margin-top:28px"><b>Good to know:</b> prices above are starting points for standard jobs. If your unit needs parts or extra work, we explain the options and cost first, and only proceed with your approval. Same-day appointments are subject to availability.</div>
-</div></section>''' % {"wall": wall, "cass": cass, "other": other}
-    body += faq_html(SERV["home_faqs"][:4], "Pricing — FAQs") + cta_band("Not Sure Which Service You Need?")
+    w, c, o = PR["wall_mounted"], PR["cassette_ducted"], PR["other"]
+    ad = PR["condenser_wash_addon"]
+    body = page_head("Aircon Servicing Rates 2026",
+      "Transparent, upfront pricing in Singapore dollars — no hidden fees. The total for your job is confirmed before work starts.")
+    body += '''<section class="tight"><div class="wrap">
+<div class="rates-banner" id="ledge-wash"><div>
+<h2>Aircon Ledge Wash — %s/unit</h2>
+<p>Standalone ledge washing at %s per unit. Book ledge netting and the ledge wash is included in the installation.</p>
+<p class="addon-line">Add-on: Outdoor Condenser Chemical Wash <b>$%s</b> per unit <s>u.p. $%s</s></p>
+</div><div class="rates-banner-img">%s</div></div>
+<h2 class="left">Wall-Mounted Aircon Servicing</h2>
+%s%s%s%s%s%s
+<h2 class="left">Cassette &amp; Ducted Aircon Servicing</h2>
+%s%s%s
+<h2 class="left">Gas Top-Up &amp; Pressure Test</h2>
+<div class="grid2 rates-duo"><div><h3>Gas Top-Up</h3>%s</div>
+<div><h3>Pressure Test</h3>%s</div></div>
+<h2 class="left">Bird / Ledge Netting</h2>
+%s
+<p class="note-line">Ledge wash is included with every netting installation. Standalone ledge wash: %s per unit.</p>
+<h2 class="left">Other Services</h2>
+%s
+<div class="note" style="margin-top:28px"><b>Good to know:</b> prices are starting points for standard jobs. If your unit needs parts or extra work, we explain the options and cost first, and only proceed with your approval. Same-day appointments are subject to availability.</div>
+</div></section>''' % (
+      LEDGE_WASH, LEDGE_WASH, ad["addon_price"], ad["usual_price"], img("outdoor-sky.webp"),
+      rates_section("General Servicing", "", unit_table(units_rows(w["general_1_time"], 7)),
+                    "7-day coverage against water leaking due to insufficient cleaning."),
+      rates_section("General Servicing — 4-Time Package", "",
+                    unit_table(units_rows(w["general_4_time_package"], 7), "Package Price") +
+                    '<p class="perks">%s</p>' % esc(" · ".join(PR["package_perks"]))),
+      rates_section("General Servicing — 8-Time Package", "",
+                    unit_table(units_rows(w["general_8_time_package"], 7), "Package Price") +
+                    '<p class="perks">%s · Best value</p>' % esc(" · ".join(PR["package_perks"]))),
+      rates_section("Chemical Wash",
+                    "A thorough clean of the coil, blower and drainage to remove dirt, mould and odour.",
+                    unit_table(units_rows(w["chemical_wash"], 7)),
+                    "7-day coverage against water leaking due to insufficient cleaning."),
+      rates_section("Steam-Boost Chemical Treatment",
+                    "High-temperature steam with coil cleanser, targeting biofilm and mould standard cleaning misses.",
+                    unit_table(units_rows(w["steam_boost"], 7)),
+                    "90-day coverage against water leaking due to insufficient cleaning."),
+      rates_section("Chemical Overhaul",
+                    "Full strip-down deep clean for heavily soiled units — fan coil, blower and drainage fully cleaned and reassembled.",
+                    unit_table(units_rows(w["chemical_overhaul"], 4)) +
+                    '<p class="note-line">Additional $%s per unit if capacity exceeds %s BTU.</p>' % (
+                        PR["btu_surcharge"]["amount_per_unit"],
+                        format(PR["btu_surcharge"]["threshold_btu"], ",")),
+                    "90-day coverage against water leakage due to insufficient cleaning."),
+      rates_section("General Servicing", "", unit_table(units_rows(c["general"], 7)),
+                    "7-day coverage against water leaking due to insufficient cleaning."),
+      rates_section("Steam-Boost Chemical Treatment", "", unit_table(units_rows(c["steam_boost"], 7)),
+                    "90-day coverage against water leaking due to insufficient cleaning."),
+      rates_section("Chemical Overhaul", "", unit_table(units_rows(c["chemical_overhaul"], 4)),
+                    "90-day coverage against water leakage due to insufficient cleaning."),
+      unit_table([("R22", "$%s" % o["gas_r22"]), ("R32", "$%s" % o["gas_r32"]),
+                  ("R410A", "$%s" % o["gas_r410a"])]),
+      unit_table([("%d System%s" % (i + 1, "s" if i else ""), "$%s" % v)
+                  for i, v in enumerate(PR["pressure_test_tiers"])]),
+      group_buy_table(), LEDGE_WASH,
+      unit_table([("Outdoor Condenser Chemical Wash", "$%s/unit" % o["compressor_wash_per_unit"]),
+                  ("Condenser wash add-on (with another service)",
+                   "$%s/unit <s>u.p. $%s</s>" % (ad["addon_price"], ad["usual_price"])),
+                  ("Aircon Installation", "Quote on WhatsApp"),
+                  ("Troubleshooting & Repair",
+                   "Diagnostic $%s, waived if repair proceeds" % PR["diagnostic_fee"]["amount"])]))
     write_page("/rates/", "Aircon Servicing Rates Singapore 2026 | %s" % NAME,
-      "General servicing from $50/unit, chemical wash from $60, overhaul from $120, packages and ledge netting from $480. Full published price tables.", body)
+      "General servicing from $50/unit, chemical wash from $60, overhaul from $120, packages, ledge wash %s and netting from $480. Full published price tables." % LEDGE_WASH, body)
 
 # ---------------- REVIEWS / CONTACT / POLICIES / 404 ----------------
 def build_reviews():
@@ -553,51 +709,54 @@ def build_reviews():
         for r in reviews:
             stars = "★" * int(r.get("rating", 5)) + "☆" * (5 - int(r.get("rating", 5)))
             cards += '''<article class="card review-card"><div class="stars">%s</div>
-<p>%s</p><b style="color:var(--navy)">%s</b><small style="color:var(--muted)">%s%s</small></article>''' % (
+<p>%s</p><b>%s</b><small>%s%s</small></article>''' % (
                 stars, esc(r["text"]), esc(r["name"]),
                 (" · " + esc(r["area"])) if r.get("area") else "",
                 (" · via " + esc(r["source"])) if r.get("source") else "")
-        inner = '<div class="grid3">%s</div>' % cards
+        inner = ""
         if not is_todo(summary):
-            inner = '<p class="lead" style="text-align:center;margin-bottom:30px">%s</p>' % esc(summary) + inner
+            inner += '<div class="rating-summary"><b>%s</b></div>' % esc(summary)
+        inner += '<div class="grid3">%s</div>' % cards
     else:
+        # Structure ready (rating summary + review cards are config-driven);
+        # stays empty until real reviews are added to site-config.json.
         inner = '''<div class="empty-state"><h3>Customer Reviews Coming Soon</h3>
 <p>We are collecting reviews from our first customers. Verified reviews will be published here exactly as customers wrote them — we do not post made-up testimonials.</p>
 <p>Used our service recently? We would love to hear how we did — message us on WhatsApp or email <a href="mailto:%s">%s</a>.</p></div>''' % (EMAIL, EMAIL)
-    body = page_hero("Customer Reviews", "What Singapore homeowners say about our aircon servicing and ledge netting work.",
-      '<a href="/">Home</a> › Reviews')
-    body += '<section><div class="wrap">%s</div></section>' % inner
+    body = page_head("Customer Reviews", "What Singapore homeowners say about our aircon servicing and ledge netting work.")
+    body += '<section class="tight"><div class="wrap">%s</div></section>' % inner
     body += cta_band("Experience It Yourself")
     write_page("/testimonials/", "Customer Reviews | %s" % NAME,
       "Verified customer reviews for %s aircon servicing and ledge netting in Singapore." % NAME, body)
 
 def build_contact():
-    phone = CFG.get("phone_display", ""); addr = CFG.get("address", "")
-    hours = CFG.get("opening_hours", ""); map_url = CFG.get("google_map_embed_url", "")
-    phone_html = esc(phone) if not is_todo(phone) else "Message us on WhatsApp"
+    addr = CFG.get("address", ""); hours = CFG.get("opening_hours", "")
+    map_url = CFG.get("google_map_embed_url", "")
+    phone_html = esc(PHONE) if PHONE_OK else "Message us on WhatsApp"
     addr_html = esc(addr) if not is_todo(addr) else "Singapore (islandwide service)"
     hours_html = esc(hours) if not is_todo(hours) else "Message us any time — we reply during operating hours"
     if not is_todo(map_url):
         map_html = '<div class="map-ph" style="padding:0"><iframe src="%s" loading="lazy" title="Map to %s"></iframe></div>' % (esc(map_url), NAME)
     else:
         map_html = '<div class="map-ph"><div><h3>Service Coverage: Islandwide</h3><p>We cover HDB, condo, landed and commercial properties across Singapore.<br>See our <a href="/locations/">service areas</a> for your neighbourhood.</p></div></div>'
-    body = page_hero("Contact Us", "The fastest way to reach us is WhatsApp — send your aircon type, number of units and preferred timing, and we will confirm price and slot.",
-      '<a href="/">Home</a> › Contact')
-    body += '''<section><div class="wrap"><div class="grid2">
+    call_btn = ('<a class="btn btn-outline-n" href="%s">Call %s</a>' % (tel_link(), esc(PHONE))) if PHONE_OK else ""
+    body = page_head("Contact Us",
+      "The fastest way to reach us is WhatsApp — send your aircon type, number of units and preferred timing, and we will confirm price and slot.")
+    body += '''<section class="tight"><div class="wrap"><div class="grid2">
 <div>
-<div class="contact-card" style="margin-bottom:22px"><h3>WhatsApp</h3>
-<p>%(phone)s</p><a class="btn btn-wa" href="%(wa)s">%(waicon)s Chat on WhatsApp</a></div>
-<div class="contact-card" style="margin-bottom:22px"><h3>Email</h3>
+<div class="contact-card" style="margin-bottom:18px"><h3>WhatsApp</h3>
+<p>%(phone)s</p><div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s Chat on WhatsApp</a>%(call)s</div></div>
+<div class="contact-card" style="margin-bottom:18px"><h3>Email</h3>
 <p><a href="mailto:%(email)s">%(email)s</a></p></div>
-<div class="contact-card" style="margin-bottom:22px"><h3>Address &amp; Hours</h3>
+<div class="contact-card" style="margin-bottom:18px"><h3>Address &amp; Hours</h3>
 <p>%(addr)s<br>%(hours)s</p></div>
 <div class="contact-card"><h3>Follow Us</h3>
 <p>Find us on social media for aircon tips and updates.</p>%(social)s</div>
 </div>
 <div>%(map)s</div>
 </div></div></section>''' % {"phone": phone_html, "wa": wa_link(), "waicon": WA_ICON,
-      "email": EMAIL, "addr": addr_html, "hours": hours_html, "map": map_html,
-      "social": social_html()}
+      "call": call_btn, "email": EMAIL, "addr": addr_html, "hours": hours_html,
+      "map": map_html, "social": social_html()}
     body += cta_band("Ready When You Are")
     write_page("/contact/", "Contact %s | WhatsApp & Email" % NAME,
       "Contact %s for aircon servicing and ledge netting in Singapore. WhatsApp booking and email %s." % (NAME, EMAIL), body)
@@ -609,99 +768,144 @@ def build_policy(url, key, desc):
         secs += "<h2>%s</h2>%s" % (esc(s["heading"]), "".join("<p>%s</p>" % esc(x) for x in s["paragraphs"]))
         if s.get("list"):
             secs += '<ul class="check">%s</ul>' % "".join("<li>%s</li>" % esc(x) for x in s["list"])
-    body = page_hero(p["title"], "Last updated: December 2026. Questions about this policy? Email %s." % EMAIL,
-      '<a href="/">Home</a> › %s' % esc(p["title"]))
-    body += '<section><div class="wrap"><div class="article">%s</div></div></section>' % secs
+    body = page_head(p["title"], "Last updated: December 2026. Questions about this policy? Email %s." % EMAIL)
+    body += '<section class="tight"><div class="wrap"><div class="article">%s</div></div></section>' % secs
     write_page(url, "%s | %s" % (p["title"], NAME), desc, body)
 
 def build_404():
     body = '''<section><div class="wrap" style="text-align:center;padding:40px 0">
-<span class="eyebrow">404</span><h1>Page Not Found</h1>
+<h1>Page Not Found</h1>
 <p class="lead">The page you are looking for may have moved. Try our services, rates or blog instead.</p>
 <p><a class="btn btn-navy" href="/">Back to Home</a>
 <a class="btn btn-wa" href="%s" style="margin-left:10px">%s WhatsApp Us</a></p></div></section>''' % (wa_link(), WA_ICON)
     write_page("/404.html", "Page Not Found | %s" % NAME, "The page you requested could not be found.", body)
 
 # ---------------- LOCATIONS ----------------
-def area_grid(prefix):
-    return "".join('<a href="%s%s/">%s <small>%s</small></a>' % (prefix, a["slug"], esc(a["name"]), esc(a["region"])) for a in AREAS)
+def area_grid(prefix, areas=None):
+    return "".join('<a href="%s%s/">%s <small>%s</small></a>' % (prefix, a["slug"], esc(a["name"]), esc(a["region"]))
+                   for a in (areas if areas is not None else AREAS))
+
+def region_groups(prefix):
+    out = ""
+    for region in REGION_ORDER:
+        group = [a for a in AREAS if a["region"] == region]
+        if group:
+            out += '<h2 class="left region-head">%s</h2><div class="area-grid">%s</div>' % (
+                esc(region), area_grid(prefix, group))
+    return out
+
+def why_choose_html(area_name):
+    items = [("tag", "Published Prices", "Rates are listed upfront and confirmed before we start."),
+             ("clock", "Flexible Slots", "Same-day appointments subject to availability in %s." % area_name),
+             ("shield", "Warranty Cover", "Every job carries the warranty period stated on our Rates page.")]
+    return '<div class="grid3">%s</div>' % "".join(
+        '<article class="card icon-card"><div class="ic">%s</div><h3>%s</h3><p>%s</p></article>'
+        % (icon(i, 40), esc(t), esc(x)) for i, t, x in items)
+
+def location_common(a, netting=False):
+    """Sub-areas, areas covered, MRT, services, why-choose-us, other areas."""
+    prefix = "/aircon-ledge-netting/locations/" if netting else "/locations/"
+    subs = "".join('<div class="sub-card">%s<b>%s</b></div>' % (icon("pin", 24), esc(s))
+                   for s in a.get("sub_areas", []))
+    mrt = "".join('<li>%s</li>' % esc(m) for m in a.get("mrt", []))
+    covered = ", ".join(esc(s) for s in a.get("sub_areas", []))
+    featured = [EXTRA["aircon-ledge-netting"]] + SERV["services"][:2] if netting else \
+               SERV["services"][:3]
+    svc_cards = "".join(service_card(s) for s in featured)
+    others = [x for x in AREAS if x["slug"] != a["slug"]]
+    return '''<h2 class="left">Areas We Cover in %(area)s</h2>
+<div class="grid4 sub-grid">%(subs)s</div>
+<p>Our team covers %(covered)s and the rest of %(area)s, for HDB flats, condominiums, landed homes and commercial units.</p>
+<h2 class="left">Nearest MRT Stations</h2>
+<div class="mrt-box"><span class="ic">%(train)s</span><ul>%(mrt)s</ul></div>
+<h2 class="left">Our Services</h2><div class="grid3">%(svc)s</div>
+<p><a class="more" href="/services/">See all 11 services →</a></p>
+<h2 class="left">Why Choose %(name)s</h2>%(why)s
+<h2 class="left">Other Areas We Serve</h2>
+<div class="area-grid">%(others)s</div>''' % {
+      "area": esc(a["name"]), "subs": subs, "covered": covered, "train": icon("train", 30),
+      "mrt": mrt, "svc": svc_cards, "name": NAME, "why": why_choose_html(a["name"]),
+      "others": area_grid(prefix, others)}
 
 def build_locations():
-    body = page_hero("Aircon Service Areas",
-      "We provide aircon servicing, repairs, installation and ledge netting across Singapore. Choose your area for local details and prices.",
-      '<a href="/">Home</a> › Service Areas')
-    body += '<section><div class="wrap"><div class="area-grid">%s</div></div></section>' % area_grid("/locations/")
+    body = page_head("Aircon Service Areas",
+      "We provide aircon servicing, repairs, installation and ledge netting across 32 towns and estates islandwide. Choose your area for local details and prices.")
+    body += '<section class="tight"><div class="wrap">%s</div></section>' % region_groups("/locations/")
     body += cta_band("Don't See Your Area?")
     write_page("/locations/", "Aircon Service Areas in Singapore | %s" % NAME,
       "Aircon servicing and repairs across 32 Singapore neighbourhoods, from Woodlands to Tampines and Jurong to Pasir Ris.", body)
 
-    body = page_hero("Ledge Netting Service Areas",
-      "Bird-proof aircon ledge netting for HDB and condo homes across Singapore. Choose your area for local details.",
-      '<a href="/">Home</a> › <a href="/aircon-ledge-netting/">Ledge Netting</a> › Service Areas')
-    body += '<section><div class="wrap"><div class="area-grid">%s</div></div></section>' % area_grid("/aircon-ledge-netting/locations/")
+    body = page_head("Ledge Netting Service Areas",
+      "Bird-proof aircon ledge netting for HDB and condo homes across Singapore. Choose your area for local details.")
+    body += '<section class="tight"><div class="wrap">%s</div></section>' % region_groups("/aircon-ledge-netting/locations/")
     body += cta_band("Protect Your Ledge")
     write_page("/aircon-ledge-netting/locations/", "Ledge Netting Service Areas | %s" % NAME,
       "Aircon ledge bird netting installation across 32 Singapore neighbourhoods, HDPE from $480.", body)
 
-    svc_rows = "".join('<li><a href="/services/%s/">%s</a> — %s</li>' % (s["slug"], esc(s["name"]), esc(s["from_price"])) for s in SERV["services"])
+    call_btn = ('<a class="btn btn-outline-n" href="%s">Call %s</a>' % (tel_link(), esc(PHONE))) if PHONE_OK \
+               else '<a class="btn btn-outline-n" href="/rates/">View Rates</a>'
     for a in AREAS:
-        nearby = "".join('<a href="/locations/%s/">%s <small>%s</small></a>' % (n, esc(AREA_BY_SLUG[n]["name"]), esc(AREA_BY_SLUG[n]["region"]))
-                         for n in a["nearby"] if n in AREA_BY_SLUG)
-        faqs = [{"q": f["q"].replace("{area}", a["name"]), "a": f["a"].replace("{area}", a["name"])} for f in LOC["location_faqs"]]
-        body = page_hero("Aircon Servicing in %s" % a["name"],
+        faqs = [{"q": f["q"].replace("{area}", a["name"]), "a": f["a"].replace("{area}", a["name"])}
+                for f in LOC["location_faqs"]]
+        body = page_head("Aircon Servicing in %s" % a["name"],
           "General servicing from $50/unit, chemical wash, repairs and installation for %s homes and businesses." % a["name"],
-          '<a href="/">Home</a> › <a href="/locations/">Service Areas</a> › %s' % esc(a["name"]))
-        body += '''<section><div class="wrap"><div class="grid2">
-<div><h2>Aircon Care for %(area)s Homes</h2><p>%(blurb)s</p>
-<p>Whether your unit needs a routine service, a deep chemical clean or a repair, our team covers %(area)s and the surrounding %(region)s neighbourhoods. Prices are published on our <a href="/rates/">Rates page</a> and confirmed before we begin.</p>
-<a class="btn btn-wa" href="%(wa)s">%(waicon)s Book in %(area)s</a></div>
-<div><h2>Services &amp; Starting Prices</h2><ul class="check">%(svc)s</ul>
-<p>Also available in %(area)s: <a href="/aircon-ledge-netting/locations/%(slug)s/">aircon ledge bird netting</a> from $480.</p></div>
-</div></div></section>
-<section class="soft"><div class="wrap"><div class="section-head"><h2>Nearby Areas We Cover</h2></div>
-<div class="area-grid">%(nearby)s</div></div></section>''' % {
-          "area": esc(a["name"]), "blurb": esc(a["blurb"]), "region": esc(a["region"].lower()),
-          "wa": wa_link(), "waicon": WA_ICON, "svc": svc_rows, "slug": a["slug"], "nearby": nearby}
+          back=("/locations/", "All Service Areas"))
+        body += '''<section class="tight"><div class="wrap">
+<div class="cta-row" style="margin-bottom:28px"><a class="btn btn-wa" href="%(wa)s">%(waicon)s WhatsApp Us</a>%(call)s</div>
+<h2 class="left">Aircon Care for %(area)s Homes</h2><p>%(blurb)s</p>
+<p>Whether your unit needs a routine service, a deep chemical clean or a repair, our team covers %(area)s and the surrounding %(region)s neighbourhoods. Prices are published on our <a href="/rates/">Rates page</a> and confirmed before we begin. Also available in %(area)s: <a href="/aircon-ledge-netting/locations/%(slug)s/">aircon ledge bird netting</a> from $480, ledge wash included.</p>
+%(common)s
+</div></section>''' % {"wa": wa_link(), "waicon": WA_ICON, "call": call_btn,
+          "area": esc(a["name"]), "blurb": esc(a["blurb"]), "region": esc(a["region"]),
+          "slug": a["slug"], "common": location_common(a, netting=False)}
         body += faq_html(faqs, "Aircon Servicing in %s — FAQs" % a["name"])
         body += cta_band("Book Aircon Servicing in %s" % a["name"])
         write_page("/locations/%s/" % a["slug"], "Aircon Servicing %s | From $50/Unit | %s" % (a["name"], NAME),
           "Aircon servicing, chemical wash and repairs in %s, Singapore. General servicing from $50/unit — book on WhatsApp." % a["name"], body)
 
-        nearby_n = "".join('<a href="/aircon-ledge-netting/locations/%s/">%s <small>%s</small></a>' % (n, esc(AREA_BY_SLUG[n]["name"]), esc(AREA_BY_SLUG[n]["region"]))
-                           for n in a["nearby"] if n in AREA_BY_SLUG)
-        faqs_n = [{"q": f["q"].replace("{area}", a["name"]), "a": f["a"].replace("{area}", a["name"])} for f in LOC["netting_location_faqs"]]
-        pr = CFG["pricing"]
-        body = page_hero("Aircon Ledge Netting in %s" % a["name"],
-          "HDPE netting from $%s and stainless steel from $%s for %s HDB and condo ledges, ledge cleaning included." % (
-              pr["netting_hdpe_from"], pr["netting_stainless_from"], a["name"]),
-          '<a href="/">Home</a> › <a href="/aircon-ledge-netting/">Ledge Netting</a> › %s' % esc(a["name"]))
-        body += '''<section><div class="wrap"><div class="grid2">
-<div><h2>Bird-Proof Your %(area)s Ledge</h2><p>%(blurb)s</p>
-<p>Pigeons nesting on the ledge leave droppings that stain walls, block drainage and can damage the condenser. A fitted net keeps birds out permanently while airflow to your unit stays unobstructed. See materials and process on our <a href="/aircon-ledge-netting/">ledge netting page</a>.</p>
-<a class="btn btn-wa" href="%(wa)s">%(waicon)s Get a Quote in %(area)s</a></div>
-<div class="hero-art hero-photo">%(art)s</div>
-</div></div></section>
-<section class="soft"><div class="wrap"><div class="section-head"><h2>Nearby Areas We Cover</h2></div>
-<div class="area-grid">%(nearby)s</div></div></section>''' % {
-          "area": esc(a["name"]), "blurb": esc(a["blurb"]), "wa": wa_link(), "waicon": WA_ICON,
-           "art": img(["outdoor-sky.webp","brick-building.webp","residential-unit.webp","ladder-unit.webp","old-house-units.webp","pigeons-ledge.webp"][sum(a["slug"].encode()) % 6]),
-          "nearby": nearby_n}
+        faqs_n = [{"q": f["q"].replace("{area}", a["name"]), "a": f["a"].replace("{area}", a["name"])}
+                  for f in LOC["netting_location_faqs"]]
+        body = page_head("Aircon Ledge Netting in %s" % a["name"],
+          "HDPE netting from $%s and stainless steel from $%s for %s HDB and condo ledges, ledge wash included." % (
+              PR["netting_hdpe_from"], PR["netting_stainless_from"], a["name"]),
+          back=("/aircon-ledge-netting/locations/", "All Netting Areas"))
+        body += '''<section class="tight"><div class="wrap">
+<div class="cta-row" style="margin-bottom:28px"><a class="btn btn-wa" href="%(wa)s">%(waicon)s WhatsApp Us</a>%(call)s</div>
+<div class="grid2"><div>
+<h2 class="left">Bird-Proof Your %(area)s Ledge</h2><p>%(blurb)s</p>
+<p>Pigeons nesting on the ledge leave droppings that stain walls, block drainage and can damage the condenser. A fitted net keeps birds out while airflow to your unit stays unobstructed. See materials, group-buy rates and process on our <a href="/aircon-ledge-netting/">ledge netting page</a>. Standalone ledge wash is %(ledge)s per unit, and it is included free with every netting installation.</p>
+</div><div class="hero-photo plain-photo">%(art)s</div></div>
+%(common)s
+</div></section>''' % {"wa": wa_link(), "waicon": WA_ICON, "call": call_btn,
+          "area": esc(a["name"]), "blurb": esc(a["blurb"]), "ledge": LEDGE_WASH,
+          "art": img(["outdoor-sky.webp","brick-building.webp","residential-unit.webp",
+                      "ladder-unit.webp","old-house-units.webp","pigeons-ledge.webp"][sum(a["slug"].encode()) % 6]),
+          "common": location_common(a, netting=True)}
         body += faq_html(faqs_n, "Ledge Netting in %s — FAQs" % a["name"])
         body += cta_band("Protect Your %s Ledge" % a["name"])
         write_page("/aircon-ledge-netting/locations/%s/" % a["slug"],
-          "Aircon Ledge Netting %s | From $%s | %s" % (a["name"], pr["netting_hdpe_from"], NAME),
-          "Bird-proof aircon ledge netting in %s, Singapore. HDPE from $%s with ledge cleaning included." % (a["name"], pr["netting_hdpe_from"]), body)
+          "Aircon Ledge Netting %s | From $%s | %s" % (a["name"], PR["netting_hdpe_from"], NAME),
+          "Bird-proof aircon ledge netting in %s, Singapore. HDPE from $%s with ledge wash included." % (a["name"], PR["netting_hdpe_from"]), body)
 
 # ---------------- BLOG ----------------
+def blog_price_table():
+    o = PR["other"]
+    rows = [("General servicing", "from $50/unit"), ("Chemical wash", "from $60/unit"),
+            ("Chemical overhaul", "from $120/unit"), ("Steam-Boost treatment", "from $80/unit"),
+            ("Gas top-up (R22 / R32 / R410A)", "$%s / $%s / $%s" % (o["gas_r22"], o["gas_r32"], o["gas_r410a"])),
+            ("Pressure test", "from $%s" % PR["pressure_test_tiers"][0]),
+            ("Ledge wash (standalone)", "%s/unit" % LEDGE_WASH),
+            ("Ledge netting — HDPE / stainless", "from $%s / $%s" % (PR["netting_hdpe_from"], PR["netting_stainless_from"]))]
+    return unit_table(rows)
+
 def build_blog():
     pills = '<button class="pill active" data-cat="All">All</button>' + "".join(
         '<button class="pill" data-cat="%s">%s</button>' % (esc(c), esc(c)) for c in CATS)
     cards = "".join(post_card(a) for a in ARTICLES)
-    body = page_hero("Blog & Guides",
-      "Practical guides on aircon care, servicing costs and keeping pigeons off your ledge, written for Singapore homeowners.",
-      '<a href="/">Home</a> › Blogs')
-    body += '''<section><div class="wrap"><div class="pills">%s</div>
-<p id="post-count" style="color:var(--muted);font-weight:650"></p>
+    body = page_head("Blog & Guides",
+      "Practical guides on aircon care, servicing costs and keeping pigeons off your ledge, written for Singapore homeowners.")
+    body += '''<section class="tight"><div class="wrap"><div class="pills">%s</div>
+<p id="post-count" class="muted" style="font-weight:600"></p>
 <div class="grid3" id="post-list">%s</div>
 <div class="pager"><button id="pg-prev">← Prev</button><span id="pg-info"></span><button id="pg-next">Next →</button></div>
 </div></section>''' % (pills, cards)
@@ -711,37 +915,75 @@ def build_blog():
 
     for c in CATS:
         arts = [a for a in ARTICLES if a["category"] == c]
-        body = page_hero(c, "Articles in the %s category." % c,
-          '<a href="/">Home</a> › <a href="/blogs/">Blogs</a> › %s' % esc(c))
-        body += '<section><div class="wrap"><div class="grid3">%s</div></div></section>' % "".join(post_card(a) for a in arts)
+        body = page_head(c, "Articles in the %s category." % c, back=("/blogs/", "All Articles"))
+        body += '<section class="tight"><div class="wrap"><div class="grid3">%s</div></div></section>' % \
+                "".join(post_card(a) for a in arts)
         body += cta_band("Need Help With Your Aircon?")
         write_page("/post/category/%s/" % cat_slug(c), "%s Articles | %s Blog" % (c, NAME),
           "%s guides and articles from %s, Singapore." % (c, NAME), body)
 
-    for a in ARTICLES:
+    ordered = sorted(ARTICLES, key=lambda a: a["date"])  # oldest -> newest for prev/next
+    for idx, a in enumerate(ordered):
         secs = ""
         for s in a["sections"]:
-            secs += "<h2>%s</h2>%s" % (esc(s["heading"]), "".join("<p>%s</p>" % esc(p) for p in s["paragraphs"]))
+            secs += "<h2>%s</h2>%s" % (esc(s["heading"]),
+                                       "".join("<p>%s</p>" % esc(p) for p in s["paragraphs"]))
         related = [x for x in ARTICLES if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
         if len(related) < 3:
             related += [x for x in ARTICLES if x not in related and x["slug"] != a["slug"]][:3 - len(related)]
         schema = {"@context":"https://schema.org","@type":"Article","headline":a["title"],
           "datePublished":a["date"],"author":{"@type":"Organization","name":NAME},
           "publisher":{"@type":"Organization","name":NAME}}
-        body = '''<div class="page-hero"><div class="wrap">
-<div class="crumbs"><a href="/">Home</a> › <a href="/blogs/">Blogs</a> › <a href="/post/category/%s/">%s</a></div>
-<h1>%s</h1><p>%s · %s min read</p></div></div>''' % (
-            cat_slug(a["category"]), esc(a["category"]), esc(a["title"]), esc(a["date"]), a["read_minutes"])
-        body += '<section><div class="wrap"><article class="article"><p class="lead">%s</p><figure class="article-img">%s</figure>%s</article></div></section>' % (
-            esc(a["excerpt"]), img(article_image(a)), secs)
+        quick = ('<div class="callout quick"><b>Quick Answer</b><p>%s</p></div>' % esc(a["quick_answer"])) \
+                if a.get("quick_answer") else ""
+        facts = ""
+        if a.get("key_facts"):
+            facts = '<div class="callout facts"><b>Key Facts</b><ul>%s</ul></div>' % "".join(
+                "<li>%s</li>" % esc(f) for f in a["key_facts"])
+        prev_a = ordered[idx - 1] if idx > 0 else None
+        next_a = ordered[idx + 1] if idx + 1 < len(ordered) else None
+        prev_html = ('<a class="pn prev" href="/post/%s/"><small>← Previous</small><b>%s</b></a>'
+                     % (prev_a["slug"], esc(prev_a["title"]))) if prev_a else "<span></span>"
+        next_html = ('<a class="pn next" href="/post/%s/"><small>Next →</small><b>%s</b></a>'
+                     % (next_a["slug"], esc(next_a["title"]))) if next_a else "<span></span>"
+        body = '''<section class="article-section"><div class="wrap"><article class="article">
+<p class="back-link"><a href="/blogs/">← All Articles</a></p>
+<a class="cat-pill" href="/post/category/%s/">%s</a>
+<h1>%s</h1>
+<p class="byline">By %s Team · %s · %s min read</p>
+%s%s
+<figure class="article-img">%s<figcaption>%s (representative photo)</figcaption></figure>
+%s
+<h2>Our Prices at a Glance</h2>%s
+<p>Full tables are on our <a href="/rates/">Rates page</a>; your total is confirmed before work starts.</p>
+<h2>Sources &amp; Further Reading</h2>
+<ul class="sources">
+<li><a href="https://www.hdb.gov.sg/" rel="noopener">Housing &amp; Development Board (HDB)</a> — flat and ledge guidance for homeowners</li>
+<li><a href="https://www.nea.gov.sg/" rel="noopener">National Environment Agency (NEA)</a> — pest and bird management guidance</li>
+<li><a href="/rates/">%s Rates</a> — the published prices quoted in this article</li></ul>
+</article></div></section>''' % (
+            cat_slug(a["category"]), esc(a["category"]), esc(a["title"]), NAME,
+            fmt_date(a["date"]), a["read_minutes"], quick, facts,
+            img(article_image(a)), esc(IMAGES[article_image(a)]["alt"]), secs,
+            blog_price_table(), NAME)
         body += faq_html(a["faqs"], "Common Questions")
-        body += '''<section><div class="wrap"><div class="section-head"><h2>Related Articles</h2></div>
-<div class="grid3">%s</div></div></section>''' % "".join(post_card(x) for x in related)
+        body += '''<section class="tight"><div class="wrap">
+<div class="prev-next">%s%s</div>
+<h2 class="left">Related Articles</h2>
+<div class="grid3">%s</div></div></section>''' % (
+            prev_html, next_html, "".join(post_card(x, with_image=True) for x in related))
         body += cta_band("Questions About Your Aircon or Ledge?")
         write_page("/post/%s/" % a["slug"], "%s | %s" % (a["title"], NAME), a["excerpt"], body,
           '<script type="application/ld+json">%s</script>' % json.dumps(schema))
 
 # ---------------- ASSETS / SEO FILES / MAIN ----------------
+OLD_AREA_SLUGS = {"downtown": "downtown-core-marina-bay-outram",
+                  "orchard": "orchard-river-valley-newton",
+                  "kallang": "kallang-whampoa"}
+OLD_CATEGORIES = {"ledge-netting": "bird-control",
+                  "bird-control-singapore": "bird-control",
+                  "aircall-news": "bird-control"}
+
 def build_assets():
     assets = os.path.join(DIST, "assets"); os.makedirs(assets, exist_ok=True)
     shutil.copy(os.path.join(ROOT, "src/style.css"), os.path.join(assets, "style.css"))
@@ -752,12 +994,13 @@ def build_assets():
         if fn.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
             shutil.copy(os.path.join(img_src, fn), os.path.join(img_dst, fn))
     favicon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
-      '<circle cx="24" cy="24" r="23" fill="#0a2a4d"/>'
-      '<g stroke="#35c4e8" stroke-width="3.6" stroke-linecap="round"><path d="M24 9v30M11 16.5l26 15M37 16.5l-26 15"/></g>'
-      '<circle cx="24" cy="24" r="4.4" fill="#fff"/></svg>')
+      '<circle cx="24" cy="24" r="23" fill="#0a6dbe"/>'
+      '<g stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"><path d="M24 9v30M11 16.5l26 15M37 16.5l-26 15"/></g>'
+      '<circle cx="24" cy="24" r="4.4" fill="#bfe6f7"/></svg>')
     open(os.path.join(assets, "favicon.svg"), "w").write(favicon)
     open(os.path.join(assets, "logo.svg"), "w").write(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48">%s</svg>' % logo_svg()[logo_svg().find(">")+1:-6])
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 32">%s</svg>'
+      % logo_svg()[logo_svg().find(">")+1:-6])
     og = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">'
       '<rect width="1200" height="630" fill="#0a2a4d"/>'
       '<g stroke="#35c4e8" stroke-width="10" stroke-linecap="round"><path d="M180 190v250M72 252l216 125M288 252L72 377"/></g>'
@@ -778,17 +1021,25 @@ def build_assets():
     open(os.path.join(DIST, "_headers"), "w").write(
       "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
       "  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
-    open(os.path.join(DIST, "_redirects"), "w").write(
-      "/gallery /ledge-netting-gallery/ 301\n/gallery/ /ledge-netting-gallery/ 301\n"
-      "/reviews /testimonials/ 301\n/reviews/ /testimonials/ 301\n"
-      "/service-areas /locations/ 301\n/service-areas/ /locations/ 301\n")
+    redirects = ["/gallery /ledge-netting-gallery/ 301", "/gallery/ /ledge-netting-gallery/ 301",
+                 "/reviews /testimonials/ 301", "/reviews/ /testimonials/ 301",
+                 "/service-areas /locations/ 301", "/service-areas/ /locations/ 301"]
+    for old, new in OLD_AREA_SLUGS.items():
+        redirects.append("/locations/%s /locations/%s/ 301" % (old, new))
+        redirects.append("/locations/%s/ /locations/%s/ 301" % (old, new))
+        redirects.append("/aircon-ledge-netting/locations/%s /aircon-ledge-netting/locations/%s/ 301" % (old, new))
+        redirects.append("/aircon-ledge-netting/locations/%s/ /aircon-ledge-netting/locations/%s/ 301" % (old, new))
+    for old, new in OLD_CATEGORIES.items():
+        redirects.append("/post/category/%s /post/category/%s/ 301" % (old, new))
+        redirects.append("/post/category/%s/ /post/category/%s/ 301" % (old, new))
+    open(os.path.join(DIST, "_redirects"), "w").write("\n".join(redirects) + "\n")
 
 def main():
     if os.path.isdir(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
     build_home()
     build_services_index()
-    for i, s in enumerate(SERV["services"]): build_service_detail(s, i)
+    for s in SERV["services"]: build_service_detail(s)
     build_netting(); build_gallery(); build_rates()
     build_reviews(); build_contact()
     build_policy("/privacy-policy/", "privacy", "How %s collects, uses and protects your personal data." % NAME)

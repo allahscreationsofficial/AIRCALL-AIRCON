@@ -1,0 +1,840 @@
+{
+  "about_paragraphs": [
+    "AIRCALL Aircon provides aircon servicing, cleaning, repair and installation support for homes and small offices in Singapore, along with bird and ledge netting for outdoor units. From routine general servicing to chemical cleaning, gas top-ups, troubleshooting and new installations, our work covers the everyday needs of keeping a home cool and comfortable.",
+    "We believe pricing should be clear before work starts. That is why our common services have stated starting prices, and larger jobs such as installation and repair are quoted after we understand the scope. If we find something unexpected during a visit, we explain the options and costs so you can decide without pressure.",
+    "Care in the details matters to us: protecting your floors and furniture, cleaning up after the job, and testing every unit before we leave. We also take time to explain what we did and what to watch for, so you understand the condition of your aircon rather than simply receiving a bill.",
+    "Whether your aircon needs a routine clean, has stopped cooling, or birds have taken over the ledge, you can reach out with a description of the problem and your area. We will advise on the suitable service, confirm the price, and arrange a visit at a time that works for you."
+  ],
+  "extra_services": [
+    {
+      "benefits": [
+        "Stops birds nesting and roosting on the ledge",
+        "Keeps droppings and debris away from the outdoor unit",
+        "Maintains airflow so the condenser can work normally",
+        "Reduces cleaning and hygiene problems at home"
+      ],
+      "faqs": [
+        {
+          "a": "HDPE netting starts from $480 and stainless steel netting from $780. The final price depends on ledge size, access and the material you choose.",
+          "q": "How much does ledge netting cost?"
+        },
+        {
+          "a": "No, the mesh openings allow air to pass through while keeping birds out. We fit it so the condenser can still draw and release air properly.",
+          "q": "Will netting block airflow to my aircon?"
+        },
+        {
+          "a": "Yes, netting is fitted with servicing in mind, and sections can be opened or removed by a technician when access is needed.",
+          "q": "Can the outdoor unit still be serviced after netting is installed?"
+        },
+        {
+          "a": "HDPE is a cost-effective, weather-resistant option for most ledges. Stainless steel is stronger and longer-lasting, and suits exposed or high-traffic spots. We can advise based on your ledge.",
+          "q": "Which material should I choose, HDPE or stainless steel?"
+        },
+        {
+          "q": "Is a ledge wash included with netting installation?",
+          "a": "Yes. Washing the ledge before the net is fitted is included in the netting installation, so droppings and debris are not trapped behind the mesh. If you only need the wash on its own, a standalone ledge wash starts from {ledge_wash} per unit."
+        }
+      ],
+      "from_price": "from $480",
+      "included": [
+        "Site check of ledge size, access and fixing points",
+        "Ledge wash included before fitting, with loose debris cleared from the ledge area",
+        "Supply and fitting of HDPE or stainless steel netting",
+        "Secure fastening around the ledge opening and unit",
+        "Check that airflow and servicing access are not blocked",
+        "Final inspection and tidy-up of the work area"
+      ],
+      "intro": "Aircon ledges are sheltered, warm spots that birds often choose for nesting, leaving droppings, feathers and debris around the outdoor unit. Ledge netting closes off the space with a fitted mesh so birds cannot settle there, while air still flows freely to the condenser. It is a tidy, long-term way to keep the ledge clean and the unit accessible for servicing.",
+      "name": "Bird / Ledge Netting",
+      "process": [
+        {
+          "text": "We measure the ledge, check how the outdoor unit sits, and confirm the netting material and fixing method.",
+          "title": "Site assessment"
+        },
+        {
+          "text": "Loose nesting material and debris are cleared so the net can be fitted against a clean surface.",
+          "title": "Preparation"
+        },
+        {
+          "text": "The net is cut to size, tensioned and fastened around the opening so there are no gaps birds can slip through.",
+          "title": "Fitting"
+        },
+        {
+          "text": "We inspect edges and fixings, confirm the unit can still be serviced, and clear up before leaving.",
+          "title": "Final check"
+        }
+      ],
+      "short": "Netting fitted over aircon ledges to keep birds from nesting around the outdoor unit.",
+      "slug": "aircon-ledge-netting"
+    },
+    {
+      "benefits": [
+        "Cleaner, more hygienic ledge and window area",
+        "Removes odours from droppings and trapped dirt",
+        "Helps keep the outdoor unit area clear for servicing",
+        "Good preparation before fitting bird netting"
+      ],
+      "faqs": [
+        {
+          "a": "Ledge washing starts from {ledge_wash} per unit. Heavily soiled ledges or difficult access may affect the final quotation.",
+          "q": "How much does a ledge wash cost?"
+        },
+        {
+          "a": "Yes, cleaning first gives a fresh start and lets the netting be fitted properly. The two services can be arranged in the same visit.",
+          "q": "Should I wash the ledge before installing netting?"
+        },
+        {
+          "a": "We work carefully and use controlled amounts of water. Let us know about any building rules so we can plan the wash accordingly.",
+          "q": "Will water from the wash affect neighbours below?"
+        },
+        {
+          "a": "It depends on bird activity and exposure. With netting in place, washing is needed far less often; without it, periodic cleaning may be required.",
+          "q": "How often should a ledge be washed?"
+        }
+      ],
+      "from_price": "{ledge_wash}/unit",
+      "included": [
+        "Removal of loose debris, feathers and nesting material",
+        "Scrubbing and washing of the ledge surface",
+        "Cleaning around the outdoor unit base and drainage area",
+        "Rinsing of the washed area",
+        "Basic check of ledge drainage outlet",
+        "Tidy-up and disposal of collected waste"
+      ],
+      "intro": "Over time, aircon ledges collect bird droppings, dust, leaves and grime that are unpleasant and unhygienic, especially near windows and laundry areas. A ledge wash clears and washes the surface around the outdoor unit so the area is clean again. It pairs well with netting installation or an outdoor condenser chemical wash.",
+      "name": "Ledge Wash",
+      "process": [
+        {
+          "text": "We confirm safe access to the ledge and protect the surrounding area before starting.",
+          "title": "Access check"
+        },
+        {
+          "text": "Droppings, leaves and loose material are scraped and collected for disposal.",
+          "title": "Debris clearing"
+        },
+        {
+          "text": "The ledge surface is scrubbed and washed, including corners and the area under and around the unit where reachable.",
+          "title": "Washing"
+        },
+        {
+          "text": "The area is rinsed, drainage is checked, and the finished ledge is inspected with you where possible.",
+          "title": "Rinse and check"
+        }
+      ],
+      "short": "Cleaning of the aircon ledge to remove droppings, dirt and debris around the outdoor unit.",
+      "slug": "ledge-wash"
+    }
+  ],
+  "home_faqs": [
+    {
+      "a": "Our general servicing starts from $50 per unit, chemical wash from $60 per unit and chemical overhaul from $120 per unit. Gas top-up depends on the refrigerant type, while installation and repair are quoted after we understand the job. We confirm the price with you before work begins.",
+      "q": "How much does aircon servicing cost in Singapore?"
+    },
+    {
+      "a": "For aircons used daily, general servicing every three to four months keeps filters, coils and drainage in good shape. Units used only now and then can usually be serviced about twice a year. A deeper chemical clean once or twice a year helps if dirt and odours build up.",
+      "q": "How often should I service my aircon?"
+    },
+    {
+      "a": "A chemical wash treats the cooling coil while the unit stays on the wall, which suits moderate dirt and odour build-up. A chemical overhaul removes and dismantles the whole fan coil unit so each part is washed separately, which is better for heavy clogging, persistent leaking or a long gap since the last service.",
+      "q": "What is the difference between a chemical wash and a chemical overhaul?"
+    },
+    {
+      "a": "Same-day appointments may be available depending on the day's schedule and your location. Contact us early in the day with your area and the service you need, and we will confirm the earliest slot we can offer.",
+      "q": "Do you offer same-day aircon servicing?"
+    },
+    {
+      "a": "We service commonly used residential brands in Singapore, including wall-mounted, ceiling cassette and ducted systems where access allows. If you are unsure, share your brand and model when booking and we will confirm.",
+      "q": "Which aircon brands do you service?"
+    },
+    {
+      "a": "We work in HDB flats, condominiums, landed houses and small offices. Let us know your property type and where the outdoor unit is located so we can plan access, especially for ledges and balconies.",
+      "q": "What types of homes do you cover?"
+    },
+    {
+      "a": "We serve homes and small offices across Singapore. Share your postal code or neighbourhood when you contact us, and we will confirm availability and the earliest appointment for your area.",
+      "q": "Which areas in Singapore do you serve?"
+    }
+  ],
+  "netting": {
+    "faqs": [
+      {
+        "a": "HDPE netting starts from $480 and stainless steel netting from $780. The final price depends on the ledge size, access conditions and material chosen, and is confirmed before installation.",
+        "q": "How much does aircon ledge netting cost?"
+      },
+      {
+        "a": "No. The mesh allows air to pass through freely, so the outdoor unit can still release heat normally. We fit the net with enough clearance around the unit.",
+        "q": "Will netting affect my aircon's cooling?"
+      },
+      {
+        "a": "Yes. Netting is installed with servicing access in mind, and a technician can open or remove a section when needed and refit it afterwards.",
+        "q": "Can technicians still service the outdoor unit?"
+      },
+      {
+        "a": "Yes, and it is included: a ledge wash is part of our netting installation, so droppings and debris are cleaned away before the net goes up rather than trapped behind it. If you only want the cleaning without netting, a standalone ledge wash starts from {ledge_wash} per unit.",
+        "q": "Should the ledge be washed before netting is installed?"
+      },
+      {
+        "a": "HDPE suits most residential ledges and is the more affordable option. Stainless steel offers extra strength and durability for exposed locations. We can recommend based on your ledge during assessment.",
+        "q": "Which netting material is right for my home?"
+      },
+      {
+        "q": "Do I need permission from HDB, the town council or my condo management?",
+        "a": "Rules differ between estates and developments, so it is worth checking with your town council or condo management before installation. We can describe the scope of work and share photos of the proposed fitting if they ask for details."
+      },
+      {
+        "q": "Can neighbours book together for a group-buy price?",
+        "a": "Yes. For group bookings of 2 to 5 units, HDPE netting starts from $440 per unit and stainless steel from $740 per unit. For 6 or more units, HDPE starts from $420 per unit and stainless steel from $720 per unit, compared with the standard starting prices of $480 for HDPE and $780 for stainless steel. Final prices still depend on each ledge's size and access."
+      },
+      {
+        "q": "How long does installation take, and can the netting be removed later?",
+        "a": "Timing depends on the ledge size, access and how much cleaning is needed first, so we confirm the expected duration with your quotation. The netting is not permanent: a technician can open or remove a section for servicing or renovation and refit it afterwards, though fixing points may leave small marks depending on the method used."
+      }
+    ],
+    "included": [
+      "Site assessment and measurement of the ledge",
+      "Ledge wash included before fitting, including clearing of loose debris and nesting material so the net goes up against a clean surface",
+      "Supply of the chosen netting material and fixings",
+      "Fitting and tensioning of the net with no gaps at the edges",
+      "Final inspection to confirm airflow and servicing access"
+    ],
+    "intro": "Birds are drawn to aircon ledges because they are sheltered, warm and rarely disturbed. Once they start nesting, droppings, feathers and debris build up around the outdoor unit, creating hygiene problems and making servicing messy. Fitted ledge netting closes the space to birds while letting air flow freely, keeping the ledge clean and the condenser working as it should.",
+    "materials": [
+      {
+        "name": "HDPE Netting",
+        "points": [
+          "Lightweight, weather-resistant mesh suited to most ledges",
+          "Cost-effective option for standard residential installations",
+          "Flexible material that fits neatly around the outdoor unit",
+          "Allows full airflow to the condenser while keeping birds out"
+        ],
+        "price": "from $480"
+      },
+      {
+        "name": "Stainless Steel Netting",
+        "points": [
+          "Strong metal mesh for exposed or demanding locations",
+          "Highly durable and resistant to rust and chewing damage",
+          "Neat, firm finish that holds its shape over time",
+          "Suitable where a longer-lasting installation is preferred"
+        ],
+        "price": "from $780"
+      }
+    ],
+    "problems": [
+      "Bird droppings accumulating on the ledge, windows and laundry area",
+      "Nesting material and feathers blocking drainage and trapping moisture",
+      "Unpleasant odours drifting into the home from the ledge",
+      "Debris around the outdoor unit making servicing difficult and unhygienic",
+      "Birds returning repeatedly once they treat the ledge as a nesting spot"
+    ],
+    "process": [
+      {
+        "title": "Photo-based quotation",
+        "text": "Send us photos of the ledge and outdoor unit, and we will advise on the material and give a quotation based on the size and access we can see."
+      },
+      {
+        "title": "Ledge cleaning",
+        "text": "Before fitting, the ledge is washed and cleared of droppings, feathers and nesting material so nothing is sealed in behind the net."
+      },
+      {
+        "title": "Measurement and fixing points",
+        "text": "On site we measure the opening and mark where the net will be anchored, keeping clear of the unit so airflow and servicing access stay open."
+      },
+      {
+        "title": "Fitting and tensioning",
+        "text": "The mesh is cut to size, pulled taut and fastened around the opening so there are no loose edges or gaps for birds to push through."
+      },
+      {
+        "title": "Verification and handover",
+        "text": "We check every edge and fixing, confirm the condenser still breathes freely, tidy the area and walk you through the finished installation."
+      }
+    ],
+    "comparison": [
+      {
+        "label": "Starting price",
+        "hdpe": "From $480",
+        "stainless": "From $780"
+      },
+      {
+        "label": "Expected lifespan",
+        "hdpe": "Around 5–8 years outdoors",
+        "stainless": "Around 8–10 years outdoors"
+      },
+      {
+        "label": "Appearance",
+        "hdpe": "Dark, flexible mesh that sits softly against the ledge opening",
+        "stainless": "Firm metal mesh with a neat, structured finish that holds its shape"
+      },
+      {
+        "label": "Best suited for",
+        "hdpe": "Most standard residential ledges where cost matters",
+        "stainless": "Exposed, windy or high-traffic ledges where extra strength is wanted"
+      },
+      {
+        "label": "Maintenance",
+        "hdpe": "Occasional rinsing to clear dust; check tension and fixings during servicing",
+        "stainless": "Occasional rinsing to clear dust; check fixings during servicing, with less sagging over time"
+      }
+    ]
+  },
+  "services": [
+    {
+      "benefits": [
+        "Steadier, more even cooling throughout the room",
+        "Cleaner air with less dust circulating indoors",
+        "Lower strain on the unit, which can help with energy use",
+        "Early spotting of wear, leaks or drainage problems",
+        "Quieter running when dust is cleared from the airflow path",
+        "Clearer drainage, which lowers the chance of water dripping indoors"
+      ],
+      "faqs": [
+        {
+          "a": "For a unit used daily, servicing every three to four months is a common routine. Units used only occasionally can usually be serviced less often, around twice a year.",
+          "q": "How often should I book general servicing?"
+        },
+        {
+          "a": "A single wall-mounted unit usually takes around 30 to 45 minutes, depending on how dirty it is and how easy it is to reach.",
+          "q": "How long does general servicing take?"
+        },
+        {
+          "a": "Sometimes a thorough clean restores cooling, but weak cooling can also come from low refrigerant or a faulty part. We check during the visit and explain the options before any extra work.",
+          "q": "Is general servicing enough if my aircon is not cold?"
+        },
+        {
+          "a": "Clearing the area under the unit and making sure we can reach it safely is enough. We bring the tools and cleaning materials needed for the job.",
+          "q": "Do I need to prepare anything before the visit?"
+        }
+      ],
+      "from_price": "$50/unit",
+      "included": [
+        "Cleaning of air filters and front panel",
+        "Wiping down of the fan coil unit casing and louvres",
+        "Clearing and flushing of the drainage tray and drain pipe",
+        "Check of fan blower and cooling coil condition",
+        "Basic check of refrigerant pressure and cooling performance",
+        "Final test run to confirm airflow and temperature",
+        "Wipe-down of the remote-control sensor area and a check that the unit responds to the remote",
+        "Practical advice on filter care and when the next service is likely to be due"
+      ],
+      "intro": "General servicing is the regular upkeep every aircon needs to stay clean, quiet and reliable. Dust and moisture build up inside the unit over time, so a scheduled clean helps restore airflow and keeps small issues from turning into bigger repairs. It is a sensible choice for homes and small offices that use their aircon often.",
+      "name": "General Servicing",
+      "process": [
+        {
+          "text": "We switch on the unit, listen for unusual sounds and check how well it is cooling before any cleaning begins.",
+          "title": "Inspection"
+        },
+        {
+          "text": "Filters, panels and accessible internal parts are removed, washed and dried, while the coil and blower are brushed clean.",
+          "title": "Cleaning"
+        },
+        {
+          "text": "The drain tray and pipe are flushed so condensed water can flow away freely without leaking or dripping.",
+          "title": "Drainage clearing"
+        },
+        {
+          "text": "The unit is reassembled and run again to confirm steady airflow, even cooling and no abnormal noise.",
+          "title": "Testing"
+        }
+      ],
+      "short": "Routine cleaning and checks to keep your aircon cooling steadily and running efficiently.",
+      "slug": "aircon-general-servicing-singapore",
+      "warranty": "7 days"
+    },
+    {
+      "benefits": [
+        "Removes mould, slime and odours that routine cleaning misses",
+        "Improves airflow through a cleaner cooling coil",
+        "Helps reduce water dripping caused by blocked drainage",
+        "Can restore cooling performance without dismantling the whole unit",
+        "Fresher-smelling air once mould and slime on the coil are treated",
+        "Catching build-up early can delay the need for a full dismantling overhaul"
+      ],
+      "faqs": [
+        {
+          "a": "If the unit smells musty, drips, or still cools poorly after regular servicing, the coil may be clogged deeper inside. A chemical wash targets that build-up directly.",
+          "q": "When is a chemical wash needed instead of general servicing?"
+        },
+        {
+          "a": "When used correctly and rinsed properly, the solution is made for aircon coils. We check the coil condition first and avoid treatment if the fins are already badly corroded.",
+          "q": "Will the chemical damage my aircon?"
+        },
+        {
+          "a": "Most wall-mounted units take about 45 minutes to an hour, including rinsing, reassembly and testing.",
+          "q": "How long does a chemical wash take?"
+        },
+        {
+          "a": "Many households do it once or twice a year, depending on usage and how quickly dirt builds up. Regular general servicing in between helps it last longer.",
+          "q": "How often should a chemical wash be done?"
+        }
+      ],
+      "from_price": "$60/unit",
+      "included": [
+        "Application of chemical cleaning solution to the cooling coil",
+        "Cleaning of filters, front cover and fan blower",
+        "Treatment and flushing of the drainage tray and pipe",
+        "Rinsing of treated parts to remove loosened dirt and residue",
+        "Check of coil condition, wiring and insulation",
+        "Test run to confirm cooling and drainage",
+        "Protection of the wall, flooring and nearby furniture before treatment starts",
+        "A final check after rinsing for leftover residue or lingering odour"
+      ],
+      "intro": "A chemical wash goes further than routine servicing by treating the cooling coil and drainage parts with a cleaning solution that breaks down built-up grime. It suits units that smell musty, drip water, or cool poorly even after regular servicing. The aim is a cleaner coil, better airflow and a fresher-smelling room.",
+      "name": "Chemical Wash",
+      "process": [
+        {
+          "text": "We inspect the coil, blower and drain to confirm a chemical wash is suitable and to note any existing damage.",
+          "title": "Assessment"
+        },
+        {
+          "text": "The area around the unit is covered, and removable parts such as filters and the front panel are taken off for washing.",
+          "title": "Protection and preparation"
+        },
+        {
+          "text": "Cleaning solution is applied to the coil and left to work on the grime, then rinsed away thoroughly with water.",
+          "title": "Chemical treatment"
+        },
+        {
+          "text": "Parts are refitted, drainage is checked, and the unit is run to confirm cooling, airflow and no leaks.",
+          "title": "Reassembly and testing"
+        }
+      ],
+      "short": "A deeper clean using a chemical solution to remove stubborn dirt, mould and slime from the coil.",
+      "slug": "aircon-chemical-wash-singapore",
+      "warranty": "7 days"
+    },
+    {
+      "benefits": [
+        "Reaches dirt and mould hidden deep inside the unit",
+        "Often resolves stubborn leaking and musty smells",
+        "Restores airflow and cooling close to a clean unit's performance",
+        "Gives a clear view of internal parts and their condition",
+        "A thorough reset for units that have gone a long time without deep cleaning",
+        "Freer drainage after the tray and pipe are cleared while the unit is apart"
+      ],
+      "faqs": [
+        {
+          "a": "A chemical wash cleans the coil in place, while an overhaul removes and dismantles the whole fan coil unit so every part can be washed separately. An overhaul is for heavier build-up.",
+          "q": "What is the difference between a chemical wash and a chemical overhaul?"
+        },
+        {
+          "a": "Allow roughly one and a half to two hours per unit, depending on the model and how much build-up needs to be removed.",
+          "q": "How long does a chemical overhaul take?"
+        },
+        {
+          "a": "The washing is done away from the wall where possible, and the work area is protected. We clean up the area before leaving.",
+          "q": "Will my wall or flooring get wet?"
+        },
+        {
+          "a": "If the unit is otherwise working and parts are still available, a deep clean can extend its useful life. If major parts are failing, we will explain the repair and replacement options honestly.",
+          "q": "Is an overhaul worth it for an older aircon?"
+        }
+      ],
+      "from_price": "$120/unit",
+      "included": [
+        "Dismantling of the fan coil unit into its main components",
+        "Chemical washing of the cooling coil, blower wheel and drain tray",
+        "Cleaning of filters, casing, louvres and fan parts",
+        "Clearing of the drainage pipe and check of insulation",
+        "Reinstallation of the unit on its mounting bracket",
+        "Refrigerant pressure check and full test run",
+        "Inspection of the fan motor, sensors and wiring while the unit is dismantled",
+        "Cleaning of the mounting bracket and the wall area behind the unit before refitting"
+      ],
+      "intro": "A chemical overhaul is the most thorough clean for a fan coil unit: it is taken down, dismantled into its main parts, and each part is washed separately. This suits units with severe clogging, persistent leaking, strong odours or a long gap since the last service. After reinstallation, the unit is tested for cooling, drainage and quiet operation.",
+      "name": "Chemical Overhaul",
+      "process": [
+        {
+          "text": "Power is isolated, refrigerant is handled safely, and the fan coil unit is carefully taken down from the wall.",
+          "title": "Removal"
+        },
+        {
+          "text": "The coil, blower, drain tray and casing are separated and washed with chemical solution and water until clean.",
+          "title": "Dismantling and washing"
+        },
+        {
+          "text": "Parts are dried and inspected for cracks, rust or worn insulation that may need attention.",
+          "title": "Drying and inspection"
+        },
+        {
+          "text": "The unit is refitted, reconnected and run to confirm cooling, drainage, airflow and noise levels.",
+          "title": "Reinstallation and testing"
+        }
+      ],
+      "short": "Full dismantling and deep cleaning of the fan coil unit for heavily clogged or neglected aircons.",
+      "slug": "aircon-chemical-overhaul-singapore",
+      "warranty": "90 days"
+    },
+    {
+      "benefits": [
+        "Helps remove odours and slime from coil and blower",
+        "Deeper clean than general servicing without full dismantling",
+        "Improves airflow and cooling consistency",
+        "Leaves the unit fresher for daily use",
+        "A useful step up when musty smells return soon after routine servicing",
+        "Reaches residue in corners that a surface wipe cannot get to"
+      ],
+      "faqs": [
+        {
+          "a": "The added steam helps loosen stubborn residue and freshen internal surfaces after the chemical treatment. It is a step up in cleaning depth while the unit stays on the wall.",
+          "q": "How is this different from a normal chemical wash?"
+        },
+        {
+          "a": "Steam is applied in a controlled way to parts that tolerate moisture, avoiding sensitive electronics. We assess the unit first before starting.",
+          "q": "Is steam safe for my aircon?"
+        },
+        {
+          "a": "It suits units with musty smells, visible slime or reduced airflow that have been serviced regularly but need a deeper clean.",
+          "q": "Who should choose this treatment?"
+        },
+        {
+          "a": "Most units take about an hour, including preparation, treatment, rinsing and the final test run.",
+          "q": "How long does it take?"
+        }
+      ],
+      "from_price": "$80/unit",
+      "included": [
+        "Chemical treatment of the cooling coil",
+        "Steam cleaning of coil, blower and accessible internal surfaces",
+        "Washing of filters, front panel and louvres",
+        "Flushing of the drainage tray and pipe",
+        "Wipe-down of the unit casing inside and out",
+        "Test run for cooling, airflow and drainage",
+        "Protection of the surrounding wall and furniture from moisture during treatment",
+        "A closing check of odour and drainage once the unit is reassembled"
+      ],
+      "intro": "This treatment pairs a chemical clean with steam, using heat and moisture to help lift dirt, slime and odour-causing build-up from the coil and blower. It is a good middle option when a unit needs more than routine servicing but does not yet need a full overhaul. The result is a cleaner unit and fresher air in the room.",
+      "name": "Steam-Boost Chemical Treatment",
+      "process": [
+        {
+          "text": "We check cooling, smell, drainage and the visible condition of the coil to confirm the treatment is appropriate.",
+          "title": "Inspection"
+        },
+        {
+          "text": "Filters and covers are removed, and the surrounding area is protected before cleaning starts.",
+          "title": "Preparation"
+        },
+        {
+          "text": "Solution is applied to break down grime, followed by steam to loosen residue, then a thorough rinse.",
+          "title": "Chemical and steam cleaning"
+        },
+        {
+          "text": "Parts are refitted and the unit is run to check temperature, airflow and that water drains properly.",
+          "title": "Reassembly and testing"
+        }
+      ],
+      "short": "Chemical cleaning combined with steam to loosen grime and freshen the coil and blower.",
+      "slug": "aircon-steam-boost-chemical-treatment-singapore",
+      "warranty": "90 days"
+    },
+    {
+      "benefits": [
+        "Restores cooling when refrigerant level is the cause",
+        "Correct gas type matched to your system",
+        "Pressure checked before and after, not guessed",
+        "Clear advice if a leak is suspected",
+        "Refrigerant is added gradually, which avoids overcharging the system",
+        "Helps you judge whether a leak investigation is worth booking next"
+      ],
+      "faqs": [
+        {
+          "a": "It depends on the refrigerant: R32 starts from $120, R410A from $130 and R22 from $90. The final amount can vary with how much gas the system needs.",
+          "q": "How much does a gas top-up cost?"
+        },
+        {
+          "a": "A sealed system should not lose refrigerant quickly. A noticeable drop often points to a leak at a joint, valve or coil, which is worth investigating.",
+          "q": "Why does refrigerant level drop?"
+        },
+        {
+          "a": "If there is an active leak, cooling will fade again over time. A pressure test can help locate the leak so it can be repaired properly.",
+          "q": "Will a top-up fix my aircon permanently?"
+        },
+        {
+          "a": "The refrigerant type is printed on the outdoor unit's label. If you are unsure, tell us the brand and model and we will check during the visit.",
+          "q": "How do I know which gas my aircon uses?"
+        }
+      ],
+      "from_price": "from $90",
+      "included": [
+        "Check of refrigerant pressure and cooling performance",
+        "Identification of the correct refrigerant type for your system",
+        "Top-up of R32, R410A or R22 refrigerant as required",
+        "Basic visual check of accessible pipe joints and valves",
+        "Temperature check at the fan coil unit after top-up",
+        "Advice if a leak check or repair is recommended",
+        "A record of the pressure readings taken before and after the top-up",
+        "A look for abnormal icing on the pipes that can point to other problems"
+      ],
+      "intro": "If your aircon runs but no longer cools properly, low refrigerant may be one cause. We check the system pressure first, top up the correct refrigerant type for your unit, and confirm cooling afterwards. Prices depend on the gas type: R32 from $120, R410A from $130 and R22 from $90.",
+      "name": "Gas Top-Up",
+      "process": [
+        {
+          "text": "We measure pressure and outlet temperature to confirm whether low refrigerant is really the problem.",
+          "title": "Diagnosis"
+        },
+        {
+          "text": "The refrigerant type is confirmed from the unit label so the correct gas is used.",
+          "title": "Gas identification"
+        },
+        {
+          "text": "Refrigerant is added gradually while pressure and cooling are monitored to avoid overcharging.",
+          "title": "Top-up"
+        },
+        {
+          "text": "Cooling performance is retested, and we explain what to watch for if pressure drops again.",
+          "title": "Final check"
+        }
+      ],
+      "short": "Refrigerant top-up for R32, R410A and R22 systems, with a pressure check before and after.",
+      "slug": "aircon-gas-top-up-singapore",
+      "warranty": "7 days"
+    },
+    {
+      "benefits": [
+        "Better heat release for steadier indoor cooling",
+        "Less strain on the compressor during hot weather",
+        "Reduced risk of overheating-related shutdowns",
+        "Cleaner, tidier outdoor unit and ledge area",
+        "Helps the outdoor unit cope better through long hot spells",
+        "Makes later servicing of the outdoor unit cleaner and easier to carry out"
+      ],
+      "faqs": [
+        {
+          "a": "Once or twice a year suits most homes. Units near roads, construction or trees may collect dirt faster and benefit from more frequent cleaning.",
+          "q": "How often should the outdoor unit be washed?"
+        },
+        {
+          "a": "In many cases yes, where access is safe and permitted. Tell us about your ledge or balcony setup when booking so we can advise.",
+          "q": "Can you wash an outdoor condenser on an aircon ledge?"
+        },
+        {
+          "a": "If a dirty coil was restricting heat release, cleaning can improve cooling. If the problem lies elsewhere, we will point that out during the check.",
+          "q": "Will washing the outdoor unit make my aircon colder?"
+        },
+        {
+          "a": "Someone should be present to provide access and confirm the work. The wash itself is done outdoors and usually takes under an hour.",
+          "q": "Do I need to be home during the wash?"
+        }
+      ],
+      "from_price": "$80/unit",
+      "included": [
+        "Chemical washing of the condenser coil fins",
+        "Removal of dust, leaves and debris around the unit",
+        "Wipe-down of the outdoor unit casing and fan grille",
+        "Check of fan operation and unusual vibration or noise",
+        "Visual check of pipe insulation and mounting",
+        "Test run to confirm normal operation",
+        "Rinsing of the coil to wash away loosened dirt and cleaning residue",
+        "Clearing of the drainage path around the base of the outdoor unit where it is safely reachable"
+      ],
+      "intro": "The outdoor unit works hard to release heat, and a coil coated in dust, leaves or grime makes that job harder. An outdoor condenser chemical wash cleans the condenser coil and fan area so air can move through freely. It is especially helpful for units on ledges, balconies or exposed walls where dirt collects quickly.",
+      "name": "Outdoor Condenser Chemical Wash",
+      "process": [
+        {
+          "text": "We confirm safe access to the outdoor unit and switch off power before cleaning begins.",
+          "title": "Access and safety check"
+        },
+        {
+          "text": "Loose dirt, leaves and obstructions around the coil and fan are cleared away.",
+          "title": "Debris removal"
+        },
+        {
+          "text": "The condenser coil is washed carefully so the fins are cleaned without being bent or damaged.",
+          "title": "Coil washing"
+        },
+        {
+          "text": "Power is restored and the unit is run to check fan movement, sound and cooling.",
+          "title": "Testing"
+        }
+      ],
+      "short": "Chemical cleaning of the outdoor condenser coil and fan area to clear dust, grime and debris.",
+      "slug": "aircon-compressor-wash-singapore",
+      "warranty": "7 days"
+    },
+    {
+      "benefits": [
+        "System size matched to your rooms and usage",
+        "Neat pipe routing planned before work starts",
+        "Clear quotation with scope agreed in advance",
+        "Tested installation with guidance on daily use",
+        "Piping and drainage are planned upfront to reduce the risk of leaks later",
+        "A walkthrough at handover helps you use the settings efficiently from day one"
+      ],
+      "faqs": [
+        {
+          "a": "Cost depends on the brand, capacity, number of units and the piping work required, so installation is quoted per project. Share your floor plan or room sizes for a more accurate quote.",
+          "q": "How much does aircon installation cost?"
+        },
+        {
+          "a": "A typical multi-split installation in a flat is often completed within a day, though larger or more complex jobs can take longer. We confirm the schedule in the quotation.",
+          "q": "How long does installation take?"
+        },
+        {
+          "a": "Yes, replacement of an old system, including removal of the existing units, can be included in the quotation. We will check whether existing piping can be reused or should be renewed.",
+          "q": "Can you replace my existing aircon system?"
+        },
+        {
+          "a": "We work with commonly available residential brands in Singapore. Tell us your preference, or ask for a recommendation based on your budget and room needs.",
+          "q": "Which brands can you install?"
+        }
+      ],
+      "from_price": "Get a quote",
+      "included": [
+        "Discussion of room size, usage and system options",
+        "Site check for pipe routing, drainage and power points",
+        "Installation of indoor fan coil units and outdoor condenser",
+        "Copper piping, insulation, drainage pipe and wiring within quoted scope",
+        "Mounting brackets and proper levelling of units",
+        "Testing, basic usage guidance and site tidy-up",
+        "Leak and vacuum checks of the refrigerant piping connections before start-up",
+        "Removal of packaging and installation debris from the work area"
+      ],
+      "intro": "Choosing and installing a new aircon involves more than the unit itself: room size, pipe routing, drainage, electrical points and bracket placement all matter. We discuss your needs, recommend a suitable system size and layout, and provide a clear quotation before work begins. Installation is carried out neatly, with testing and a walkthrough at the end.",
+      "name": "Aircon Installation",
+      "process": [
+        {
+          "text": "We look at your rooms and requirements, then provide a written quotation covering the agreed scope.",
+          "title": "Consultation and quote"
+        },
+        {
+          "text": "On installation day, work areas are protected and pipe routes are marked before drilling begins.",
+          "title": "Preparation"
+        },
+        {
+          "text": "Units, piping, drainage and wiring are fitted, with joints checked and insulation completed.",
+          "title": "Installation"
+        },
+        {
+          "text": "Each unit is run, cooling and drainage are confirmed, and we explain basic operation and care.",
+          "title": "Testing and handover"
+        }
+      ],
+      "short": "Supply advice and installation of new aircon systems, quoted based on your home and requirements.",
+      "slug": "aircon-installation-singapore",
+      "warranty": "12 months workmanship"
+    },
+    {
+      "benefits": [
+        "Finds the cause instead of repeated top-ups",
+        "Helps target repair spending where it matters",
+        "Clear findings before you commit to repairs",
+        "Supports a proper fix and longer-lasting cooling",
+        "Avoids paying for repeated top-ups with no plan to fix the cause",
+        "Helps prioritise repairs if more than one leak point is suspected"
+      ],
+      "faqs": [
+        {
+          "a": "If your aircon needs frequent gas top-ups or cooling fades soon after one, a leak is likely. A pressure test helps confirm and locate it.",
+          "q": "When do I need a pressure test?"
+        },
+        {
+          "a": "The test itself may take a few hours depending on the system, and in some cases pressure is monitored over a longer period to catch slow leaks.",
+          "q": "How long does a pressure test take?"
+        },
+        {
+          "a": "No, the system being tested needs to stay off while it is pressurised. We will agree on timing with you beforehand.",
+          "q": "Can I use my aircon during the test?"
+        },
+        {
+          "a": "We explain the repair needed, such as fixing a joint or replacing a faulty part, and quote for the repair and re-gassing before proceeding.",
+          "q": "What happens after the leak is found?"
+        }
+      ],
+      "from_price": "from $180",
+      "included": [
+        "Isolation and preparation of the refrigerant circuit",
+        "Pressurising the system with nitrogen to a safe test level",
+        "Monitoring pressure over an agreed test period",
+        "Checking accessible joints, valves and connections for leaks",
+        "Report of findings and likely leak location",
+        "Quotation or advice for repair and re-gassing",
+        "Gauge readings recorded at the start and end of the test period",
+        "A summary of how long the test ran and how much the pressure changed"
+      ],
+      "intro": "When refrigerant keeps dropping, topping up alone only delays the problem. A pressure test pressurises the system in a controlled way so leaks at joints, valves or coils can be traced. Knowing where the leak is lets you decide on repair with clear information instead of guesswork.",
+      "name": "Pressure Test",
+      "process": [
+        {
+          "text": "We review the system's history, current pressure and visible pipework to plan the test.",
+          "title": "Initial checks"
+        },
+        {
+          "text": "The circuit is pressurised with nitrogen and gauges are fitted to watch for any drop.",
+          "title": "Pressurising"
+        },
+        {
+          "text": "Joints and components are checked methodically to narrow down where pressure is escaping.",
+          "title": "Leak tracing"
+        },
+        {
+          "text": "We explain the results, the repair options and the cost involved before any further work.",
+          "title": "Findings and options"
+        }
+      ],
+      "short": "System pressure testing to locate refrigerant leaks before repair or re-gassing.",
+      "slug": "aircon-pressure-test-singapore",
+      "warranty": "7 days"
+    },
+    {
+      "benefits": [
+        "Fault identified by testing, not guesswork",
+        "Repair cost explained before work begins",
+        "Honest advice if repair is not worthwhile",
+        "Unit retested after repair for peace of mind",
+        "Clear options are laid out if more than one fault is found",
+        "Identifying the parts needed early can shorten the time the unit is out of use"
+      ],
+      "faqs": [
+        {
+          "a": "Causes range from a tripped breaker or faulty remote to wiring or circuit board issues. We check from the power supply inward to find where the problem sits.",
+          "q": "My aircon will not turn on at all. What could it be?"
+        },
+        {
+          "a": "It depends on the fault and whether parts are needed, so repair is quoted after diagnosis. You approve the price before any repair work starts.",
+          "q": "How much does repair cost?"
+        },
+        {
+          "a": "If the fault is minor and parts are available, repair can make sense. If major components have failed, we will compare repair cost with replacement so you can decide.",
+          "q": "Is it worth repairing an old aircon?"
+        },
+        {
+          "a": "Often yes. Leaking is commonly caused by blocked drainage or heavy dirt build-up, though insulation or installation issues are also possible. We check the cause first.",
+          "q": "Can you fix water leaking from the indoor unit?"
+        }
+      ],
+      "from_price": "Get a quote",
+      "included": [
+        "Inspection of indoor and outdoor units",
+        "Check of power supply, wiring and remote control function",
+        "Reading of error codes and sensor checks where applicable",
+        "Testing of fan, compressor and drainage operation",
+        "Explanation of the fault and repair options",
+        "Quotation for parts and labour before repair",
+        "A basic check of filters, drainage and airflow, which can mimic electrical faults",
+        "Retesting of cooling and normal operation after any repair you approve"
+      ],
+      "intro": "Aircon problems can come from sensors, circuit boards, fan motors, drainage, refrigerant or power supply, and guessing usually wastes money. We inspect the unit, test the likely causes and explain what we find in plain terms. Repair work and parts are quoted for your approval before we proceed.",
+      "name": "Troubleshooting & Repair",
+      "process": [
+        {
+          "text": "We ask what you have noticed, when it started, and whether anything changed before the problem appeared.",
+          "title": "Symptom review"
+        },
+        {
+          "text": "Electrical, mechanical and refrigerant-related checks are carried out to isolate the fault.",
+          "title": "Testing"
+        },
+        {
+          "text": "You receive a clear explanation and price for the repair, including parts if needed.",
+          "title": "Quotation"
+        },
+        {
+          "text": "With your approval, the repair is completed and the unit is run to confirm normal operation.",
+          "title": "Repair and retest"
+        }
+      ],
+      "short": "Diagnosis and repair for aircons that will not start, cool poorly, leak, or show error codes.",
+      "slug": "aircon-troubleshooting-repair-singapore",
+      "warranty": "7–30 days depending on repair scope"
+    }
+  ]
+}

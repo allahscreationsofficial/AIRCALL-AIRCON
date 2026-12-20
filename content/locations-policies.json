@@ -1,0 +1,956 @@
+{
+  "areas": [
+    {
+      "slug": "sembawang",
+      "name": "Sembawang",
+      "region": "North",
+      "blurb": "Sembawang combines newer HDB neighbourhoods, condominiums and landed homes near the waterfront. Larger family flats often run living-room and bedroom units on different schedules, so service plans can be tailored to actual usage.",
+      "sub_areas": [
+        "Sembawang Central",
+        "Sembawang East",
+        "Sembawang North",
+        "Canberra"
+      ],
+      "mrt": [
+        "Sembawang",
+        "Canberra",
+        "Admiralty"
+      ],
+      "nearby": [
+        "woodlands",
+        "yishun",
+        "seletar",
+        "fernvale"
+      ]
+    },
+    {
+      "slug": "woodlands",
+      "name": "Woodlands",
+      "region": "North",
+      "blurb": "Woodlands is a large northern town with HDB estates, condominiums and industrial areas near the Causeway. Shift-working households may need flexible appointment windows so servicing fits around rest and family routines.",
+      "sub_areas": [
+        "Marsiling",
+        "Admiralty",
+        "Woodgrove",
+        "Woodlands East"
+      ],
+      "mrt": [
+        "Woodlands",
+        "Marsiling",
+        "Admiralty"
+      ],
+      "nearby": [
+        "sembawang",
+        "yishun",
+        "bukit-panjang",
+        "choa-chu-kang"
+      ]
+    },
+    {
+      "slug": "yishun",
+      "name": "Yishun",
+      "region": "North",
+      "blurb": "Yishun is a northern estate of HDB flats and condominiums near reservoirs, parks and neighbourhood centres. Regular maintenance is a practical way for families to keep cooling costs predictable and avoid urgent repairs in peak heat.",
+      "sub_areas": [
+        "Yishun Central",
+        "Khatib",
+        "Chong Pang",
+        "Nee Soon"
+      ],
+      "mrt": [
+        "Yishun",
+        "Khatib",
+        "Canberra"
+      ],
+      "nearby": [
+        "sembawang",
+        "woodlands",
+        "seletar",
+        "ang-mo-kio"
+      ]
+    },
+    {
+      "slug": "ang-mo-kio",
+      "name": "Ang Mo Kio",
+      "region": "North-East",
+      "blurb": "Ang Mo Kio is a mature town with HDB blocks, condominiums and landed homes around markets and transport interchanges. Many systems here have served through several tenancies, making service history and condition checks particularly helpful.",
+      "sub_areas": [
+        "Cheng San",
+        "Kebun Baru",
+        "Mayflower",
+        "Yio Chu Kang"
+      ],
+      "mrt": [
+        "Ang Mo Kio",
+        "Mayflower",
+        "Yio Chu Kang"
+      ],
+      "nearby": [
+        "bishan",
+        "toa-payoh",
+        "serangoon",
+        "hougang"
+      ]
+    },
+    {
+      "slug": "fernvale",
+      "name": "Fernvale",
+      "region": "North-East",
+      "blurb": "Fernvale is a residential pocket of Sengkang with many family-sized flats and condominiums near schools and parks. Evening and weekend demand can be high, so planning ahead helps families avoid waiting when a unit stops cooling well.",
+      "sub_areas": [
+        "Fernvale Link",
+        "Fernvale Lane",
+        "Fernvale Street",
+        "Fernvale Road"
+      ],
+      "mrt": [
+        "Fernvale",
+        "Kupang",
+        "Thanggam"
+      ],
+      "nearby": [
+        "sengkang",
+        "seletar",
+        "hougang",
+        "ang-mo-kio"
+      ]
+    },
+    {
+      "slug": "hougang",
+      "name": "Hougang",
+      "region": "North-East",
+      "blurb": "Hougang spans established HDB neighbourhoods, condominiums and landed areas near the Serangoon River. Homes that run aircon overnight often notice weak airflow first, which can signal a need for deeper cleaning or a gas check.",
+      "sub_areas": [
+        "Hougang Central",
+        "Kovan",
+        "Defu",
+        "Lorong Ah Soo"
+      ],
+      "mrt": [
+        "Hougang",
+        "Kovan",
+        "Buangkok"
+      ],
+      "nearby": [
+        "serangoon",
+        "sengkang",
+        "ang-mo-kio",
+        "fernvale"
+      ]
+    },
+    {
+      "slug": "punggol",
+      "name": "Punggol",
+      "region": "North-East",
+      "blurb": "Punggol continues to grow with waterfront housing, HDB estates and condominiums near the digital district and waterway. Newer systems still need routine cleaning, as construction dust and daily use can clog filters sooner than expected.",
+      "sub_areas": [
+        "Northshore",
+        "Matilda",
+        "Waterway",
+        "Punggol East"
+      ],
+      "mrt": [
+        "Punggol",
+        "Punggol Coast",
+        "Damai"
+      ],
+      "nearby": [
+        "sengkang",
+        "fernvale",
+        "pasir-ris",
+        "hougang"
+      ]
+    },
+    {
+      "slug": "seletar",
+      "name": "Seletar",
+      "region": "North-East",
+      "blurb": "Seletar includes landed houses, condominiums and low-rise developments near green spaces and the aerospace park. Larger homes may run several systems at once, making a whole-home service visit more practical than booking room by room.",
+      "sub_areas": [
+        "Seletar Hills",
+        "Jalan Kayu",
+        "Seletar Aerospace Park",
+        "Luxus Hills"
+      ],
+      "mrt": [
+        "Fernvale",
+        "Kupang",
+        "Yio Chu Kang"
+      ],
+      "nearby": [
+        "fernvale",
+        "sengkang",
+        "yishun",
+        "ang-mo-kio"
+      ]
+    },
+    {
+      "slug": "sengkang",
+      "name": "Sengkang",
+      "region": "North-East",
+      "blurb": "Sengkang is a newer north-eastern town of family flats and condominiums along rivers and park connectors. Young households often look for straightforward maintenance plans that keep bedrooms cool without surprise repair bills.",
+      "sub_areas": [
+        "Sengkang Central",
+        "Anchorvale",
+        "Compassvale",
+        "Rivervale"
+      ],
+      "mrt": [
+        "Sengkang",
+        "Buangkok",
+        "Compassvale"
+      ],
+      "nearby": [
+        "fernvale",
+        "hougang",
+        "punggol",
+        "serangoon"
+      ]
+    },
+    {
+      "slug": "serangoon",
+      "name": "Serangoon",
+      "region": "North-East",
+      "blurb": "Serangoon covers HDB estates, landed enclaves and condominiums around transport hubs and neighbourhood centres. Homes with multiple bedrooms often benefit from servicing all frequently used units together to keep temperatures consistent.",
+      "sub_areas": [
+        "Serangoon Central",
+        "Serangoon North",
+        "Serangoon Garden",
+        "Lorong Chuan"
+      ],
+      "mrt": [
+        "Serangoon",
+        "Lorong Chuan",
+        "Bartley"
+      ],
+      "nearby": [
+        "hougang",
+        "ang-mo-kio",
+        "bishan",
+        "sengkang"
+      ]
+    },
+    {
+      "slug": "bedok",
+      "name": "Bedok",
+      "region": "East",
+      "blurb": "Bedok is one of the east's largest estates, with mature HDB blocks, condominiums and landed streets near markets and transport links. In long-occupied homes, worn insulation and slow drainage are common reasons for water dripping indoors.",
+      "sub_areas": [
+        "Bedok North",
+        "Bedok South",
+        "Bedok Reservoir",
+        "Chai Chee"
+      ],
+      "mrt": [
+        "Bedok",
+        "Bedok North",
+        "Bedok Reservoir"
+      ],
+      "nearby": [
+        "tampines",
+        "marine-parade",
+        "geylang",
+        "pasir-ris"
+      ]
+    },
+    {
+      "slug": "marine-parade",
+      "name": "Marine Parade",
+      "region": "East",
+      "blurb": "Marine Parade's seafront flats and condominiums enjoy sea breezes but also face humidity and salt exposure. Keeping filters, coils and drain lines clean helps units cope with moisture and reduces musty odours indoors.",
+      "sub_areas": [
+        "Marine Parade Central",
+        "Marine Crescent",
+        "Marine Terrace",
+        "Katong"
+      ],
+      "mrt": [
+        "Marine Parade",
+        "Marine Terrace",
+        "Katong Park"
+      ],
+      "nearby": [
+        "bedok",
+        "geylang",
+        "kallang-whampoa",
+        "tampines"
+      ]
+    },
+    {
+      "slug": "pasir-ris",
+      "name": "Pasir Ris",
+      "region": "East",
+      "blurb": "Pasir Ris is a coastal town of HDB flats, condominiums and landed homes near the beach and park connectors. Salt-laden air and humidity make outdoor unit condition worth watching, particularly for homes facing open or seaside areas.",
+      "sub_areas": [
+        "Pasir Ris Central",
+        "Pasir Ris Drive",
+        "Elias Road",
+        "Loyang"
+      ],
+      "mrt": [
+        "Pasir Ris",
+        "Elias (upcoming)",
+        "Pasir Ris East (upcoming)"
+      ],
+      "nearby": [
+        "tampines",
+        "bedok",
+        "sengkang",
+        "punggol"
+      ]
+    },
+    {
+      "slug": "tampines",
+      "name": "Tampines",
+      "region": "East",
+      "blurb": "Tampines is a busy regional centre with dense HDB neighbourhoods, condominiums and a major commercial hub. With aircon running daily in many family homes, timely servicing helps avoid breakdowns during the warmest months.",
+      "sub_areas": [
+        "Tampines Central",
+        "Tampines North",
+        "Tampines East",
+        "Tampines West"
+      ],
+      "mrt": [
+        "Tampines",
+        "Tampines East",
+        "Tampines West"
+      ],
+      "nearby": [
+        "pasir-ris",
+        "bedok",
+        "sengkang",
+        "marine-parade"
+      ]
+    },
+    {
+      "slug": "bishan",
+      "name": "Bishan",
+      "region": "Central",
+      "blurb": "Bishan is a well-established estate of HDB flats and condominiums where many aircon systems have been in use for years. Owners here often balance repair decisions against replacement when older units start cooling unevenly or making unusual sounds.",
+      "sub_areas": [
+        "Bishan North",
+        "Bishan East",
+        "Sin Ming",
+        "Marymount"
+      ],
+      "mrt": [
+        "Bishan",
+        "Marymount",
+        "Braddell"
+      ],
+      "nearby": [
+        "toa-payoh",
+        "ang-mo-kio",
+        "novena",
+        "serangoon"
+      ]
+    },
+    {
+      "slug": "bukit-merah",
+      "name": "Bukit Merah",
+      "region": "Central",
+      "blurb": "Bukit Merah covers mature estates and newer developments close to the city and southern waterfront. Compact flats can warm up quickly, so a well-maintained system makes a noticeable difference to sleep and daily comfort.",
+      "sub_areas": [
+        "Bukit Merah Central",
+        "Redhill",
+        "Tiong Bahru",
+        "Telok Blangah"
+      ],
+      "mrt": [
+        "Redhill",
+        "Tiong Bahru",
+        "Telok Blangah"
+      ],
+      "nearby": [
+        "queenstown",
+        "downtown-core-marina-bay-outram",
+        "orchard-river-valley-newton",
+        "sentosa"
+      ]
+    },
+    {
+      "slug": "bukit-timah",
+      "name": "Bukit Timah",
+      "region": "Central",
+      "blurb": "Bukit Timah features landed homes, condominiums and greenery-rich streets where larger systems and ducted setups may be found. A careful site assessment helps confirm access, ladder needs and the safest way to reach outdoor equipment.",
+      "sub_areas": [
+        "Sixth Avenue",
+        "King Albert Park",
+        "Coronation Road",
+        "Dunearn Road"
+      ],
+      "mrt": [
+        "Botanic Gardens",
+        "Sixth Avenue",
+        "King Albert Park"
+      ],
+      "nearby": [
+        "orchard-river-valley-newton",
+        "novena",
+        "clementi",
+        "queenstown"
+      ]
+    },
+    {
+      "slug": "geylang",
+      "name": "Geylang",
+      "region": "Central",
+      "blurb": "Geylang blends shophouses, apartments, HDB blocks and small businesses in a lively central-eastern district. Older buildings can present narrow access and varied pipe routes, so a quick pre-visit description helps prepare the right tools.",
+      "sub_areas": [
+        "Aljunied",
+        "Paya Lebar",
+        "Geylang Serai",
+        "Dakota"
+      ],
+      "mrt": [
+        "Aljunied",
+        "Paya Lebar",
+        "Dakota"
+      ],
+      "nearby": [
+        "kallang-whampoa",
+        "marine-parade",
+        "bedok",
+        "downtown-core-marina-bay-outram"
+      ]
+    },
+    {
+      "slug": "kallang-whampoa",
+      "name": "Kallang & Whampoa",
+      "region": "Central",
+      "blurb": "Kallang and Whampoa mix mature HDB blocks with newer private developments near the river, stadium area and Balestier fringe. With varied flat layouts, servicing often means planning around different indoor unit positions and shared corridor access.",
+      "sub_areas": [
+        "Kallang Bahru",
+        "Lavender",
+        "Whampoa",
+        "Bendemeer"
+      ],
+      "mrt": [
+        "Kallang",
+        "Bendemeer",
+        "Boon Keng"
+      ],
+      "nearby": [
+        "downtown-core-marina-bay-outram",
+        "geylang",
+        "toa-payoh",
+        "bishan"
+      ]
+    },
+    {
+      "slug": "novena",
+      "name": "Novena",
+      "region": "Central",
+      "blurb": "Novena combines condominiums, medical facilities and busy roads, with many homes relying on aircon through the day for comfort. Scheduling work around building management requirements is especially useful in developments with strict contractor hours.",
+      "sub_areas": [
+        "Balestier",
+        "Moulmein",
+        "Goldhill",
+        "Thomson Road"
+      ],
+      "mrt": [
+        "Novena",
+        "Newton",
+        "Toa Payoh"
+      ],
+      "nearby": [
+        "orchard-river-valley-newton",
+        "toa-payoh",
+        "bishan",
+        "bukit-timah"
+      ]
+    },
+    {
+      "slug": "orchard-river-valley-newton",
+      "name": "Orchard, River Valley & Newton",
+      "region": "Central",
+      "blurb": "Around Orchard, River Valley and Newton, many residents live in older condominiums and serviced-style apartments where aircon ledges can be tight to reach. Regular cleaning matters here because units are used heavily for cooling and dehumidifying in a dense urban setting.",
+      "sub_areas": [
+        "Orchard",
+        "Somerset",
+        "River Valley",
+        "Newton"
+      ],
+      "mrt": [
+        "Orchard",
+        "Somerset",
+        "Newton"
+      ],
+      "nearby": [
+        "downtown-core-marina-bay-outram",
+        "novena",
+        "bukit-timah",
+        "queenstown"
+      ]
+    },
+    {
+      "slug": "queenstown",
+      "name": "Queenstown",
+      "region": "Central",
+      "blurb": "Queenstown includes some of Singapore's earliest HDB estates alongside newer condominiums and replacement flats. That mix means technicians may encounter both ageing systems and modern inverter setups within the same neighbourhood.",
+      "sub_areas": [
+        "Dawson",
+        "Strathmore",
+        "Mei Ling",
+        "Commonwealth"
+      ],
+      "mrt": [
+        "Queenstown",
+        "Commonwealth",
+        "Redhill"
+      ],
+      "nearby": [
+        "bukit-merah",
+        "clementi",
+        "orchard-river-valley-newton",
+        "downtown-core-marina-bay-outram"
+      ]
+    },
+    {
+      "slug": "toa-payoh",
+      "name": "Toa Payoh",
+      "region": "Central",
+      "blurb": "Toa Payoh has a mix of older HDB blocks, newer flats and private housing near the town centre. In older blocks, checking pipe insulation and drainage routes can be just as important as cleaning the indoor unit itself.",
+      "sub_areas": [
+        "Toa Payoh Central",
+        "Toa Payoh North",
+        "Toa Payoh East",
+        "Toa Payoh West"
+      ],
+      "mrt": [
+        "Toa Payoh",
+        "Braddell",
+        "Caldecott"
+      ],
+      "nearby": [
+        "bishan",
+        "novena",
+        "kallang-whampoa",
+        "ang-mo-kio"
+      ]
+    },
+    {
+      "slug": "bukit-batok",
+      "name": "Bukit Batok",
+      "region": "West",
+      "blurb": "Bukit Batok is a mature western estate where many flats have upgraded systems over time. When a unit leaks or trips, checking the full drainage path and electrical load can reveal whether cleaning alone will solve the problem.",
+      "sub_areas": [
+        "Bukit Batok Central",
+        "Bukit Batok West",
+        "Bukit Batok East",
+        "Hillview"
+      ],
+      "mrt": [
+        "Bukit Batok",
+        "Bukit Gombak",
+        "Hillview"
+      ],
+      "nearby": [
+        "jurong-east",
+        "tengah",
+        "choa-chu-kang",
+        "bukit-panjang"
+      ]
+    },
+    {
+      "slug": "bukit-panjang",
+      "name": "Bukit Panjang",
+      "region": "West",
+      "blurb": "Bukit Panjang is a hillside town of HDB blocks and condominiums surrounded by nature reserves and park connectors. Leaf litter and dust can collect around outdoor units, so periodic clearing supports airflow and efficient cooling.",
+      "sub_areas": [
+        "Bangkit",
+        "Fajar",
+        "Segar",
+        "Senja"
+      ],
+      "mrt": [
+        "Bukit Panjang",
+        "Pending",
+        "Bangkit"
+      ],
+      "nearby": [
+        "choa-chu-kang",
+        "bukit-batok",
+        "woodlands",
+        "clementi"
+      ]
+    },
+    {
+      "slug": "choa-chu-kang",
+      "name": "Choa Chu Kang",
+      "region": "West",
+      "blurb": "Choa Chu Kang is a north-western town of HDB estates and condominiums connected by rail and expressways. Families often schedule servicing before festive periods or school holidays when guests and children spend more time at home.",
+      "sub_areas": [
+        "Choa Chu Kang Central",
+        "Keat Hong",
+        "Yew Tee",
+        "Teck Whye"
+      ],
+      "mrt": [
+        "Choa Chu Kang",
+        "Yew Tee",
+        "Keat Hong"
+      ],
+      "nearby": [
+        "bukit-panjang",
+        "bukit-batok",
+        "jurong-west",
+        "tengah"
+      ]
+    },
+    {
+      "slug": "clementi",
+      "name": "Clementi",
+      "region": "West",
+      "blurb": "Clementi mixes older flats, newer housing and condominiums near schools and the university area. Rental homes and family flats alike benefit from documented servicing, especially before move-ins, renewals or handovers.",
+      "sub_areas": [
+        "Clementi Central",
+        "Clementi West",
+        "Sunset Way",
+        "Faber Hills"
+      ],
+      "mrt": [
+        "Clementi",
+        "Dover"
+      ],
+      "nearby": [
+        "jurong-east",
+        "queenstown",
+        "bukit-timah",
+        "bukit-batok"
+      ]
+    },
+    {
+      "slug": "jurong-east",
+      "name": "Jurong East",
+      "region": "West",
+      "blurb": "Jurong East blends residential blocks with offices, malls and healthcare facilities, so aircon use is heavy across homes and small workplaces. Clear access to service yards and ledges helps technicians work safely in taller buildings.",
+      "sub_areas": [
+        "Jurong East Central",
+        "Yuhua",
+        "Toh Guan",
+        "Teban Gardens"
+      ],
+      "mrt": [
+        "Jurong East",
+        "Chinese Garden",
+        "Clementi"
+      ],
+      "nearby": [
+        "clementi",
+        "jurong-west",
+        "bukit-batok",
+        "tengah"
+      ]
+    },
+    {
+      "slug": "jurong-west",
+      "name": "Jurong West",
+      "region": "West",
+      "blurb": "Jurong West is a large residential town with many HDB blocks, schools and neighbourhood amenities. Households here often prefer combined visits for several units to reduce disruption and keep every room comfortable during hot spells.",
+      "sub_areas": [
+        "Boon Lay",
+        "Pioneer",
+        "Gek Poh",
+        "Yunnan"
+      ],
+      "mrt": [
+        "Boon Lay",
+        "Lakeside",
+        "Pioneer"
+      ],
+      "nearby": [
+        "jurong-east",
+        "tengah",
+        "choa-chu-kang",
+        "bukit-batok"
+      ]
+    },
+    {
+      "slug": "tengah",
+      "name": "Tengah",
+      "region": "West",
+      "blurb": "Tengah is a newer town where many households are settling into fresh BTO flats with recently installed systems. Early maintenance habits, such as filter cleaning and checking condensate flow, can prevent small teething issues from becoming leaks.",
+      "sub_areas": [
+        "Plantation District",
+        "Park District",
+        "Garden District",
+        "Brickland District"
+      ],
+      "mrt": [
+        "Tengah (upcoming)",
+        "Hong Kah (upcoming)",
+        "Tengah Plantation (upcoming)"
+      ],
+      "nearby": [
+        "jurong-east",
+        "jurong-west",
+        "bukit-batok",
+        "choa-chu-kang"
+      ]
+    },
+    {
+      "slug": "downtown-core-marina-bay-outram",
+      "name": "Downtown Core, Marina Bay & Outram",
+      "region": "South",
+      "blurb": "Across the Downtown Core, Marina Bay and Outram, homes are often high-rise apartments and condominiums close to offices, where split systems run for long hours in compact living spaces. Booking a slot that fits building access rules and lift availability helps servicing go smoothly without disrupting neighbours.",
+      "sub_areas": [
+        "Marina Bay",
+        "Raffles Place",
+        "Tanjong Pagar",
+        "Chinatown"
+      ],
+      "mrt": [
+        "Raffles Place",
+        "Marina Bay",
+        "Outram Park"
+      ],
+      "nearby": [
+        "orchard-river-valley-newton",
+        "kallang-whampoa",
+        "bukit-merah",
+        "geylang"
+      ]
+    },
+    {
+      "slug": "sentosa",
+      "name": "Sentosa",
+      "region": "South",
+      "blurb": "Sentosa properties range from waterfront condominiums to landed homes exposed to sea air and humidity. That coastal environment can leave coils and outdoor units dirtier faster, so routine checks help keep cooling steady and drainage clear.",
+      "sub_areas": [
+        "Sentosa Cove",
+        "Resorts World Sentosa",
+        "Palawan Beach",
+        "Siloso Beach"
+      ],
+      "mrt": [
+        "VivoCity (Sentosa Express)",
+        "HarbourFront"
+      ],
+      "nearby": [
+        "downtown-core-marina-bay-outram",
+        "bukit-merah",
+        "queenstown",
+        "orchard-river-valley-newton"
+      ]
+    }
+  ],
+  "location_faqs": [
+    {
+      "q": "Do you provide aircon servicing in {area}?",
+      "a": "Yes, AIRCALL Aircon accepts servicing bookings for homes and small premises in {area}, subject to appointment availability. Share your address area, unit type and preferred timing when you enquire so we can confirm a suitable slot."
+    },
+    {
+      "q": "How often should I service my aircon in {area}?",
+      "a": "For most homes in {area}, general servicing every three to six months is a sensible starting point, depending on daily usage, dust levels and whether pets or young children are at home. Units used overnight every day usually benefit from the shorter interval."
+    },
+    {
+      "q": "What should I prepare before the technician arrives in {area}?",
+      "a": "Please clear access to the indoor units and service yard or ledge, move fragile items away from the work area, and let building security or management in {area} know if visitor registration is required. Keeping the remote control handy also helps with testing."
+    },
+    {
+      "q": "Can you check a leaking or weak-cooling unit in {area}?",
+      "a": "Yes. Tell us the symptoms in {area} — such as dripping water, warm air, noise or an error light — and the brand and approximate age if known. The technician will inspect first and explain the likely cause and options before repair work proceeds."
+    },
+    {
+      "q": "How much does general aircon servicing cost in {area}?",
+      "a": "General servicing in {area} starts from $50 per unit. The final amount can depend on the number of units, their type and condition, and any additional work you approve, so we will confirm the price for your booking before work begins."
+    },
+    {
+      "q": "Can I service several aircon units in one visit in {area}?",
+      "a": "Yes, booking several units together in {area} is usually more convenient than arranging separate visits. When you enquire, tell us how many indoor units you have, their brands if known, and which rooms they serve, so enough time can be set aside for the appointment."
+    }
+  ],
+  "netting_location_faqs": [
+    {
+      "q": "Do you install bird and ledge netting in {area}?",
+      "a": "Yes, we assess ledges, balconies and aircon areas in {area} for netting that discourages birds from perching and nesting. A site check helps confirm fixing points, access and the material suited to your building type."
+    },
+    {
+      "q": "Will netting block airflow to my aircon in {area}?",
+      "a": "When measured and fitted correctly in {area}, netting is positioned to deter birds while allowing air to circulate around the outdoor unit. We will point out any layout where spacing needs extra care before installation begins."
+    },
+    {
+      "q": "Do I need building management approval for netting in {area}?",
+      "a": "Some condominiums and buildings in {area} require approval for external fixtures, while HDB homes must follow the relevant guidelines for ledges and facades. Check with your management or town council first, and we can describe the proposed method to support your enquiry."
+    },
+    {
+      "q": "How do I maintain netting after installation in {area}?",
+      "a": "Inspect the netting in {area} periodically for sagging, loose fixings or trapped debris, and avoid pulling or hanging items from it. If birds find a new entry point or a section is damaged, contact us for advice on adjustment or repair."
+    },
+    {
+      "q": "How much does aircon ledge netting cost in {area}?",
+      "a": "Netting in {area} starts from $480 for HDPE netting and from $780 for stainless steel netting. The final quotation depends on the size of the area, access and the material chosen, and a ledge wash is included with a netting installation."
+    },
+    {
+      "q": "Can you wash my aircon ledge in {area} without installing netting?",
+      "a": "Yes, a standalone ledge wash in {area} is $150 per unit. If you go ahead with a netting installation instead, the ledge wash is included as part of that installation, so you do not need to book it separately."
+    }
+  ],
+  "policies": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "heading": "Who we are and what this policy covers",
+          "paragraphs": [
+            "AIRCALL Aircon provides aircon servicing, repair, installation support and bird or ledge netting services in Singapore. This policy explains, in general terms, how we handle personal information that customers share with us when making an enquiry, booking a service or communicating about a job.",
+            "If you have questions about this policy, you may contact us at care@aircall.com.sg."
+          ]
+        },
+        {
+          "heading": "Information we may collect",
+          "paragraphs": [
+            "We may collect your name, contact details, service address, appointment preferences and details about your aircon system or premises that are relevant to the work requested. We may also keep records of quotations, invoices, service reports and correspondence.",
+            "Please avoid sending sensitive information that is not needed for your booking or enquiry."
+          ]
+        },
+        {
+          "heading": "How we use your information",
+          "paragraphs": [
+            "We use customer information to respond to enquiries, arrange and carry out appointments, prepare quotations and invoices, provide after-service support and keep reasonable business records. We may also use it to send service reminders or follow-up messages where appropriate.",
+            "We do not sell personal information to third parties."
+          ]
+        },
+        {
+          "heading": "Sharing information",
+          "paragraphs": [
+            "We may share necessary details with technicians, subcontractors, payment providers, delivery partners or professional advisers who help us provide the service. We may also disclose information where required by law or to protect safety, property or legal rights.",
+            "Anyone receiving information for service delivery is expected to use it only for that purpose."
+          ]
+        },
+        {
+          "heading": "Storage, security and retention",
+          "paragraphs": [
+            "We take reasonable steps to protect customer information against unauthorised access, loss or misuse, using access controls and careful handling practices appropriate to a small service business. No method of transmission or storage is completely risk-free.",
+            "We keep records only for as long as reasonably needed for service delivery, accounting, warranty support and legal or regulatory purposes, after which they are deleted or anonymised where practicable."
+          ]
+        },
+        {
+          "heading": "Cookies and website analytics",
+          "paragraphs": [
+            "Our website may use cookies or similar technologies to remember preferences, understand how pages are used and improve content. You can adjust cookie settings in your browser, although some features may work less smoothly if cookies are disabled."
+          ]
+        },
+        {
+          "heading": "Your choices and updates to this policy",
+          "paragraphs": [
+            "You may contact us at care@aircall.com.sg to ask about the personal information we hold about you, request a correction, or ask us to stop sending non-essential messages. We may need to verify your identity before acting on a request.",
+            "We may update this policy from time to time to reflect changes in our services or practices. The version published on this website applies from its publication date."
+          ]
+        }
+      ]
+    },
+    "deposit_cancellation": {
+      "title": "Deposit, Cancellation & Early Termination Policy",
+      "sections": [
+        {
+          "heading": "Purpose and scope",
+          "paragraphs": [
+            "This policy sets out the general approach AIRCALL Aircon takes to deposits, appointment cancellations, rescheduling and early termination of service arrangements. Specific terms confirmed in a quotation, invoice or written agreement for a particular job will take precedence where they differ."
+          ]
+        },
+        {
+          "heading": "Deposits",
+          "paragraphs": [
+            "A deposit may be requested to secure an appointment, reserve materials or confirm installation, netting or larger repair work. The amount, payment method and what the deposit covers will be stated before payment is requested.",
+            "Work that requires ordering parts or materials may not proceed until the agreed deposit is received."
+          ]
+        },
+        {
+          "heading": "Rescheduling and cancellation by the customer",
+          "paragraphs": [
+            "Please let us know as early as possible if you need to reschedule or cancel, so the slot can be offered to another customer. Contact us at care@aircall.com.sg or through the channel used for your booking.",
+            "Where a late cancellation or no-show causes wasted travel, reserved labour or non-returnable materials, a reasonable charge or forfeiture of part of the deposit may apply, as explained at booking or in the quotation."
+          ]
+        },
+        {
+          "heading": "Cancellation or delay by us",
+          "paragraphs": [
+            "If we must cancel or move an appointment because of technician availability, weather, safety concerns, building access restrictions or circumstances beyond our reasonable control, we will inform you promptly and offer an alternative arrangement where possible.",
+            "If we cancel a job before work begins and no agreed costs have been incurred, any deposit paid for that job will be refunded or applied to a rescheduled booking, according to your preference."
+          ]
+        },
+        {
+          "heading": "Early termination of service plans or contracts",
+          "paragraphs": [
+            "Where a customer ends a maintenance plan or ongoing service arrangement early, charges may apply for work already completed, visits already used, materials already ordered and reasonable administrative costs. Any prepaid amount for unused services will be assessed fairly against those items.",
+            "Either party may end an arrangement immediately where the other party materially breaches agreed terms and does not remedy the breach within a reasonable time after notice, subject to any written agreement."
+          ]
+        },
+        {
+          "heading": "Refunds",
+          "paragraphs": [
+            "Approved refunds will generally be made through the original payment method where practicable, or another method agreed with the customer. Processing times may depend on banks or payment providers and are outside our direct control.",
+            "Questions about a deposit, cancellation charge or refund should be sent to care@aircall.com.sg with the booking reference, if available."
+          ]
+        }
+      ]
+    },
+    "warranty": {
+      "title": "Service Warranty Terms",
+      "sections": [
+        {
+          "heading": "General approach",
+          "paragraphs": [
+            "AIRCALL Aircon aims to carry out work carefully and to put right genuine defects in our workmanship that are reported to us within the warranty period for the service concerned. The periods below apply unless a different period is stated in writing on your quotation, invoice or service report.",
+            "This page is a general summary and does not replace the terms provided for a specific job."
+          ]
+        },
+        {
+          "heading": "Warranty periods by service",
+          "paragraphs": [
+            "Each period runs from the date the work was completed:"
+          ],
+          "list": [
+            "General servicing — 7 days",
+            "Chemical cleaning (chemical wash) — 7 days",
+            "Chemical overhaul — 90 days",
+            "Steam-Boost chemical treatment — 90 days",
+            "Gas top-up — 7 days",
+            "Repair works — 7 to 30 days, depending on the scope of the repair (confirmed on your service report)",
+            "New aircon installation (our installation workmanship) — 12 months",
+            "Brand new aircon units — compressor covered for 5 years and parts for 1 year, under the manufacturer's terms",
+            "Pressure test — 7 days",
+            "Aircon ledge cleaning — 7 days",
+            "Aircon ledge netting installation — 12 months"
+          ]
+        },
+        {
+          "heading": "What may be covered",
+          "paragraphs": [
+            "Subject to inspection, cover may include correcting faulty workmanship directly related to the service we performed, such as a connection we fitted incorrectly or a drainage issue caused by our servicing work. Replacement parts supplied by us may carry their own manufacturer or supplier terms, which we will explain where relevant."
+          ]
+        },
+        {
+          "heading": "What is not covered",
+          "paragraphs": [
+            "Warranty does not normally cover pre-existing faults, wear and tear, corrosion, damage caused by misuse, accidents, pests, power surges, unauthorised repairs or alterations by others, or problems arising from lack of routine maintenance. It also does not cover consumables, cosmetic issues that do not affect function, or faults in equipment or parts not supplied or worked on by us.",
+            "Blockages or leaks that develop later from normal dust, algae or usage may require further servicing rather than warranty rectification, depending on the findings of inspection."
+          ]
+        },
+        {
+          "heading": "How to make a warranty claim",
+          "paragraphs": [
+            "Contact us at care@aircall.com.sg as soon as you notice a problem, describing the symptoms, the date of service and the address where work was done. Photos or a short video can help with initial assessment.",
+            "We may arrange an inspection to determine the cause. Please do not engage another contractor to alter the affected work before inspection where reasonably possible, as that may make it difficult to verify the original condition."
+          ]
+        },
+        {
+          "heading": "Remedies",
+          "paragraphs": [
+            "Where a claim is accepted, our usual remedy is to repair or re-perform the affected work, or replace a defective part we supplied, within a reasonable time. If repair is not reasonably practicable, we may offer another fair remedy consistent with the agreement for the job.",
+            "Warranty work does not extend the original warranty period unless we confirm otherwise in writing."
+          ]
+        },
+        {
+          "heading": "Customer responsibilities and limitations",
+          "paragraphs": [
+            "Customers should provide safe access, follow reasonable care and maintenance advice, and notify us promptly of recurring symptoms. Delays in reporting a leak or fault can cause further damage that may fall outside warranty cover.",
+            "Nothing in these terms limits rights that cannot lawfully be limited. Questions about warranty coverage for a specific job should be directed to care@aircall.com.sg."
+          ]
+        }
+      ]
+    }
+  }
+}

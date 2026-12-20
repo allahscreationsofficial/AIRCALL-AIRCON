@@ -67,12 +67,12 @@
   // Scroll reveal
   var targets=document.querySelectorAll(
     '.section-head,.card,.post-card,.step,.trust .item,.area-grid a,.gallery figure,'+
-    '.faq details,.contact-card,.table-scroll,.empty-state,.note,.brands-marquee');
+    '.faq details,.contact-card,.table-scroll,.empty-state,.note,.brand-grid span,.wide-card,.svc-hero');
   targets.forEach(function(el,i){
     el.classList.add('reveal');
     // gentle stagger within a group of siblings
     var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
-    el.style.setProperty('--d',Math.min(sibs,5)*0.07+'s');
+    el.style.setProperty('--d',Math.min(sibs,5)*0.04+'s');
   });
   if(reduce||!('IntersectionObserver' in window)){
     targets.forEach(function(el){el.classList.add('in');});

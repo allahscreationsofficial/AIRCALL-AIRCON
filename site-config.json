@@ -1,1 +1,156 @@
-{"_comment":"AIRCALL Aircon — কেন্দ্রীয় কনফিগ। TODO লেখা জায়গাগুলোতে আসল তথ্য বসিয়ে `python3 src/build.py` চালালেই পুরো সাইট আপডেট হবে। কোনো তথ্য অনুমান করে বসাবেন না।","_reviews_comment":"আসল Google রিভিউ পেলে এখানে যোগ করুন: {\"name\":\"...\",\"area\":\"...\",\"rating\":5,\"text\":\"...\",\"source\":\"Google\"} — ভুয়া রিভিউ বসাবেন না।","address":"TODO: office address","brands_serviced":["Panasonic","Mitsubishi Electric","Daikin","Samsung","LG","Toshiba","Sharp","Midea","EuropAce","York","Prism+","TCL","Hisense","Gree","Fujitsu","Sanyo","Hitachi"],"business_name":"AIRCALL Aircon","domain":"aircall.com.sg","email":"care@aircall.com.sg","google_map_embed_url":"TODO: Google Maps embed URL for the office location","google_rating_summary":"TODO: e.g. 4.9 from 120 Google reviews (only when verified)","legal_name":"TODO: registered company name (e.g. AIRCALL Engineering Pte. Ltd.)","opening_hours":"TODO: opening hours, e.g. Mon-Sat 9:00am-6:00pm","phone_display":"TODO: phone number as shown on site, e.g. 8123 4567","pricing":{"_comment":"সব দাম সিঙ্গাপুর ডলারে (SGD)। লেজ ওয়াশের দাম: রেফারেন্স সাইটে দুই রকম ছিল ($180 ও $150); এখানে Rates পেজের $180 নেওয়া হয়েছে — ক্লায়েন্ট নিশ্চিত করলে এখানেই বদলাবেন।","cassette_ducted":{"chemical_overhaul":[350,680,980],"general":[50,75,110,140,170,200],"steam_boost":[80,150,180,210,240,270]},"ledge_wash_per_unit":180,"netting_hdpe_from":480,"netting_stainless_from":780,"other":{"compressor_wash_per_unit":80,"gas_r22":90,"gas_r32":120,"gas_r410a":130,"pressure_test_from":180},"wall_mounted":{"chemical_overhaul":[120,220,330],"chemical_wash":[60,100,150,200,225,250],"general_1_time":[50,60,75,100,125,150],"general_4_time_package":[168,188,228,288,360,432],"general_8_time_package":[328,368,438,568,688,838],"steam_boost":[80,150,180,210,240,270]}},"reviews":[],"social":{"facebook":"TODO: Facebook page URL","instagram":"TODO: Instagram profile URL","tiktok":"TODO: TikTok profile URL"},"uen":"TODO: UEN / business registration number","whatsapp_number_e164":"TODO: WhatsApp number with country code, digits only, e.g. 6581234567","whatsapp_prefilled_message":"Hi AIRCALL Aircon, I'd like to enquire about your services."}
+{
+  "_comment": "AIRCALL Aircon — কেন্দ্রীয় কনফিগ। TODO লেখা জায়গাগুলোতে আসল তথ্য বসিয়ে `python3 src/build.py` চালালেই পুরো সাইট আপডেট হবে। কোনো তথ্য অনুমান করে বসাবেন না।",
+  "_reviews_comment": "আসল Google রিভিউ পেলে এখানে যোগ করুন: {\"name\":\"...\",\"area\":\"...\",\"rating\":5,\"text\":\"...\",\"source\":\"Google\"} — ভুয়া রিভিউ বসাবেন না।",
+  "address": "TODO: office address",
+  "brands_serviced": [
+    "Panasonic",
+    "Mitsubishi Electric",
+    "Daikin",
+    "Samsung",
+    "LG",
+    "Toshiba",
+    "Sharp",
+    "Midea",
+    "EuropAce",
+    "York",
+    "Carrier",
+    "Fujitsu"
+  ],
+  "business_name": "AIRCALL Aircon",
+  "domain": "aircall.com.sg",
+  "email": "care@aircall.com.sg",
+  "google_map_embed_url": "TODO: Google Maps embed URL for the office location",
+  "google_rating_summary": "TODO: e.g. 4.9 from 120 Google reviews (only when verified)",
+  "legal_name": "TODO: registered company name (e.g. AIRCALL Engineering Pte. Ltd.)",
+  "opening_hours": "TODO: opening hours, e.g. Mon-Sat 9:00am-6:00pm",
+  "phone_display": "TODO: phone number as shown on site, e.g. 8123 4567",
+  "pricing": {
+    "_comment": "সব দাম SGD। লেজ ওয়াশ standalone $150/unit (কেন্দ্রীয় মান; কনটেন্টে {ledge_wash} টোকেন দিয়ে টানা হয়), নেটিং ইনস্টলেশনে অন্তর্ভুক্ত। অফারগুলো অডিট অনুযায়ী যোগ করা — ক্লায়েন্টের নিশ্চয়তা পেলে এখানেই বদলাবেন।",
+    "cassette_ducted": {
+      "chemical_overhaul": [
+        350,
+        680,
+        980
+      ],
+      "general": [
+        50,
+        75,
+        110,
+        140,
+        170,
+        200
+      ],
+      "steam_boost": [
+        80,
+        150,
+        180,
+        210,
+        240,
+        270
+      ]
+    },
+    "ledge_wash_per_unit": 150,
+    "netting_hdpe_from": 480,
+    "netting_stainless_from": 780,
+    "other": {
+      "compressor_wash_per_unit": 80,
+      "gas_r22": 90,
+      "gas_r32": 120,
+      "gas_r410a": 130,
+      "pressure_test_from": 180
+    },
+    "wall_mounted": {
+      "chemical_overhaul": [
+        120,
+        220,
+        330
+      ],
+      "chemical_wash": [
+        60,
+        100,
+        150,
+        200,
+        225,
+        250
+      ],
+      "general_1_time": [
+        50,
+        60,
+        75,
+        100,
+        125,
+        150
+      ],
+      "general_4_time_package": [
+        168,
+        188,
+        228,
+        288,
+        360,
+        432
+      ],
+      "general_8_time_package": [
+        328,
+        368,
+        438,
+        568,
+        688,
+        838
+      ],
+      "steam_boost": [
+        80,
+        150,
+        180,
+        210,
+        240,
+        270
+      ]
+    },
+    "ledge_wash_included_with_netting": true,
+    "pressure_test_tiers": [
+      180,
+      280,
+      380,
+      480
+    ],
+    "condenser_wash_addon": {
+      "addon_price": 50,
+      "usual_price": 80
+    },
+    "btu_surcharge": {
+      "threshold_btu": 17000,
+      "amount_per_unit": 18
+    },
+    "package_perks": [
+      "Free troubleshooting during the package period",
+      "Priority scheduling for package customers"
+    ],
+    "netting_group_buy": [
+      {
+        "units": "2–5 units",
+        "hdpe_from": 440,
+        "stainless_from": 740
+      },
+      {
+        "units": "6 or more units",
+        "hdpe_from": 420,
+        "stainless_from": 720
+      }
+    ],
+    "diagnostic_fee": {
+      "amount": 60,
+      "waived_if_repair_proceeds": true
+    }
+  },
+  "reviews": [],
+  "social": {
+    "facebook": "TODO: Facebook page URL",
+    "instagram": "TODO: Instagram profile URL",
+    "tiktok": "TODO: TikTok profile URL"
+  },
+  "uen": "TODO: UEN / business registration number",
+  "whatsapp_number_e164": "TODO: WhatsApp number with country code, digits only, e.g. 6581234567",
+  "whatsapp_prefilled_message": "Hi AIRCALL Aircon, I'd like to enquire about your services.",
+  "partners": [],
+  "_partners_comment": "TODO: আসল পার্টনারদের নাম/লোগো পেলে এখানে যোগ করুন [{name, logo_url(optional), url(optional)}] — তালিকা খালি থাকলে হোমে Partners সেকশন দেখা যাবে না; ভুয়া পার্টনার বসাবেন না।"
+}
