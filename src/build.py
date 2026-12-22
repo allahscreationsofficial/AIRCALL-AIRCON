@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""AIRCALL Aircon static site generator (v5).
+"""AIRCALL Aircon static site generator (v6).
 Reads ../site-config.json + ../content/*.json and writes ../dist/.
 Run: python3 src/build.py
-All copy is original; photos are licensed stock (see IMAGE-CREDITS.md);
+All copy is original; photos are licensed stock plus client-supplied
+photos of completed work (see IMAGE-CREDITS.md);
 service icons are original inline SVG drawn for this project.
 """
 import json, os, re, shutil, html
@@ -106,8 +107,8 @@ SERVICE_IMAGES = {
  "aircon-installation-singapore": "hvac-install.webp",
  "aircon-pressure-test-singapore": "tech-hose.webp",
  "aircon-troubleshooting-repair-singapore": "pcb-repair.webp",
- "aircon-ledge-netting": "pigeons-balcony.webp",
- "ledge-wash": "outdoor-sky.webp",
+ "aircon-ledge-netting": "work-netting-after.webp",
+ "ledge-wash": "work-ledge-wash.webp",
 }
 CATEGORY_IMAGES = {
  "Bird Control": "pigeons-balcony.webp",
@@ -369,7 +370,7 @@ def build_home():
     trust_html = "".join('<div class="item"><span class="ic">%s</span><b>%s</b></div>'
                          % (icon(i, 26), esc(t)) for i, t in trust)
     slides = "".join('<div class="slide s%d">%s</div>' % (i + 1, img(f, eager=(i == 0)))
-                     for i, f in enumerate(["hero-family.webp", "tech-indoors.webp", "living-room.webp"]))
+                     for i, f in enumerate(["hero-family.webp", "tech-indoors.webp", "work-netting-after.webp"]))
     body = '''<div class="hero"><div class="slides" aria-hidden="true">%(slides)s</div>
 <div class="hero-shade"></div><div class="wrap"><div class="hero-in">
 <h1>Cool Homes,<br>Honest Prices</h1>
@@ -550,8 +551,8 @@ def build_netting():
 <h2>What's Included</h2><ul class="check">%s</ul>
 <h2>How Installation Works</h2><ol class="steps-list">%s</ol>
 <h2>Before and After</h2>
-<div class="ba-pair"><figure>%s<figcaption>Before — pigeons roosting on the ledge (representative photo)</figcaption></figure>
-<figure>%s<figcaption>After — ledge closed to birds, airflow kept (representative photo)</figcaption></figure></div>
+<div class="ba-pair"><figure>%s<figcaption>Before — open ledge, birds can land and nest (our work)</figcaption></figure>
+<figure>%s<figcaption>After — netting fitted, ledge closed to birds, airflow kept (our work)</figcaption></figure></div>
 <p>See more examples in our <a href="/ledge-netting-gallery/">ledge netting gallery</a>.</p>
 <h2>Is Bird Netting Allowed in HDB and Condos?</h2>
 <ul class="check">
@@ -563,10 +564,10 @@ def build_netting():
 </article></div></section>
 <section class="tight"><div class="wrap"><h2 class="left">Ledge Netting Service Areas</h2>
 <div class="area-grid">%s</div></div></section>
-''' % (img("pigeons-ledge.webp", eager=True), PR["netting_hdpe_from"], esc(n["intro"]),
+''' % (img("work-netting-prism.webp", eager=True), PR["netting_hdpe_from"], esc(n["intro"]),
        PR["netting_hdpe_from"], PR["netting_stainless_from"], LEDGE_WASH, problems,
        comparison, group_buy_table(), included, steps,
-       img("pigeons-balcony.webp"), img("outdoor-sky.webp"), where, areas)
+       img("work-netting-before.webp"), img("work-netting-after.webp"), where, areas)
     body += faq_html(n["faqs"], "Ledge Netting — FAQs")
     body += '''<section class="tight"><div class="wrap"><div class="faq-wrap">
 <h2 class="left">Read More</h2><ul class="read-more">%s</ul></div></div></section>''' % read_more
@@ -575,20 +576,29 @@ def build_netting():
       "HDPE and stainless steel aircon ledge netting for HDB and condo homes in Singapore, from $%s with ledge wash included." % PR["netting_hdpe_from"], body)
 
 def build_gallery():
-    pairs = [("pigeons-balcony.webp", "outdoor-sky.webp"),
-             ("pigeons-ledge.webp", "residential-unit.webp"),
-             ("pigeon-closeup.webp", "ladder-unit.webp")]
+    pairs = [("work-netting-before.webp", "work-netting-after.webp", "our work"),
+             ("pigeons-ledge.webp", "residential-unit.webp", "representative photo"),
+             ("pigeon-closeup.webp", "ladder-unit.webp", "representative photo")]
     ba = ""
-    for i, (b, a) in enumerate(pairs):
+    for i, (b, a, label) in enumerate(pairs):
         ba += '''<div class="ba-pair"><figure><div class="art">%s</div>
-<figcaption>Before — representative photo</figcaption></figure>
+<figcaption>Before — %s</figcaption></figure>
 <figure><div class="art">%s</div>
-<figcaption>After — representative photo</figcaption></figure></div>''' % (img(b), img(a))
-    shots = ["pigeons-balcony.webp","outdoor-sky.webp","tech-inspect.webp","brick-building.webp",
-             "pigeon-closeup.webp","residential-unit.webp","tech-hose.webp","ladder-unit.webp",
-             "pigeons-ledge.webp","hvac-install.webp","old-house-units.webp","tech-rooftop.webp"]
+<figcaption>After — %s</figcaption></figure></div>''' % (img(b), label, img(a), label)
+    shots = [("work-netting-after.webp","Our work — ledge netting fitted"),
+             ("work-netting-prism.webp","Our work — netting across a full ledge"),
+             ("work-ledge-wash.webp","Our work — ledge wash in progress"),
+             ("work-ledge-before-wash.webp","Our work — droppings cleared from a dirty ledge"),
+             ("work-ledge-pipes.webp","Our work — ledge cleaned around pipes and trunking"),
+             ("work-netting-before.webp","Our work — ledge before netting"),
+             ("pigeons-balcony.webp","Representative photo"),
+             ("outdoor-sky.webp","Representative photo"),
+             ("tech-inspect.webp","Representative photo"),
+             ("pigeon-closeup.webp","Representative photo"),
+             ("residential-unit.webp","Representative photo"),
+             ("ladder-unit.webp","Representative photo")]
     figs = "".join('<figure tabindex="0"><div class="art">%s<span class="plus">+</span></div>'
-                   '<figcaption>Representative photo</figcaption></figure>' % img(f) for f in shots)
+                   '<figcaption>%s</figcaption></figure>' % (img(f), esc(cap)) for f, cap in shots)
     without = [
       ("pigeons-ledge.webp", "Droppings build up around the outdoor unit"),
       ("pigeon-closeup.webp", "Birds return to the same roosting spot daily"),
@@ -603,7 +613,7 @@ def build_gallery():
       "Aircon ledges, outdoor units and the pigeon problem netting solves. Send us a photo of your ledge on WhatsApp for a quote.")
     body += '''<section class="tight"><div class="wrap">
 <h2 class="left">Before &amp; After</h2>
-<p class="muted">How a ledge changes once netting is fitted. Photos shown are representative stock photos; photos of completed jobs will be added as customers give permission to share them.</p>
+<p class="muted">How a ledge changes once netting is fitted. The first pair and the photos marked &ldquo;our work&rdquo; are from completed jobs; the rest are representative stock photos.</p>
 %s
 <ul class="check two-col">
 <li>Birds can no longer land or nest on the ledge</li>
@@ -617,7 +627,7 @@ def build_gallery():
 <div class="gallery">%s</div>
 <h2 class="left" style="margin-top:56px">What Happens Without Netting</h2>
 <div class="gallery">%s</div>
-<div class="note" style="margin-top:28px">Representative stock photos are shown throughout this gallery. They illustrate typical ledges and conditions, not specific completed jobs.</div>
+<div class="note" style="margin-top:28px">Photos marked &ldquo;our work&rdquo; show completed jobs. The remaining photos are representative stock photos illustrating typical ledges and conditions.</div>
 </div></section>''' % (figs, wfigs)
     body += '''<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><div class="inner">
 <button class="close" aria-label="Close">✕</button><div id="lightbox-body"></div>
@@ -656,7 +666,7 @@ def build_rates():
 %s
 <div class="note" style="margin-top:28px"><b>Good to know:</b> prices are starting points for standard jobs. If your unit needs parts or extra work, we explain the options and cost first, and only proceed with your approval. Same-day appointments are subject to availability.</div>
 </div></section>''' % (
-      LEDGE_WASH, LEDGE_WASH, ad["addon_price"], ad["usual_price"], img("outdoor-sky.webp"),
+      LEDGE_WASH, LEDGE_WASH, ad["addon_price"], ad["usual_price"], img("work-ledge-wash.webp"),
       rates_section("General Servicing", "", unit_table(units_rows(w["general_1_time"], 7)),
                     "7-day coverage against water leaking due to insufficient cleaning."),
       rates_section("General Servicing — 4-Time Package", "",

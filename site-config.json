@@ -23,7 +23,7 @@
   "google_rating_summary": "TODO: e.g. 4.9 from 120 Google reviews (only when verified)",
   "legal_name": "TODO: registered company name (e.g. AIRCALL Engineering Pte. Ltd.)",
   "opening_hours": "TODO: opening hours, e.g. Mon-Sat 9:00am-6:00pm",
-  "phone_display": "TODO: phone number as shown on site, e.g. 8123 4567",
+  "phone_display": "+65 8030 3803",
   "pricing": {
     "_comment": "সব দাম SGD। লেজ ওয়াশ standalone $150/unit (কেন্দ্রীয় মান; কনটেন্টে {ledge_wash} টোকেন দিয়ে টানা হয়), নেটিং ইনস্টলেশনে অন্তর্ভুক্ত। অফারগুলো অডিট অনুযায়ী যোগ করা — ক্লায়েন্টের নিশ্চয়তা পেলে এখানেই বদলাবেন।",
     "cassette_ducted": {
@@ -144,12 +144,12 @@
   },
   "reviews": [],
   "social": {
-    "facebook": "TODO: Facebook page URL",
+    "facebook": "https://www.facebook.com/share/1BuzaBJEi8/",
     "instagram": "TODO: Instagram profile URL",
-    "tiktok": "TODO: TikTok profile URL"
+    "tiktok": "https://www.tiktok.com/@aircall.aircon"
   },
   "uen": "TODO: UEN / business registration number",
-  "whatsapp_number_e164": "TODO: WhatsApp number with country code, digits only, e.g. 6581234567",
+  "whatsapp_number_e164": "6580303803",
   "whatsapp_prefilled_message": "Hi AIRCALL Aircon, I'd like to enquire about your services.",
   "partners": [],
   "_partners_comment": "TODO: আসল পার্টনারদের নাম/লোগো পেলে এখানে যোগ করুন [{name, logo_url(optional), url(optional)}] — তালিকা খালি থাকলে হোমে Partners সেকশন দেখা যাবে না; ভুয়া পার্টনার বসাবেন না।"

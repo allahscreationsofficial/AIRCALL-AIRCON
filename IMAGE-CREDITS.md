@@ -1,6 +1,6 @@
 # Image Credits
 
-All photographs are from Pexels and used under the Pexels License
+Stock photographs are from Pexels and used under the Pexels License
 (free for personal and commercial use, attribution not required): https://www.pexels.com/license/
 
 License verified on the Pexels photo pages ("License: Free") and the Pexels license summary, December 2026.
@@ -30,3 +30,16 @@ License verified on the Pexels photo pages ("License: Free") and the Pexels lice
 | assets/images/pigeons-ledge.webp | Ellie Burgin | https://www.pexels.com/photo/birds-perched-on-top-of-a-concrete-wall-12035597/ | Pexels License |
 | assets/images/family-couch.webp | Ksenia Chernaya | https://www.pexels.com/photo/multiracial-family-sitting-on-gray-couch-7295872/ | Pexels License |
 | assets/images/living-room.webp | Lachlan Ross | https://www.pexels.com/photo/spacious-living-room-interior-with-cozy-couch-and-pouf-6510428/ | Pexels License |
+
+## Client-supplied photos of completed work (v6, Dec 2026)
+
+Supplied by the client for use on this site; not stock.
+
+| File | Source |
+|---|---|
+| assets/images/work-netting-after.webp | Client-supplied (ledge netting fitted, Mitsubishi Electric unit) |
+| assets/images/work-netting-before.webp | Client-supplied (same ledge before netting) |
+| assets/images/work-netting-prism.webp | Client-supplied (netting fitted across a full ledge) |
+| assets/images/work-ledge-wash.webp | Client-supplied (ledge wash in progress) |
+| assets/images/work-ledge-before-wash.webp | Client-supplied (dirty ledge being cleaned) |
+| assets/images/work-ledge-pipes.webp | Client-supplied (cleaned ledge around pipes/trunking) |

@@ -22,15 +22,14 @@ python3 src/build.py
 
 `site-config.json`-এ যেগুলো এখনো TODO আছে:
 
-1. `whatsapp_number_e164` — দেশের কোডসহ WhatsApp নম্বর (শুধু সংখ্যা, যেমন `6581234567`)। এটি না বসালে Book Now বাটন Contact পেজে যাবে।
-2. `phone_display` — সাইটে দেখানো ফোন নম্বর।
+1. ~~`whatsapp_number_e164`, `phone_display`~~ — v6-এ বসানো হয়েছে (+65 8030 3803); সব বুকিং বাটন WhatsApp-এ যায়।
 3. `address`, `opening_hours` — অফিসের ঠিকানা ও খোলার সময়।
 4. `legal_name`, `uen` — রেজিস্টার্ড কোম্পানির নাম ও UEN।
-5. `social` — Facebook / Instagram / TikTok লিংক (না থাকলে TODO রেখে দিলে ফুটারে দেখাবে না)।
+5. `social` — Facebook ও TikTok লিংক v6-এ বসানো হয়েছে; Instagram এখনো TODO (প্লেসহোল্ডার আইকন)।
 6. `google_map_embed_url` — Google Maps embed লিংক (না দিলে কভারেজের তথ্য দেখাবে)।
 7. `reviews` — আসল Google রিভিউ পেলে যোগ করুন; ভুয়া রিভিউ বসাবেন না।
 8. ওয়ারেন্টির মেয়াদ — `content/locations-policies.json`-এর warranty অংশে `[TODO: confirm warranty period]` আছে, নিশ্চিত করে বসাতে হবে।
-9. লেজ ওয়াশের দাম — এখন $180/unit ধরা আছে (`pricing.ledge_wash_per_unit`); ক্লায়েন্ট অন্য দাম বললে এখানেই বদলান, পুরো সাইটে আপডেট হবে।
+9. লেজ ওয়াশের দাম — এখন $150/unit ধরা আছে (`pricing.ledge_wash_per_unit`); ক্লায়েন্ট অন্য দাম বললে এখানেই বদলান, পুরো সাইটে আপডেট হবে।
 
 ## Cloudflare Pages-এ প্রকাশ (ফ্রি)
 
