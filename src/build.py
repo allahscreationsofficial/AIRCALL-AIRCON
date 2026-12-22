@@ -50,6 +50,10 @@ def tel_link():
 WA_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
  '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>')
 
+def logo_img(cls="logo-img"):
+    return ('<picture><source srcset="/assets/logo.webp" type="image/webp">'
+      '<img class="%s" src="/assets/logo.png" alt="Aircall Aircon" width="1088" height="671"></picture>') % cls
+
 def logo_svg(light=False):
     """Compact one-line wordmark (~150x28 rendered, small in header)."""
     word = "#ffffff" if light else "#111111"
@@ -175,7 +179,7 @@ def nav_html():
 <a href="/rates/">Rates</a><a href="/blogs/">Blogs</a>
 <a href="/testimonials/">Reviews</a><a href="/contact/">Contact</a>
 <a href="%(wa)s" style="color:var(--green-d)">Book Now on WhatsApp</a>
-</div></header>''' % {"name": NAME, "logo": logo_svg(), "svc": svc, "msvc": msvc, "wa": wa_link()}
+</div></header>''' % {"name": NAME, "logo": logo_img(), "svc": svc, "msvc": msvc, "wa": wa_link()}
 
 SOCIAL_ICONS = {
  "facebook": '<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z" fill="currentColor"/>',
@@ -184,7 +188,7 @@ SOCIAL_ICONS = {
 }
 def social_html():
     out = '<div class="socials">'
-    for k, label in [("facebook","Facebook"),("instagram","Instagram"),("tiktok","TikTok")]:
+    for k, label in [("facebook","Facebook"),("tiktok","TikTok")]:
         v = CFG.get("social",{}).get(k,"")
         svg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % SOCIAL_ICONS[k]
         if not is_todo(v) and str(v).startswith("http"):
@@ -192,6 +196,9 @@ def social_html():
         else:
             out += ('<span class="social-ic is-placeholder" role="img" '
                     'aria-label="%s (link coming soon)" title="%s — link coming soon">%s</span>') % (label, label, svg)
+    out += ('<a class="social-ic" href="%s" rel="noopener" aria-label="Chat with %s on WhatsApp">'
+            '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">%s</svg></a>') % (
+            wa_link(), NAME, WA_ICON[WA_ICON.find(">")+1:-6])
     return out + "</div>"
 
 def footer_html():
@@ -205,7 +212,7 @@ def footer_html():
     if not is_todo(uen): legal_html += "<br>Reg. No. " + esc(uen)
     phone_html = ('<li><a href="%s">Call %s</a></li>' % (tel_link(), esc(PHONE))) if PHONE_OK else ""
     return '''<footer class="site"><div class="wrap"><div class="cols">
-<div><a class="logo" href="/" aria-label="%(name)s home">%(logo)s</a>
+<div><a class="logo logo-plate" href="/" aria-label="%(name)s home">%(logo)s</a>
 <p class="foot-legal">%(legal)s</p>
 <p>Aircon servicing, repairs, installation and aircon ledge bird netting across Singapore.</p></div>
 <div><h4>Address</h4><p>%(addr)s%(hours)s</p></div>
@@ -228,14 +235,14 @@ def footer_html():
 <span>Aircon servicing &amp; ledge netting in Singapore</span></div></div></footer>
 <a class="wa-float" href="%(wa)s" aria-label="Chat with us on WhatsApp"><span style="color:#fff;display:grid;place-items:center">%(waicon)s</span></a>
 <script src="/assets/app.js" defer></script>''' % {
-  "name": NAME, "logo": logo_svg(light=True), "legal": legal_html, "addr": addr_html,
+  "name": NAME, "logo": logo_img("logo-img foot-logo"), "legal": legal_html, "addr": addr_html,
   "hours": hours_html, "phone": phone_html, "email": EMAIL, "social": social_html(),
   "wa": wa_link(), "waicon": WA_ICON}
 
 def layout(url, title, desc, body, schema_extra=""):
     canonical = "https://%s%s" % (DOMAIN, url)
     schema = {"@context":"https://schema.org","@type":"LocalBusiness","name":NAME,
-      "url":"https://%s/"%DOMAIN,"email":EMAIL,
+      "url":"https://%s/"%DOMAIN,"email":EMAIL,"logo":"https://%s/assets/logo.png"%(DOMAIN),
       "areaServed":{"@type":"Country","name":"Singapore"},
       "description":"Aircon servicing, chemical wash, repairs and aircon ledge bird netting in Singapore."}
     if WA_OK: schema["telephone"] = "+" + WA_NUM.strip()
@@ -252,9 +259,10 @@ def layout(url, title, desc, body, schema_extra=""):
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
-<meta property="og:image" content="https://%s/assets/og-image.svg">
+<meta property="og:image" content="https://%s/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -754,6 +762,7 @@ def build_contact():
       "The fastest way to reach us is WhatsApp — send your aircon type, number of units and preferred timing, and we will confirm price and slot.")
     body += '''<section class="tight"><div class="wrap"><div class="grid2">
 <div>
+<div class="contact-card contact-logo-card" style="margin-bottom:18px">%(logo)s</div>
 <div class="contact-card" style="margin-bottom:18px"><h3>WhatsApp</h3>
 <p>%(phone)s</p><div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s Chat on WhatsApp</a>%(call)s</div></div>
 <div class="contact-card" style="margin-bottom:18px"><h3>Email</h3>
@@ -764,7 +773,7 @@ def build_contact():
 <p>Find us on social media for aircon tips and updates.</p>%(social)s</div>
 </div>
 <div>%(map)s</div>
-</div></div></section>''' % {"phone": phone_html, "wa": wa_link(), "waicon": WA_ICON,
+</div></div></section>''' % {"phone": phone_html, "wa": wa_link(), "waicon": WA_ICON, "logo": logo_img("logo-img contact-logo"),
       "call": call_btn, "email": EMAIL, "addr": addr_html, "hours": hours_html,
       "map": map_html, "social": social_html()}
     body += cta_band("Ready When You Are")
@@ -1003,22 +1012,8 @@ def build_assets():
     for fn in sorted(os.listdir(img_src)):
         if fn.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
             shutil.copy(os.path.join(img_src, fn), os.path.join(img_dst, fn))
-    favicon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
-      '<circle cx="24" cy="24" r="23" fill="#0a6dbe"/>'
-      '<g stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"><path d="M24 9v30M11 16.5l26 15M37 16.5l-26 15"/></g>'
-      '<circle cx="24" cy="24" r="4.4" fill="#bfe6f7"/></svg>')
-    open(os.path.join(assets, "favicon.svg"), "w").write(favicon)
-    open(os.path.join(assets, "logo.svg"), "w").write(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 32">%s</svg>'
-      % logo_svg()[logo_svg().find(">")+1:-6])
-    og = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">'
-      '<rect width="1200" height="630" fill="#0a2a4d"/>'
-      '<g stroke="#35c4e8" stroke-width="10" stroke-linecap="round"><path d="M180 190v250M72 252l216 125M288 252L72 377"/></g>'
-      '<circle cx="180" cy="315" r="26" fill="#fff"/>'
-      '<text x="360" y="300" font-family="Arial,sans-serif" font-size="96" font-weight="800" fill="#ffffff">AIRCALL</text>'
-      '<text x="364" y="372" font-family="Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="16" fill="#35c4e8">AIRCON</text>'
-      '<text x="364" y="452" font-family="Arial,sans-serif" font-size="36" fill="#cfe4f3">Aircon Servicing &amp; Ledge Netting · Singapore</text></svg>')
-    open(os.path.join(assets, "og-image.svg"), "w").write(og)
+    for fn in ["logo.png", "logo.webp", "favicon.png", "apple-touch-icon.png", "og-image.png"]:
+        shutil.copy(os.path.join(ROOT, "assets", fn), os.path.join(assets, fn))
     urls = [u for u in PAGES if not u.endswith("404.html")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

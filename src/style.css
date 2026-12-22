@@ -680,3 +680,12 @@ html.js .reveal.in{transition:opacity .45s ease,transform .45s ease}
   .hero .slide{animation:none}
   .hero .slide.s1{opacity:1}
 }
+
+/* client logo (pixel-perfect, design unchanged) */
+.logo picture{display:flex}
+.logo-img{height:44px;width:auto;display:block}
+.logo-plate{background:#fff;border-radius:12px;padding:10px 14px;display:inline-flex}
+.foot-logo{height:56px}
+.contact-logo-card{display:flex;justify-content:center;background:#fff}
+.contact-logo{height:auto;width:min(240px,80%)}
+@media(max-width:680px){.logo-img{height:40px}.foot-logo{height:52px}}
