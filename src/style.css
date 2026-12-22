@@ -727,34 +727,34 @@ nav.main .caret{color:#888;flex:none}
   font-size:19px;font-weight:700;color:#111;text-align:center;
   box-shadow:0 1px 3px rgba(0,0,0,.04);transition:box-shadow .2s ease,transform .2s ease}
 .brand-grid .brand-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.09);transform:translateY(-2px)}
-.bw-panasonic{color:#0041c0;font-style:italic;letter-spacing:-.01em}
-.bw-mitsubishi-electric{color:#111}
-.bw-mark{color:#e60012;font-size:22px}
-.bw-two{display:flex;flex-direction:column;line-height:1.05;font-size:15px;letter-spacing:.04em;text-align:left}
-.bw-two small{font-size:10.5px;letter-spacing:.34em;font-weight:600}
-.bw-daikin{color:#0097d7;letter-spacing:.03em}
-.bw-tri{font-size:15px}
-.bw-samsung{color:#fff}
-.bw-oval{background:#1428a0;color:#fff;border-radius:50%;padding:9px 20px;font-size:15px;letter-spacing:.14em}
-.bw-lg{color:#a50034}
-.bw-lg .bw-lg{border:2.5px solid #a50034;border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-size:14px;letter-spacing:-.05em}
-.bw-toshiba{color:#e60012;letter-spacing:.05em}
-.bw-sharp{color:#e60012;letter-spacing:.06em}
-.bw-midea{color:#0097d7;font-style:italic}
-.bw-swirl{font-style:normal;font-size:17px}
-.bw-europace{color:#c8102e}
-.bw-oval-red{border:2px solid #c8102e;border-radius:50%;padding:8px 18px;font-size:16px;font-style:italic}
-.bw-york{color:#003da5;letter-spacing:.05em}
-.bw-york .bw-york{background:#003da5;color:#fff;padding:1px 6px;border-radius:3px;font-size:15px}
-.bw-prism{color:#111;font-weight:500;letter-spacing:.14em}
-.bw-tcl{color:#e60012;letter-spacing:.08em}
-.bw-hisense{color:#00a19a;font-style:italic}
-.bw-gree{color:#005bac;letter-spacing:.04em}
-.bw-fujitsu{color:#e60012;letter-spacing:.04em}
-.bw-fuji{font-size:14px;vertical-align:super}
-.bw-sanyo{color:#d22630;font-style:italic;letter-spacing:.03em}
-.bw-hitachi{color:#111;letter-spacing:.03em}
-.bw-hit{color:#e60012}
+.brand-grid .bw-panasonic{color:#0041c0;font-style:italic;letter-spacing:-.01em}
+.brand-grid .bw-mitsubishi-electric{color:#111}
+.brand-grid .bw-mark{color:#e60012;font-size:22px}
+.brand-grid .bw-two{display:flex;flex-direction:column;line-height:1.05;font-size:15px;letter-spacing:.04em;text-align:left}
+.brand-grid .bw-two small{font-size:10.5px;letter-spacing:.34em;font-weight:600}
+.brand-grid .bw-daikin{color:#0097d7;letter-spacing:.03em}
+.brand-grid .bw-tri{font-size:15px}
+.brand-grid .bw-samsung{color:#fff}
+.brand-grid .bw-oval{background:#1428a0;color:#fff;border-radius:50%;padding:9px 20px;font-size:15px;letter-spacing:.14em}
+.brand-grid .bw-lg{color:#a50034}
+.brand-grid .bw-lg .bw-lg{border:2.5px solid #a50034;border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-size:14px;letter-spacing:-.05em}
+.brand-grid .bw-toshiba{color:#e60012;letter-spacing:.05em}
+.brand-grid .bw-sharp{color:#e60012;letter-spacing:.06em}
+.brand-grid .bw-midea{color:#0097d7;font-style:italic}
+.brand-grid .bw-swirl{font-style:normal;font-size:17px}
+.brand-grid .bw-europace{color:#c8102e}
+.brand-grid .bw-oval-red{border:2px solid #c8102e;border-radius:50%;padding:8px 18px;font-size:16px;font-style:italic}
+.brand-grid .bw-york{color:#003da5;letter-spacing:.05em}
+.brand-grid .bw-york .bw-york{background:#003da5;color:#fff;padding:1px 6px;border-radius:3px;font-size:15px}
+.brand-grid .bw-prism{color:#111;font-weight:500;letter-spacing:.14em}
+.brand-grid .bw-tcl{color:#e60012;letter-spacing:.08em}
+.brand-grid .bw-hisense{color:#00a19a;font-style:italic}
+.brand-grid .bw-gree{color:#005bac;letter-spacing:.04em}
+.brand-grid .bw-fujitsu{color:#e60012;letter-spacing:.04em}
+.brand-grid .bw-fuji{font-size:14px;vertical-align:super}
+.brand-grid .bw-sanyo{color:#d22630;font-style:italic;letter-spacing:.03em}
+.brand-grid .bw-hitachi{color:#111;letter-spacing:.03em}
+.brand-grid .bw-hit{color:#e60012}
 /* footer tidy */
 footer .cols ul.quick{columns:2;column-gap:22px}
 .hours-table{width:100%;border-collapse:collapse;margin-top:10px}
