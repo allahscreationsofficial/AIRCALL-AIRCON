@@ -787,3 +787,6 @@ footer .hours-table td{border-color:rgba(255,255,255,.14)}
   .book-now{height:40px}
   .burger{padding:12px}
 }
+
+.brand-grid .bw-lgc{border:2.5px solid #a50034;border-radius:50%;width:36px;height:36px;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#a50034;letter-spacing:-.04em;flex:none}
+.brand-grid .bw-lgt{color:#6b7280;font-weight:800;letter-spacing:.02em}
