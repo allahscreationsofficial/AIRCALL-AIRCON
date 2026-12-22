@@ -1,7 +1,7 @@
 {
   "_comment": "AIRCALL Aircon — কেন্দ্রীয় কনফিগ। TODO লেখা জায়গাগুলোতে আসল তথ্য বসিয়ে `python3 src/build.py` চালালেই পুরো সাইট আপডেট হবে। কোনো তথ্য অনুমান করে বসাবেন না।",
   "_reviews_comment": "আসল Google রিভিউ পেলে এখানে যোগ করুন: {\"name\":\"...\",\"area\":\"...\",\"rating\":5,\"text\":\"...\",\"source\":\"Google\"} — ভুয়া রিভিউ বসাবেন না।",
-  "address": "TODO: office address",
+  "address": "202 Marsiling Dr, #04-144, Singapore 730202",
   "brands_serviced": [
     "Panasonic",
     "Mitsubishi Electric",
@@ -19,7 +19,7 @@
   "business_name": "AIRCALL Aircon",
   "domain": "aircall.com.sg",
   "email": "care@aircall.com.sg",
-  "google_map_embed_url": "TODO: Google Maps embed URL for the office location",
+  "google_map_embed_url": "https://www.google.com/maps?q=202+Marsiling+Dr,+Singapore+730202&output=embed",
   "google_rating_summary": "TODO: e.g. 4.9 from 120 Google reviews (only when verified)",
   "legal_name": "TODO: registered company name (e.g. AIRCALL Engineering Pte. Ltd.)",
   "opening_hours": "TODO: opening hours, e.g. Mon-Sat 9:00am-6:00pm",
