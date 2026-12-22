@@ -248,6 +248,9 @@ def layout(url, title, desc, body, schema_extra=""):
     if WA_OK: schema["telephone"] = "+" + WA_NUM.strip()
     if not is_todo(CFG.get("address","")):
         schema["address"] = {"@type":"PostalAddress","streetAddress":CFG["address"],"addressCountry":"SG"}
+    preload = ('\n<link rel="preload" as="image" href="/assets/images/hero-family-desktop.webp" media="(min-width:681px)">'
+               '\n<link rel="preload" as="image" href="/assets/images/hero-family-mobile.webp" media="(max-width:680px)">'
+               if url == "/" else "")
     return '''<!DOCTYPE html>
 <html lang="en-SG"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -266,7 +269,7 @@ def layout(url, title, desc, body, schema_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css">%s
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">%s</script>%s
 </head><body>
@@ -274,7 +277,7 @@ def layout(url, title, desc, body, schema_extra=""):
 <main>%s</main>
 %s
 </body></html>''' % (esc(title), esc(desc), canonical, NAME, esc(title), esc(desc), canonical,
-  DOMAIN, json.dumps(schema), schema_extra, nav_html(), body, footer_html())
+  DOMAIN, preload, json.dumps(schema), schema_extra, nav_html(), body, footer_html())
 
 def write_page(url, title, desc, body, schema_extra=""):
     PAGES.append(url)
@@ -377,8 +380,14 @@ def build_home():
              ("home", "HDB, Condos & Landed"), ("net", "Ledge Netting Specialists")]
     trust_html = "".join('<div class="item"><span class="ic">%s</span><b>%s</b></div>'
                          % (icon(i, 26), esc(t)) for i, t in trust)
-    slides = "".join('<div class="slide s%d">%s</div>' % (i + 1, img(f, eager=(i == 0)))
-                     for i, f in enumerate(["hero-family.webp", "tech-indoors.webp", "work-netting-after.webp"]))
+    slides = "".join(
+        '<div class="slide s%d"><picture>'
+        '<source media="(max-width:680px)" srcset="/assets/images/%s-mobile.webp">'
+        '<img class="photo" src="/assets/images/%s-desktop.webp" alt="" width="1920" height="900" '
+        'loading="%s" decoding="async"%s></picture></div>'
+        % (i + 1, f, f, "eager" if i == 0 else "lazy",
+           ' fetchpriority="high"' if i == 0 else "")
+        for i, f in enumerate(["hero-family", "hero-ac", "hero-sky"]))
     body = '''<div class="hero"><div class="slides" aria-hidden="true">%(slides)s</div>
 <div class="hero-shade"></div><div class="wrap"><div class="hero-in">
 <h1>Cool Homes,<br>Honest Prices</h1>

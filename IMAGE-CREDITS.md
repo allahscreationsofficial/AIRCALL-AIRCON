@@ -43,3 +43,8 @@ Supplied by the client for use on this site; not stock.
 | assets/images/work-ledge-wash.webp | Client-supplied (ledge wash in progress) |
 | assets/images/work-ledge-before-wash.webp | Client-supplied (dirty ledge being cleaned) |
 | assets/images/work-ledge-pipes.webp | Client-supplied (cleaned ledge around pipes/trunking) |
+
+Hero slides (v8, 2400px sources, desktop 1920×900 + mobile 900×1200 crops):
+- assets/images/hero-family-{desktop,mobile}.webp — Gustavo Fring, https://www.pexels.com/photo/happy-family-with-kids-resting-at-home-3875175/ — Pexels License
+- assets/images/hero-ac-{desktop,mobile}.webp — NEOSiAM 18+, https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/ — Pexels License
+- assets/images/hero-sky-{desktop,mobile}.webp — see outdoor-sky.webp row above (same photo) — Pexels License
