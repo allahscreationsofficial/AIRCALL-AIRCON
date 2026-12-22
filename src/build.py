@@ -50,6 +50,9 @@ def tel_link():
 WA_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
  '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>')
 
+WA_ICON_SM = WA_ICON.replace('width="18" height="18"', 'width="16" height="16"')
+WA_ICON_BIG = WA_ICON.replace('width="18" height="18"', 'width="27" height="27"')
+
 def logo_img(cls="logo-img"):
     return ('<picture><source srcset="/assets/logo.webp" type="image/webp">'
       '<img class="%s" src="/assets/logo.png" alt="Aircall Aircon" width="1088" height="671"></picture>') % cls
@@ -156,18 +159,18 @@ def nav_html():
     return '''<header class="site"><div class="wrap header-in">
 <a class="logo" href="/" aria-label="%(name)s home">%(logo)s</a>
 <nav class="main" aria-label="Main navigation"><ul>
-<li><a class="top" href="/aircon-ledge-netting/">Bird / Ledge Netting <span class="caret">▼</span></a>
+<li><a class="top" href="/aircon-ledge-netting/">Bird / Ledge Netting <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <ul class="dropdown"><li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
 <li><a class="areas" href="/aircon-ledge-netting/locations/">Service Areas</a></li></ul></li>
 <li><a class="top" href="/ledge-netting-gallery/">Gallery</a></li>
-<li><a class="top" href="/services/">Services <span class="caret">▼</span></a>
+<li><a class="top" href="/services/">Services <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <ul class="dropdown">%(svc)s</ul></li>
 <li><a class="top" href="/rates/">Rates</a></li>
 <li><a class="top" href="/blogs/">Blogs</a></li>
 <li><a class="top" href="/testimonials/">Reviews</a></li>
 <li><a class="top" href="/contact/">Contact</a></li>
 </ul></nav>
-<a class="btn btn-wa book-now" href="%(wa)s">Book Now</a>
+<a class="btn btn-wa book-now" href="%(wa)s">%(waicon)s Book Now</a>
 <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div>
 <div class="mobile-menu">
@@ -179,7 +182,7 @@ def nav_html():
 <a href="/rates/">Rates</a><a href="/blogs/">Blogs</a>
 <a href="/testimonials/">Reviews</a><a href="/contact/">Contact</a>
 <a href="%(wa)s" style="color:var(--green-d)">Book Now on WhatsApp</a>
-</div></header>''' % {"name": NAME, "logo": logo_img(), "svc": svc, "msvc": msvc, "wa": wa_link()}
+</div></header>''' % {"name": NAME, "logo": logo_img(), "svc": svc, "msvc": msvc, "wa": wa_link(), "waicon": WA_ICON_SM}
 
 SOCIAL_ICONS = {
  "facebook": '<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z" fill="currentColor"/>',
@@ -205,7 +208,7 @@ def footer_html():
     addr = CFG.get("address","")
     addr_html = esc(addr) if not is_todo(addr) else "Singapore<br>Islandwide service"
     hours = CFG.get("opening_hours","")
-    hours_html = ("<br>" + esc(hours)) if not is_todo(hours) else ""
+    hours_html = ("".join("<br>" + esc(part.strip()) for part in hours.split("·"))) if not is_todo(hours) else ""
     legal = CFG.get("legal_name",""); uen = CFG.get("uen","")
     # Structure ready for legal name + registration no.; nothing invented in public.
     legal_html = esc(legal) if not is_todo(legal) else NAME
@@ -219,7 +222,7 @@ def footer_html():
 <div><h4>Contact</h4><ul>
 <li><a href="%(wa)s">WhatsApp us</a></li>%(phone)s
 <li><a href="mailto:%(email)s">%(email)s</a></li></ul>%(social)s</div>
-<div><h4>Quick Links</h4><ul>
+<div><h4>Quick Links</h4><ul class="quick">
 <li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
 <li><a href="/ledge-netting-gallery/">Gallery</a></li>
 <li><a href="/services/">Services</a></li>
@@ -237,7 +240,7 @@ def footer_html():
 <script src="/assets/app.js" defer></script>''' % {
   "name": NAME, "logo": logo_img("logo-img foot-logo"), "legal": legal_html, "addr": addr_html,
   "hours": hours_html, "phone": phone_html, "email": EMAIL, "social": social_html(),
-  "wa": wa_link(), "waicon": WA_ICON}
+  "wa": wa_link(), "waicon": WA_ICON_BIG}
 
 def layout(url, title, desc, body, schema_extra=""):
     canonical = "https://%s%s" % (DOMAIN, url)
@@ -314,7 +317,10 @@ def cta_band(title="Ready to Book?",
 def price_line(s):
     if s["slug"] == "aircon-ledge-netting":
         return "from $%s · ledge wash included" % PR["netting_hdpe_from"]
-    return esc(s["from_price"])
+    fp = s["from_price"]
+    if fp.startswith("$") or fp.startswith("{ledge_wash}"):
+        fp = "from " + fp
+    return esc(fp)
 
 def service_card(s, show_price=True):
     price = '<p class="price">%s</p>' % price_line(s) if show_price else ""
@@ -323,13 +329,13 @@ def service_card(s, show_price=True):
         icon(SERVICE_ICON.get(s["slug"], "snow"), 44), esc(s["name"]), price,
         esc(s["short"]), service_href(s))
 
-def post_card(a, with_image=False):
+def post_card(a, with_image=False, image=None):
     if with_image:
         return '''<article class="post-card" data-cat="%s"><a class="thumb" href="/post/%s/">%s</a>
-<div class="body"><div class="meta">%s</div><h3><a href="/post/%s/">%s</a></h3>
+<div class="body"><span class="cat-text">%s</span><div class="meta">%s</div><h3><a href="/post/%s/">%s</a></h3>
 <p>%s</p><a class="more" href="/post/%s/">Read More →</a></div></article>''' % (
-            esc(a["category"]), a["slug"], img(article_image(a)), fmt_date(a["date"]),
-            a["slug"], esc(a["title"]), esc(a["excerpt"]), a["slug"])
+            esc(a["category"]), a["slug"], img(image or article_image(a)), esc(a["category"]),
+            fmt_date(a["date"]), a["slug"], esc(a["title"]), esc(a["excerpt"]), a["slug"])
     return '''<article class="post-card text-card" data-cat="%s"><div class="body">
 <span class="cat-text">%s</span><h3><a href="/post/%s/">%s</a></h3>
 <div class="meta">%s · %s min read</div><p>%s</p>
@@ -357,7 +363,29 @@ def warranty_line(text):
 def build_home():
     featured = [EXTRA["aircon-ledge-netting"]] + SERV["services"][:3]
     cards = "".join(service_card(s) for s in featured)
-    brand_cells = "".join("<span>%s</span>" % esc(b) for b in CFG["brands_serviced"])
+    def brand_cell(b):
+        slug = re.sub(r"[^a-z0-9]+", "-", b.lower()).strip("-")
+        label = b
+        if b == "Mitsubishi Electric":
+            label = '<span class="bw-mark">◆</span><span class="bw-two">MITSUBISHI<small>ELECTRIC</small></span>'
+        elif b == "LG":
+            label = '<span class="bw-lg">L<span>G</span></span> LG'
+        elif b == "Samsung":
+            label = '<span class="bw-oval">SAMSUNG</span>'
+        elif b == "EuropAce":
+            label = '<span class="bw-oval-red">EuropAce</span>'
+        elif b == "Daikin":
+            label = '<span class="bw-tri">▶</span>DAIKIN'
+        elif b == "Midea":
+            label = '<span class="bw-swirl">◉</span>Midea'
+        elif b == "York":
+            label = '<span class="bw-york">Y</span>YORK'
+        elif b == "Hitachi":
+            label = '<span class="bw-hit">◎</span>HITACHI'
+        elif b == "Fujitsu":
+            label = 'FUJITSU<span class="bw-fuji">∞</span>'
+        return '<span class="brand-card bw-%s">%s</span>' % (slug, label)
+    brand_cells = "".join(brand_cell(b) for b in CFG["brands_serviced"])
     partners = CFG.get("partners") or []
     partners_html = ""
     if partners:  # structure ready; only rendered with real partner data from config
@@ -372,12 +400,15 @@ def build_home():
             else:
                 cells += '<span class="partner-cell">%s</span>' % inner
         partners_html = '''<section class="partners"><div class="wrap">
-<h2 class="small-grey center">Partners We Work With</h2>
+<h2 class="center">Partners We Work With</h2>
 <div class="brand-grid">%s</div></div></section>''' % cells
     about = "".join("<p>%s</p>" % esc(p) for p in SERV["about_paragraphs"])
-    latest = "".join(post_card(a, with_image=True) for a in ARTICLES[:3])
-    trust = [("tag", "Transparent Pricing"), ("clock", "Same-Day Slots"),
-             ("home", "HDB, Condos & Landed"), ("net", "Ledge Netting Specialists")]
+    _pool = ["pigeons-balcony.webp", "tech-indoors.webp", "wall-ac-room.webp",
+             "outdoor-sky.webp", "living-room.webp", "tech-gauges.webp"]
+    latest = "".join(post_card(a, with_image=True, image=_pool[i % len(_pool)])
+                     for i, a in enumerate(ARTICLES[:3]))
+    trust = [("tag", "Transparent Pricing"), ("clock", "Same-Day Service Available"),
+             ("home", "HDB, Condos, Landed & Commercial"), ("net", "Ledge Netting Specialists")]
     trust_html = "".join('<div class="item"><span class="ic">%s</span><b>%s</b></div>'
                          % (icon(i, 26), esc(t)) for i, t in trust)
     slides = "".join(
@@ -392,14 +423,14 @@ def build_home():
 <div class="hero-shade"></div><div class="wrap"><div class="hero-in">
 <h1>Cool Homes,<br>Honest Prices</h1>
 <p class="hero-strip">Aircon servicing &amp; ledge netting across Singapore — from $50/unit</p>
-<a class="btn btn-outline-w" href="%(wa)s">Get a Quote</a>
+<a class="btn btn-outline-w" href="%(wa)s">%(waicon)s Get a Quote</a>
 </div></div></div>
 <div class="trust"><div class="wrap"><div class="box">%(trust)s</div></div></div>
 <section><div class="wrap"><h2 class="left">Our Services</h2>
 <div class="grid4">%(cards)s</div></div></section>
 <section class="brands"><div class="wrap">
-<h2 class="small-grey center">Brands We Service</h2>
-<p class="center muted">Wall-mounted, cassette and ducted systems from the major brands.</p>
+<h2 class="center">Brands We Service</h2>
+<p class="center muted brands-sub">We service all major aircon brands across Singapore.</p>
 <div class="brand-grid">%(brands)s</div></div></section>
 %(partners)s
 <section><div class="wrap"><div class="grid2 about-grid">
@@ -646,6 +677,7 @@ def build_gallery():
 <div class="gallery">%s</div>
 <div class="note" style="margin-top:28px">Photos marked &ldquo;our work&rdquo; show completed jobs. The remaining photos are representative stock photos illustrating typical ledges and conditions.</div>
 </div></section>''' % (figs, wfigs)
+    body += cta_band("Want Your Ledge Protected?")
     body += '''<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><div class="inner">
 <button class="close" aria-label="Close">✕</button><div id="lightbox-body"></div>
 <div class="cap" id="lightbox-cap"></div></div></div>'''
@@ -761,7 +793,18 @@ def build_contact():
     map_url = CFG.get("google_map_embed_url", "")
     phone_html = esc(PHONE) if PHONE_OK else "Message us on WhatsApp"
     addr_html = esc(addr) if not is_todo(addr) else "Singapore (islandwide service)"
-    hours_html = esc(hours) if not is_todo(hours) else "Message us any time — we reply during operating hours"
+    if not is_todo(hours):
+        rows = ""
+        for part in hours.split("·"):
+            part = part.strip()
+            if ":" in part:
+                k, v = part.split(":", 1)
+                rows += "<tr><td><b>%s</b></td><td>%s</td></tr>" % (esc(k.strip()), esc(v.strip()))
+            else:
+                rows += "<tr><td colspan=\"2\">%s</td></tr>" % esc(part)
+        hours_html = '<table class="hours-table">%s</table>' % rows
+    else:
+        hours_html = "Message us any time — we reply during operating hours"
     if not is_todo(map_url):
         map_html = '<div class="map-ph" style="padding:0"><iframe src="%s" loading="lazy" title="Map to %s"></iframe></div>' % (esc(map_url), NAME)
     else:
@@ -777,7 +820,7 @@ def build_contact():
 <div class="contact-card" style="margin-bottom:18px"><h3>Email</h3>
 <p><a href="mailto:%(email)s">%(email)s</a></p></div>
 <div class="contact-card" style="margin-bottom:18px"><h3>Address &amp; Hours</h3>
-<p>%(addr)s<br>%(hours)s</p></div>
+<p>%(addr)s</p>%(hours)s</div>
 <div class="contact-card"><h3>Follow Us</h3>
 <p>Find us on social media for aircon tips and updates.</p>%(social)s</div>
 </div>
@@ -933,10 +976,10 @@ def build_blog():
     body = page_head("Blog & Guides",
       "Practical guides on aircon care, servicing costs and keeping pigeons off your ledge, written for Singapore homeowners.")
     body += '''<section class="tight"><div class="wrap"><div class="pills">%s</div>
-<p id="post-count" class="muted" style="font-weight:600"></p>
+<p id="post-count" class="muted" style="font-weight:600">%d articles</p>
 <div class="grid3" id="post-list">%s</div>
 <div class="pager"><button id="pg-prev">← Prev</button><span id="pg-info"></span><button id="pg-next">Next →</button></div>
-</div></section>''' % (pills, cards)
+</div></section>''' % (pills, len(ARTICLES), cards)
     body += cta_band("Need Help With Your Aircon?")
     write_page("/blogs/", "Aircon & Ledge Netting Blog | %s" % NAME,
       "Guides on aircon servicing, repairs, costs and bird-proof ledge netting for Singapore HDB and condo homeowners.", body)

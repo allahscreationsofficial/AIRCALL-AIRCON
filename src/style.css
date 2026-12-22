@@ -702,3 +702,88 @@ html.js .reveal.in{transition:opacity .45s ease,transform .45s ease}
   .hero-strip{max-width:94%;padding:8px 14px;line-height:1.45;margin-bottom:20px}
   .hero .btn{padding:12px 26px}
 }
+
+/* ===== v9: visual cross-check fixes (brands cards, rhythm, mobile) ===== */
+:root{--green:#22b85c;--green-d:#189a4a}
+section{padding:48px 0}
+h2{font-size:30px}
+.page-head h1{font-size:34px}
+.article h1{font-size:36px}
+.post-card .meta,.byline,.ba-pair figcaption,.gallery figcaption{color:#6b7280}
+:focus-visible{outline:3px solid rgba(10,109,190,.55);outline-offset:2px}
+.logo-img{height:42px}
+.book-now{height:42px;gap:7px}
+nav.main .caret{color:#888;flex:none}
+.mobile-menu{max-height:calc(100dvh - 58px);overflow-y:auto}
+.wa-float{background:var(--wa-green);bottom:calc(20px + env(safe-area-inset-bottom))}
+.wa-float:hover{background:var(--wa-green-d)}
+/* brands: logo cards like reference layout, original CSS wordmarks */
+.brands,.partners{padding:52px 0}
+.brands h2,.partners h2{font-size:32px;color:#111;margin-bottom:8px}
+.brands-sub{font-size:16px;margin-bottom:6px}
+.brand-grid{grid-template-columns:repeat(5,1fr);gap:18px;margin-top:30px}
+.brand-grid .brand-card{display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#fff;border:1px solid #e5e7eb;border-radius:10px;min-height:92px;padding:18px 12px;
+  font-size:19px;font-weight:700;color:#111;text-align:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);transition:box-shadow .2s ease,transform .2s ease}
+.brand-grid .brand-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.09);transform:translateY(-2px)}
+.bw-panasonic{color:#0041c0;font-style:italic;letter-spacing:-.01em}
+.bw-mitsubishi-electric{color:#111}
+.bw-mark{color:#e60012;font-size:22px}
+.bw-two{display:flex;flex-direction:column;line-height:1.05;font-size:15px;letter-spacing:.04em;text-align:left}
+.bw-two small{font-size:10.5px;letter-spacing:.34em;font-weight:600}
+.bw-daikin{color:#0097d7;letter-spacing:.03em}
+.bw-tri{font-size:15px}
+.bw-samsung{color:#fff}
+.bw-oval{background:#1428a0;color:#fff;border-radius:50%;padding:9px 20px;font-size:15px;letter-spacing:.14em}
+.bw-lg{color:#a50034}
+.bw-lg .bw-lg{border:2.5px solid #a50034;border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-size:14px;letter-spacing:-.05em}
+.bw-toshiba{color:#e60012;letter-spacing:.05em}
+.bw-sharp{color:#e60012;letter-spacing:.06em}
+.bw-midea{color:#0097d7;font-style:italic}
+.bw-swirl{font-style:normal;font-size:17px}
+.bw-europace{color:#c8102e}
+.bw-oval-red{border:2px solid #c8102e;border-radius:50%;padding:8px 18px;font-size:16px;font-style:italic}
+.bw-york{color:#003da5;letter-spacing:.05em}
+.bw-york .bw-york{background:#003da5;color:#fff;padding:1px 6px;border-radius:3px;font-size:15px}
+.bw-prism{color:#111;font-weight:500;letter-spacing:.14em}
+.bw-tcl{color:#e60012;letter-spacing:.08em}
+.bw-hisense{color:#00a19a;font-style:italic}
+.bw-gree{color:#005bac;letter-spacing:.04em}
+.bw-fujitsu{color:#e60012;letter-spacing:.04em}
+.bw-fuji{font-size:14px;vertical-align:super}
+.bw-sanyo{color:#d22630;font-style:italic;letter-spacing:.03em}
+.bw-hitachi{color:#111;letter-spacing:.03em}
+.bw-hit{color:#e60012}
+/* footer tidy */
+footer .cols ul.quick{columns:2;column-gap:22px}
+.hours-table{width:100%;border-collapse:collapse;margin-top:10px}
+.hours-table td{border-bottom:1px solid var(--line);padding:9px 6px;font-size:14.5px}
+.hours-table tr:last-child td{border-bottom:0}
+footer .hours-table td{border-color:rgba(255,255,255,.14)}
+/* tables scroll on small screens instead of squeezing */
+.table-scroll table{min-width:500px}
+.table-scroll.narrow table{min-width:0}
+/* trust dividers in 2-col */
+@media(max-width:680px){
+  .trust .item+.item{border-left:0}
+  .trust .item:nth-child(even){border-left:1px solid var(--line)}
+  .trust .item:nth-child(n+3){border-top:1px solid var(--line)}
+  h2{font-size:26px}.brands h2{font-size:27px}
+  .brand-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .brand-grid .brand-card{min-height:76px;font-size:16px;padding:14px 8px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .hero{height:min(460px,86dvh)}
+}
+@media(max-width:900px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .wide-row,.about-grid{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+  .grid3{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1fr}
+  .book-now{height:40px}
+  .burger{padding:12px}
+}
