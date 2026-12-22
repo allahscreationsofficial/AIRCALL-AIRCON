@@ -237,7 +237,7 @@ def footer_html():
 </div><div class="bottom"><span>© 2026 %(name)s. All rights reserved.</span>
 <span>Aircon servicing &amp; ledge netting in Singapore</span></div></div></footer>
 <a class="wa-float" href="%(wa)s" aria-label="Chat with us on WhatsApp"><span style="color:#fff;display:grid;place-items:center">%(waicon)s</span></a>
-<script src="/assets/app.js" defer></script>''' % {
+<script src="/assets/app.js?v=10" defer></script>''' % {
   "name": NAME, "logo": logo_img("logo-img foot-logo"), "legal": legal_html, "addr": addr_html,
   "hours": hours_html, "phone": phone_html, "email": EMAIL, "social": social_html(),
   "wa": wa_link(), "waicon": WA_ICON_BIG}
@@ -272,7 +272,7 @@ def layout(url, title, desc, body, schema_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">%s
+<link rel="stylesheet" href="/assets/style.css?v=10">%s
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">%s</script>%s
 </head><body>
