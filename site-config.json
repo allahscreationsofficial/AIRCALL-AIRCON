@@ -21,7 +21,7 @@
   "email": "care@aircall.com.sg",
   "google_map_embed_url": "https://www.google.com/maps?q=202+Marsiling+Dr,+Singapore+730202&output=embed",
   "google_rating_summary": "TODO: e.g. 4.9 from 120 Google reviews (only when verified)",
-  "legal_name": "TODO: registered company name (e.g. AIRCALL Engineering Pte. Ltd.)",
+  "legal_name": "AIRCALL AIRCON ENGINEERING PTE. LTD.",
   "opening_hours": "Customer Care: 24 Hours, 7 Days a Week · Servicing & Repair: Mon–Sat, 9am–6pm · Installation: Mon–Fri, 9am–6pm, Sat 9am–1pm",
   "phone_display": "+65 8030 3803",
   "pricing": {
@@ -148,7 +148,7 @@
     "instagram": "TODO: Instagram profile URL",
     "tiktok": "https://www.tiktok.com/@aircall.aircon"
   },
-  "uen": "TODO: UEN / business registration number",
+  "uen": "202651483K",
   "whatsapp_number_e164": "6580303803",
   "whatsapp_prefilled_message": "Hi AIRCALL Aircon, I'd like to enquire about your services.",
   "partners": [],
