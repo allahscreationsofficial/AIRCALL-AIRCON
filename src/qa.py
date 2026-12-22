@@ -64,11 +64,36 @@ print("Leakage check (pages containing):", dict(hits) or "none")
 
 # title/meta presence
 missing = 0
+titles = {}; descs = {}
 for p in html_files:
     t = open(p, encoding="utf-8").read()
-    if "<title>" not in t or 'name="description"' not in t or 'rel="canonical"' not in t:
+    is404 = url_of(p) == "/404.html"
+    if "<title>" not in t or 'name="description"' not in t or (not is404 and 'rel="canonical"' not in t):
         missing += 1
+    if is404 and 'rel="canonical"' in t:
+        missing += 1; print("404 must not carry a canonical")
+    if is404 and 'name="robots" content="noindex' not in t:
+        missing += 1; print("404 must be noindex")
+    m = re.search(r"<title>(.*?)</title>", t); d = re.search(r'name="description" content="([^"]*)"', t)
+    if m: titles.setdefault(m.group(1), []).append(url_of(p))
+    if d: descs.setdefault(d.group(1), []).append(url_of(p))
 print("Pages missing title/meta/canonical:", missing)
+dup_t = {k: v for k, v in titles.items() if len(v) > 1}
+dup_d = {k: v for k, v in descs.items() if len(v) > 1}
+print("Duplicate titles:", len(dup_t), list(dup_t.items())[:5])
+print("Duplicate meta descriptions:", len(dup_d), list(dup_d.items())[:5])
+
+# schema JSON validity
+import json as _j2
+schema_bad = 0; schema_count = 0
+for p in html_files:
+    t = open(p, encoding="utf-8").read()
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+        schema_count += 1
+        try: _j2.loads(block)
+        except Exception as e:
+            schema_bad += 1; print("Bad schema JSON on", url_of(p), e)
+print("Schema blocks:", schema_count, "invalid:", schema_bad)
 
 # v5 checks: ledge-wash price consistency, token leakage, category count
 import json as _json
@@ -88,4 +113,4 @@ print("Ledge wash price (%s) occurrences:" % _lw, ledge_ok)
 print("Pages with inconsistent ledge-wash $180:", len(ledge_bad), ledge_bad[:10])
 print("Pages with leaked {ledge_wash} token:", len(token_bad))
 print("Blog category pages:", len(cats), sorted(cats))
-sys.exit(1 if broken or missing or hits.get("coogle") or ledge_bad or token_bad else 0)
+sys.exit(1 if broken or missing or hits.get("coogle") or hits.get("TODO") or ledge_bad or token_bad or dup_t or dup_d or schema_bad else 0)

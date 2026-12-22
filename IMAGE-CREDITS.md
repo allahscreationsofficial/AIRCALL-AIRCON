@@ -48,3 +48,11 @@ Hero slides (v8, 2400px sources, desktop 1920×900 + mobile 900×1200 crops):
 - assets/images/hero-family-{desktop,mobile}.webp — Gustavo Fring, https://www.pexels.com/photo/happy-family-with-kids-resting-at-home-3875175/ — Pexels License
 - assets/images/hero-ac-{desktop,mobile}.webp — NEOSiAM 18+, https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/ — Pexels License
 - assets/images/hero-sky-{desktop,mobile}.webp — see outdoor-sky.webp row above (same photo) — Pexels License
+
+## Derived sizes (v10 QC refine, 2026-12-22)
+- `assets/logo-small.webp` / `logo-small.png` — 272px-wide resize of the
+  client-supplied logo, used in header/footer/contact.
+- `assets/images/*-480.webp` / `*-800.webp` — responsive card variants of the
+  photos credited above (same source/licence as the full-size file).
+- `hero-family-desktop.webp` (1440px) and `hero-family-mobile.webp` (720px)
+  were recompressed from the same credited photo.

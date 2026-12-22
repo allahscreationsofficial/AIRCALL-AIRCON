@@ -12,7 +12,7 @@
         "HDPE ledge netting from $480",
         "Stainless steel ledge netting from $780",
         "Ledge wash included with netting installation",
-        "Standalone ledge wash from {ledge_wash}"
+        "Standalone ledge wash: {ledge_wash}/unit"
       ],
       "sections": [
         {
@@ -132,13 +132,13 @@
         "HDPE ledge netting from $480",
         "Stainless steel ledge netting from $780",
         "Ledge wash included with netting installation",
-        "Standalone ledge wash from {ledge_wash}"
+        "Standalone ledge wash: {ledge_wash}/unit"
       ],
       "sections": [
         {
           "heading": "Typical starting prices",
           "paragraphs": [
-            "For a standard residential aircon ledge, HDPE ledge netting from $480 and stainless steel netting from $780 are useful starting points. The ledge wash is included as a complimentary part of netting installation, so droppings, feathers and nesting debris are removed before the net goes up; booked on its own, a ledge wash starts from {ledge_wash}. Larger ledges, multiple openings or balcony areas will cost more than a single small ledge.",
+            "For a standard residential aircon ledge, HDPE ledge netting from $480 and stainless steel netting from $780 are useful starting points. The ledge wash is included as a complimentary part of netting installation, so droppings, feathers and nesting debris are removed before the net goes up; booked on its own, a ledge wash is {ledge_wash} per unit. Larger ledges, multiple openings or balcony areas will cost more than a single small ledge.",
             "Treat any quote as a scope, not just a number. Check that it includes measurement, the complimentary ledge wash, fixings, sealing gaps, disposal and a return visit if a section loosens. A cheaper quote that leaves the ledge uncleaned can leave smell and bacteria trapped behind a new net."
           ]
         },
@@ -160,7 +160,7 @@
       "faqs": [
         {
           "q": "Is cleaning included in netting prices?",
-          "a": "With netting installation, the ledge wash is included on a complimentary basis. A standalone ledge wash, without netting, starts from {ledge_wash}."
+          "a": "With netting installation, the ledge wash is included on a complimentary basis. A standalone ledge wash, without netting, is {ledge_wash} per unit."
         },
         {
           "q": "Why do two quotes differ so much?",
@@ -213,7 +213,7 @@
           "heading": "Rules, cleaning and aftercare",
           "paragraphs": [
             "HDB and condo rules differ, so check the requirements that apply to your block or development before drilling or fixing anything to the facade. Keep approval or guidance in writing where it is given. After installation, inspect the net every few months for sagging, gaps or trapped debris.",
-            "Clean first, then net. The ledge wash included with netting installation removes droppings and nesting waste so odour does not remain behind the new barrier; on its own, a ledge wash starts from {ledge_wash}. After that, occasional rinsing and prompt repair of any gap will keep birds from testing their way back in."
+            "Clean first, then net. The ledge wash included with netting installation removes droppings and nesting waste so odour does not remain behind the new barrier; on its own, a ledge wash is {ledge_wash} per unit. After that, occasional rinsing and prompt repair of any gap will keep birds from testing their way back in."
           ]
         }
       ],
@@ -307,9 +307,9 @@
       "date": "2026-03-18",
       "read_minutes": 6,
       "excerpt": "Cleaning removes the mess, netting stops birds returning. Many homes need both, but the order and timing matter.",
-      "quick_answer": "If fouling is light and birds only visit occasionally, a standalone ledge wash from {ledge_wash} with monitoring may be enough. If birds roost or nest there, netting is the lasting answer, and the ledge wash is included with installation. The practical test is how quickly droppings return after cleaning.",
+      "quick_answer": "If fouling is light and birds only visit occasionally, a standalone ledge wash at {ledge_wash} per unit with monitoring may be enough. If birds roost or nest there, netting is the lasting answer, and the ledge wash is included with installation. The practical test is how quickly droppings return after cleaning.",
       "key_facts": [
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation",
         "HDPE netting from $480",
         "Stainless steel netting from $780"
@@ -318,7 +318,7 @@
         {
           "heading": "When cleaning alone is enough",
           "paragraphs": [
-            "If droppings are light, no nest has formed, and birds only visit occasionally, a thorough ledge wash from {ledge_wash} may be sufficient. Cleaning removes smell, stains and the visual cues that attract other birds. It also lets you inspect the condenser, brackets and drainage properly.",
+            "If droppings are light, no nest has formed, and birds only visit occasionally, a thorough ledge wash at {ledge_wash} per unit may be sufficient. Cleaning removes smell, stains and the visual cues that attract other birds. It also lets you inspect the condenser, brackets and drainage properly.",
             "Cleaning alone works best when the cause was temporary, such as nearby renovation or a short-lived food source. Monitor the ledge for a few weeks afterwards. If droppings return quickly, the ledge itself is the attraction and a barrier is likely needed."
           ]
         },
@@ -447,7 +447,7 @@
         {
           "heading": "What it typically costs",
           "paragraphs": [
-            "For a standard ledge, HDPE netting from $480 and stainless steel netting from $780 are common starting points. Droppings and nesting debris are cleared first through the ledge wash included with netting installation; a standalone ledge wash starts from {ledge_wash}. Unusual access, a very wide ledge or multiple units will change the quote.",
+            "For a standard ledge, HDPE netting from $480 and stainless steel netting from $780 are common starting points. Droppings and nesting debris are cleared first through the ledge wash included with netting installation; a standalone ledge wash is {ledge_wash} per unit. Unusual access, a very wide ledge or multiple units will change the quote.",
             "Ask for the scope in writing: material, colour, fixing method, the included ledge wash, disposal and how the net opens for aircon servicing. That detail matters more than a headline price when comparing installers."
           ]
         },
@@ -611,10 +611,10 @@
       "date": "2026-06-03",
       "read_minutes": 6,
       "excerpt": "Droppings, feathers and nesting debris are more than a mess. Here is what to know and how to clean up safely.",
-      "quick_answer": "Accumulated droppings, feathers and nesting debris can harbour germs and allergens, and dry sweeping a heavily fouled ledge stirs that material into the air. A professional standalone ledge wash from {ledge_wash} removes and collects the waste safely. Netting then stops the roost reforming, with the wash included at installation.",
+      "quick_answer": "Accumulated droppings, feathers and nesting debris can harbour germs and allergens, and dry sweeping a heavily fouled ledge stirs that material into the air. A professional standalone ledge wash at {ledge_wash} per unit removes and collects the waste safely. Netting then stops the roost reforming, with the wash included at installation.",
       "key_facts": [
         "Avoid dry sweeping heavy droppings",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation",
         "HDPE netting from $480; stainless steel from $780"
       ],
@@ -636,7 +636,7 @@
         {
           "heading": "Safe clean-up and prevention",
           "paragraphs": [
-            "For a heavily fouled ledge, professional cleaning is safer than leaning out of a window with a brush. A ledge wash from {ledge_wash} can include removal of debris and washing down, with waste collected rather than pushed onto neighbours below. Avoid dry sweeping large amounts of droppings.",
+            "For a heavily fouled ledge, professional cleaning is safer than leaning out of a window with a brush. A ledge wash at {ledge_wash} per unit can include removal of debris and washing down, with waste collected rather than pushed onto neighbours below. Avoid dry sweeping large amounts of droppings.",
             "After cleaning, fit netting so birds cannot re-establish the roost. HDPE from $480 or stainless steel from $780 closes the ledge. Prevention is what turns a one-off clean into a lasting health improvement.",
             "Ventilation helps indoors while the problem is being solved. Keep windows near a fouled ledge closed during cleaning, wash hands after handling laundry dried near droppings, and clean window tracks where dust collects. These small steps reduce contact with contaminated dust until the roost is removed and access is blocked for good."
           ]
@@ -733,9 +733,9 @@
       "date": "2026-07-01",
       "read_minutes": 5,
       "excerpt": "Smell, stains, insects and weaker cooling can all point to a fouled ledge. Spot the signs before birds settle in.",
-      "quick_answer": "Droppings along the edge, feathers and twigs, smell at the window, insects, stains below the ledge and blocked drainage all say the ledge needs attention. A standalone ledge wash starts from {ledge_wash}, and if you go on to net the ledge the wash is included with installation. Acting early is easier than clearing an established nest.",
+      "quick_answer": "Droppings along the edge, feathers and twigs, smell at the window, insects, stains below the ledge and blocked drainage all say the ledge needs attention. A standalone ledge wash is {ledge_wash} per unit, and if you go on to net the ledge the wash is included with installation. Acting early is easier than clearing an established nest.",
       "key_facts": [
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation",
         "Smell and insects signal accumulated waste",
         "HDPE netting from $480; stainless steel from $780"
@@ -752,7 +752,7 @@
           "heading": "Smell, insects and drainage",
           "paragraphs": [
             "Fifth, a musty or sour smell near the window, especially after rain. Sixth, more flies, mites or cockroaches around that window than elsewhere in the home. Seventh, water pooling on the ledge or dripping where it did not before, suggesting blocked drainage.",
-            "Any one of these deserves attention. Together, they indicate an established roost that simple wiping from inside will not solve. A ledge wash from {ledge_wash} removes debris and washes the surface properly."
+            "Any one of these deserves attention. Together, they indicate an established roost that simple wiping from inside will not solve. A ledge wash at {ledge_wash} per unit removes debris and washes the surface properly."
           ]
         },
         {
@@ -860,14 +860,14 @@
         "HDPE netting from $480",
         "Stainless steel netting from $780",
         "Ledge wash included with installation",
-        "Standalone ledge wash from {ledge_wash}"
+        "Standalone ledge wash: {ledge_wash}/unit"
       ],
       "sections": [
         {
           "heading": "Step one: assessment and rules",
           "paragraphs": [
             "Send clear photos of the ledge and condenser, note your floor and block type, and check current HDB or Town Council guidance for facade fixtures. The installer assesses access, ledge size, gaps and the condition of the ledge before quoting firmly, with the ledge wash included in the installation.",
-            "HDPE netting from $480 and stainless steel from $780 are starting points for a standard ledge. The ledge wash is included with the installation, so droppings and nests are removed first at no separate charge; a standalone ledge wash starts from {ledge_wash}."
+            "HDPE netting from $480 and stainless steel from $780 are starting points for a standard ledge. The ledge wash is included with the installation, so droppings and nests are removed first at no separate charge; a standalone ledge wash is {ledge_wash} per unit."
           ]
         },
         {
@@ -916,11 +916,11 @@
       "date": "2026-08-19",
       "read_minutes": 6,
       "excerpt": "Do not panic and do not lean out of the window. Follow these steps to deal with nesting pigeons safely and humanely.",
-      "quick_answer": "Observe from inside, take dated photos and do not lean out or improvise deterrents that could injure birds. The lasting fix is cleaning followed by netting, with the ledge wash included in the installation; a standalone wash starts from {ledge_wash}. Reduce nearby food and water so the ledge stops advertising itself.",
+      "quick_answer": "Observe from inside, take dated photos and do not lean out or improvise deterrents that could injure birds. The lasting fix is cleaning followed by netting, with the ledge wash included in the installation; a standalone wash is {ledge_wash} per unit. Reduce nearby food and water so the ledge stops advertising itself.",
       "key_facts": [
         "Photograph the ledge from inside first",
         "Ledge wash included with netting installation",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "HDPE netting from $480; stainless steel from $780"
       ],
       "sections": [
@@ -934,7 +934,7 @@
         {
           "heading": "Clean and block access",
           "paragraphs": [
-            "Once the ledge can be cleared, arrange the clean-and-net visit: the ledge wash is included with netting installation and removes droppings and nesting debris safely. Booked without netting, a standalone ledge wash starts from {ledge_wash}. Then fit netting, HDPE from $480 or stainless steel from $780, to close the opening so the birds cannot return to roost.",
+            "Once the ledge can be cleared, arrange the clean-and-net visit: the ledge wash is included with netting installation and removes droppings and nesting debris safely. Booked without netting, a standalone ledge wash is {ledge_wash} per unit. Then fit netting, HDPE from $480 or stainless steel from $780, to close the opening so the birds cannot return to roost.",
             "Cleaning without blocking usually fails, because pigeons return to a familiar sheltered ledge. Blocking without cleaning traps smell and waste. The two steps belong together."
           ]
         },
@@ -1002,7 +1002,7 @@
         {
           "heading": "Keeping the ledge unattractive",
           "paragraphs": [
-            "Clean first through the ledge wash included with netting installation if fouling is present (a standalone wash starts from {ledge_wash}), fix drainage so water does not pool, and clear leaves that collect against the net. Inspect monthly for trapped debris or gaps.",
+            "Clean first through the ledge wash included with netting installation if fouling is present (a standalone wash is {ledge_wash} per unit), fix drainage so water does not pool, and clear leaves that collect against the net. Inspect monthly for trapped debris or gaps.",
             "Combined with regular aircon servicing from $50/unit, a clean enclosed ledge stays drier, smells better and gives pests little reason to gather.",
             "Food sources indoors matter too. Seal kitchen waste, clean crumbs near windows and fix leaking pipes, because insects attracted by food will remain even after birds are excluded. Treating the ledge and the home together gives the cleanest result and makes it easier to spot any new entry point quickly."
           ]
@@ -1038,9 +1038,9 @@
       "date": "2026-09-16",
       "read_minutes": 6,
       "excerpt": "A ledge wash is more than a rinse. Here is what a proper clean includes and how the price is set.",
-      "quick_answer": "A standalone ledge wash starts from {ledge_wash}/unit for a standard ledge and covers removing droppings, feathers and nesting debris, washing the surface, clearing drainage and collecting waste for disposal. If you book netting, the ledge wash is included on a complimentary basis. Size, access and fouling move the final price.",
+      "quick_answer": "A standalone ledge wash is {ledge_wash}/unit for a standard ledge and covers removing droppings, feathers and nesting debris, washing the surface, clearing drainage and collecting waste for disposal. If you book netting, the ledge wash is included on a complimentary basis. Size, access and fouling move the final price.",
       "key_facts": [
-        "Standalone ledge wash from {ledge_wash}/unit",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation",
         "HDPE netting from $480",
         "Stainless steel netting from $780"
@@ -1049,7 +1049,7 @@
         {
           "heading": "What a ledge wash covers",
           "paragraphs": [
-            "A thorough standalone ledge wash from {ledge_wash}/unit typically includes removing droppings, feathers and nesting debris, scrubbing and washing the ledge surface, clearing drainage points and collecting waste for disposal. The condenser exterior and brackets may be wiped down where safely reachable.",
+            "A thorough standalone ledge wash at {ledge_wash} per unit/unit typically includes removing droppings, feathers and nesting debris, scrubbing and washing the ledge surface, clearing drainage points and collecting waste for disposal. The condenser exterior and brackets may be wiped down where safely reachable.",
             "Confirm the scope before booking. Ask whether nest removal, disinfection of heavily fouled areas and disposal are included, and how the area below will be protected from falling debris."
           ]
         },
@@ -1072,7 +1072,7 @@
       "faqs": [
         {
           "q": "How much is a ledge wash?",
-          "a": "A standalone ledge wash starts from {ledge_wash}/unit for a standard ledge, depending on size, access and fouling. With netting installation, the ledge wash is included on a complimentary basis."
+          "a": "A standalone ledge wash is {ledge_wash}/unit for a standard ledge, depending on size, access and fouling. With netting installation, the ledge wash is included on a complimentary basis."
         },
         {
           "q": "Is disinfection included?",
@@ -1160,11 +1160,11 @@
       "date": "2026-10-21",
       "read_minutes": 5,
       "excerpt": "Common areas and private ledges are handled differently. Knowing the boundary helps you get help faster.",
-      "quick_answer": "Common areas such as walkways and void decks sit with the Town Council, while the aircon ledge serving your flat is generally yours to keep clean and protect, subject to facade rules. A standalone ledge wash starts from {ledge_wash}, and netting includes the wash at installation. Dated photos help whichever side needs to act.",
+      "quick_answer": "Common areas such as walkways and void decks sit with the Town Council, while the aircon ledge serving your flat is generally yours to keep clean and protect, subject to facade rules. A standalone ledge wash is {ledge_wash} per unit, and netting includes the wash at installation. Dated photos help whichever side needs to act.",
       "key_facts": [
         "Common areas: Town Council responsibility",
         "Your unit's ledge: generally the homeowner's",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation"
       ],
       "sections": [
@@ -1178,7 +1178,7 @@
         {
           "heading": "Your own unit's ledge",
           "paragraphs": [
-            "The aircon ledge serving your flat is generally your responsibility to keep clean and to protect, subject to facade rules. That includes arranging a standalone ledge wash from {ledge_wash} or, where permitted, netting such as HDPE from $480 or stainless steel from $780, with the ledge wash included in the installation.",
+            "The aircon ledge serving your flat is generally your responsibility to keep clean and to protect, subject to facade rules. That includes arranging a standalone ledge wash at {ledge_wash} per unit or, where permitted, netting such as HDPE from $480 or stainless steel from $780, with the ledge wash included in the installation.",
             "Before installing, check current guidance on fixings and appearance. If approval is needed, obtain it first. Keep records of cleaning and installation."
           ]
         },
@@ -1225,7 +1225,7 @@
       "key_facts": [
         "HDPE netting from $480; stainless steel from $780",
         "Ledge wash included with each installation",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Confirm cancellation terms in writing"
       ],
       "sections": [
@@ -1286,7 +1286,7 @@
       "key_facts": [
         "You can protect your own ledge first",
         "Ledge wash included with netting installation",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "HDPE netting from $480; stainless steel from $780"
       ],
       "sections": [
@@ -1294,7 +1294,7 @@
           "heading": "Protecting your own unit",
           "paragraphs": [
             "Yes, you can generally protect your own ledge, subject to the rules that apply to your block or development. Netting your ledge, HDPE from $480 or stainless steel from $780, stops pigeons expanding into your space when the neighbouring roost grows or is disturbed.",
-            "Clean your ledge first if droppings have already spread, through the ledge wash included with netting installation (a standalone wash starts from {ledge_wash}). Then close the opening so your unit does not become the next nesting site."
+            "Clean your ledge first if droppings have already spread, through the ledge wash included with netting installation (a standalone wash is {ledge_wash} per unit). Then close the opening so your unit does not become the next nesting site."
           ]
         },
         {
@@ -1368,7 +1368,7 @@
         {
           "heading": "Choosing the right fix",
           "paragraphs": [
-            "Observe which bird is present, at what times, and where it enters. Photograph the entry point. Tell your installer, so mesh size and sealing match the bird. Clean droppings and nesting debris first through the ledge wash included with netting installation; a standalone wash starts from {ledge_wash}.",
+            "Observe which bird is present, at what times, and where it enters. Photograph the entry point. Tell your installer, so mesh size and sealing match the bird. Clean droppings and nesting debris first through the ledge wash included with netting installation; a standalone wash is {ledge_wash} per unit.",
             "Mixed flocks are common in Singapore. A well-sealed net with suitable mesh handles both, provided corners, pipe entries and the top edge are closed carefully.",
             "Time of day is a useful clue. Pigeons settle on ledges for long periods, while mynahs arrive noisily, feed, argue and move on. Recording when birds appear helps the installer seal the right gaps. Either way, removing food, water and nesting shelter makes the ledge far less attractive."
           ]
@@ -1408,7 +1408,7 @@
       "key_facts": [
         "HDPE netting from $480; stainless steel from $780",
         "Ledge wash included with professional installation",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Facade and fixing rules apply to DIY too"
       ],
       "sections": [
@@ -1422,7 +1422,7 @@
         {
           "heading": "What professionals add",
           "paragraphs": [
-            "A professional installer brings safe access methods, proper tensioning, sealed edges and a service opening for the condenser. HDPE netting from $480 or stainless steel from $780 includes labour, materials and usually a warranty. The ledge wash is included with professional netting installation, so the ledge is cleaned before the net is fitted; a standalone wash starts from {ledge_wash}.",
+            "A professional installer brings safe access methods, proper tensioning, sealed edges and a service opening for the condenser. HDPE netting from $480 or stainless steel from $780 includes labour, materials and usually a warranty. The ledge wash is included with professional netting installation, so the ledge is cleaned before the net is fitted; a standalone wash is {ledge_wash} per unit.",
             "Professionals also know HDB and condo requirements and can supply specifications for approval. If a section loosens, there is someone to call."
           ]
         },
@@ -2014,11 +2014,11 @@
       "date": "2026-11-11",
       "read_minutes": 6,
       "excerpt": "Heavy rain and humidity strain drainage, mould growth and the outdoor unit. Seasonal care keeps cooling reliable.",
-      "quick_answer": "Heavy rain and humidity strain drainage, encourage mould and leave the outdoor unit dealing with debris and standing water. Keep drains clear, watch for musty smell or dripping, and service before problems compound. A standalone ledge wash from {ledge_wash} clears a fouled ledge, and netting includes the wash at installation.",
+      "quick_answer": "Heavy rain and humidity strain drainage, encourage mould and leave the outdoor unit dealing with debris and standing water. Keep drains clear, watch for musty smell or dripping, and service before problems compound. A standalone ledge wash at {ledge_wash} per unit clears a fouled ledge, and netting includes the wash at installation.",
       "key_facts": [
         "General servicing from $50/unit",
         "Chemical wash from $60 if mould builds up",
-        "Standalone ledge wash from {ledge_wash}",
+        "Standalone ledge wash: {ledge_wash}/unit",
         "Ledge wash included with netting installation"
       ],
       "sections": [
@@ -2033,7 +2033,7 @@
           "heading": "Drainage and leaking",
           "paragraphs": [
             "Condensate volume rises in humid weather, so a partly blocked drain that coped in dry months may overflow. If water drips from the indoor unit, switch off and arrange a check rather than placing a bucket and carrying on.",
-            "Check that outdoor drainage is not blocked by leaves or bird debris. A standalone ledge wash from {ledge_wash} clears a fouled ledge, and netting — with the wash included at installation — stops pigeons adding nesting material that blocks water flow."
+            "Check that outdoor drainage is not blocked by leaves or bird debris. A standalone ledge wash at {ledge_wash} per unit clears a fouled ledge, and netting — with the wash included at installation — stops pigeons adding nesting material that blocks water flow."
           ]
         },
         {
@@ -2108,7 +2108,7 @@
           "heading": "A year-round prevention routine",
           "paragraphs": [
             "Keep the ledge unattractive in every month: do not feed pigeons nearby, secure food waste, fix dripping pipes that offer water, and clear leaves or debris that could become nesting material. Glance at the ledge monthly and after storms, especially if neighbouring units have had problems.",
-            "If birds are already testing your ledge, treat that as the season to act. HDPE netting from $480 or stainless steel from $780 closes the opening, with the wash included, and removes the question of timing for good. A standalone ledge wash from {ledge_wash} suits light fouling where no roost has formed."
+            "If birds are already testing your ledge, treat that as the season to act. HDPE netting from $480 or stainless steel from $780 closes the opening, with the wash included, and removes the question of timing for good. A standalone ledge wash at {ledge_wash} per unit suits light fouling where no roost has formed."
           ]
         }
       ],
@@ -2168,7 +2168,7 @@
           "heading": "Protecting your unit",
           "paragraphs": [
             "Subject to the usual HDB or MCST facade rules, you can net your own ledge without waiting for the whole block. The ledge wash is included with installation, so existing droppings are removed before the net goes up. HDPE from $480 suits many homes, while stainless steel from $780 offers a firmer barrier.",
-            "If fouling is still light and birds only perch occasionally, a standalone ledge wash from {ledge_wash} plus monitoring may buy time. But if neighbours' netting has already pushed birds your way, monitoring usually just documents the roost forming. A barrier settles it."
+            "If fouling is still light and birds only perch occasionally, a standalone ledge wash at {ledge_wash} per unit plus monitoring may buy time. But if neighbours' netting has already pushed birds your way, monitoring usually just documents the roost forming. A barrier settles it."
           ]
         },
         {
@@ -2198,7 +2198,7 @@
         },
         {
           "q": "Is a ledge wash charged on top of netting?",
-          "a": "No. The ledge wash is included with netting installation; a standalone wash without netting starts from {ledge_wash}."
+          "a": "No. The ledge wash is included with netting installation; a standalone wash without netting is {ledge_wash} per unit."
         }
       ]
     },
@@ -2209,9 +2209,9 @@
       "date": "2026-04-29",
       "read_minutes": 7,
       "excerpt": "Repeated cleaning, a fouled condenser and hygiene problems add up. Here is what an unprotected ledge really costs over time, in plain figures.",
-      "quick_answer": "An unprotected ledge rarely costs money once; it costs repeatedly. Each standalone ledge wash starts from {ledge_wash}, a fouled condenser needs servicing from $50/unit and deeper cleaning from $60 or $120, and droppings keep returning while birds can land. Netting from $480 for HDPE or $780 for stainless steel, with the ledge wash included, replaces that cycle with a one-time barrier.",
+      "quick_answer": "An unprotected ledge rarely costs money once; it costs repeatedly. Each standalone ledge wash is {ledge_wash} per unit, a fouled condenser needs servicing from $50/unit and deeper cleaning from $60 or $120, and droppings keep returning while birds can land. Netting from $480 for HDPE or $780 for stainless steel, with the ledge wash included, replaces that cycle with a one-time barrier.",
       "key_facts": [
-        "Standalone ledge wash from {ledge_wash} each time",
+        "Standalone ledge wash: {ledge_wash}/unit each time",
         "General aircon servicing from $50/unit",
         "Chemical wash from $60; overhaul from $120",
         "HDPE netting from $480; stainless steel from $780"
@@ -2220,7 +2220,7 @@
         {
           "heading": "The repeating cleaning bill",
           "paragraphs": [
-            "Cleaning an established roost without blocking it is a subscription you never signed up for. Pigeons return to a familiar sheltered ledge, droppings rebuild, and each standalone ledge wash from {ledge_wash} buys only a temporary reprieve. Two or three washes a year quickly rival the cost of a barrier.",
+            "Cleaning an established roost without blocking it is a subscription you never signed up for. Pigeons return to a familiar sheltered ledge, droppings rebuild, and each standalone ledge wash at {ledge_wash} per unit buys only a temporary reprieve. Two or three washes a year quickly rival the cost of a barrier.",
             "There are smaller costs around the edges too: laundry rewashed after droppings, windows and balcony surfaces scrubbed, and time spent arranging access and cleaning. None is large alone, but together they are the steady drip of an unsolved problem."
           ]
         },
@@ -2249,7 +2249,7 @@
       "faqs": [
         {
           "q": "How many ledge washes equal the cost of netting?",
-          "a": "A standalone wash starts from {ledge_wash}, so a few repeat washes a year approach HDPE netting from $480 surprisingly quickly."
+          "a": "A standalone wash is {ledge_wash} per unit, so a few repeat washes a year approach HDPE netting from $480 surprisingly quickly."
         },
         {
           "q": "Does a fouled condenser really affect my bills?",

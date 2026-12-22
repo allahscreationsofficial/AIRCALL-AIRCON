@@ -790,3 +790,86 @@ footer .hours-table td{border-color:rgba(255,255,255,.14)}
 
 .brand-grid .bw-lgc{border:2.5px solid #a50034;border-radius:50%;width:36px;height:36px;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#a50034;letter-spacing:-.04em;flex:none}
 .brand-grid .bw-lgt{color:#6b7280;font-weight:800;letter-spacing:.02em}
+
+/* ===== v10 QC refine: contrast, a11y, logo sizing, breakpoint cascade ===== */
+:root{--wa-green:#0f7a3d;--wa-green-d:#0b6331;--green:#0f7a3d;--green-d:#0f7a3d}
+.btn-wa{background:var(--wa-green);color:#fff}
+.btn-wa:hover{background:var(--wa-green-d);color:#fff}
+.wa-float{background:var(--wa-green)}
+.wa-float:hover{background:var(--wa-green-d)}
+.card .price,.card .more,.more,.view-all,.perks,.svc-price,.dropdown a.areas{color:var(--green-d)}
+html{scroll-padding-top:74px}
+[id]{scroll-margin-top:74px}
+:focus-visible{outline:3px solid #0a6dbe;outline-offset:2px}
+h2.small-grey{color:#57636e}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:600;background:#0a6dbe;color:#fff;
+  font-weight:700;padding:12px 20px;border-radius:0 0 10px 10px;transition:top .18s ease}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+main:focus{outline:none}
+/* logo sizing: specificity so header/footer/contact sizes actually apply */
+img.logo-img{height:42px;width:auto}
+footer.site img.foot-logo{height:56px;width:auto}
+img.contact-logo{height:auto;width:min(240px,80%)}
+.contact-logo-card picture{display:flex;justify-content:center}
+/* touch targets */
+.btn{min-height:44px}
+.book-now{height:44px}
+.burger{min-width:44px;min-height:44px}
+.social-ic,footer.site .social-ic{width:44px;height:44px}
+.pill,.pager button{min-height:44px}
+nav.main a.top{min-height:44px}
+/* dropdown: no hover gap, scrollable, Escape-hide state */
+.dropdown{top:100%;max-height:min(72vh,560px);overflow-y:auto}
+nav.main li.dd-hide .dropdown{opacity:0;visibility:hidden;transform:translateY(6px)}
+/* brands SVG marks */
+.brand-grid .brand-card{gap:8px}
+.brand-grid .bw-svg{flex:none;display:block}
+.brand-grid .bw-lgt{color:#555;font-weight:800;font-size:22px;letter-spacing:.03em}
+.brand-grid .bw-panasonic{letter-spacing:-.02em}
+.brand-grid .bw-prism{letter-spacing:.18em}
+.brand-grid .bw-tcl{letter-spacing:.12em}
+.brand-grid .bw-gree{letter-spacing:.06em}
+.brand-grid .bw-sanyo{letter-spacing:.05em}
+/* gallery lightbox figures */
+.lb-fig{cursor:zoom-in}
+.ba-pair figure.lb-fig{border-radius:10px}
+body.scroll-lock{overflow:hidden}
+.lightbox .close{width:44px;height:44px}
+/* netting full hero: portrait photo, keep unit + net in frame */
+.full-hero .photo{object-position:50% 68%}
+/* contact: map aligns with column top and fills height */
+.contact-grid{align-items:start}
+.contact-grid .map-ph{height:100%;min-height:420px}
+.contact-grid .map-ph iframe{height:100%;min-height:420px}
+/* footer */
+footer .foot-h{color:#fff;font-size:15px;text-transform:none;letter-spacing:0;margin-bottom:18px}
+footer .cols>*{break-inside:avoid}
+footer .cols ul.quick li{break-inside:avoid}
+.notfound-btns{margin-top:26px}
+/* breakpoint cascade (ordered wide -> narrow so each range wins correctly) */
+@media(max-width:1020px){
+  .brand-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:900px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .wide-row,.about-grid{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:680px){
+  img.logo-img{height:40px}
+  footer.site img.foot-logo{height:52px}
+  .grid3,.grid2,.gallery,.ba-pair,.prev-next{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:repeat(3,1fr)}
+  .full-hero .photo{object-position:50% 62%}
+  /* collage: no overlap on mobile — main full width, small + stat side by side */
+  .collage{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:0}
+  .collage-main{grid-column:1/-1}
+  .collage-small{position:static;width:auto;border:0;box-shadow:none}
+  .stat-card{position:static;width:auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .contact-grid .map-ph{min-height:340px}
+  .contact-grid .map-ph iframe{min-height:340px}
+}
+@media(max-width:560px){
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}

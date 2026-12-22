@@ -32,7 +32,7 @@
         },
         {
           "q": "Is a ledge wash included with netting installation?",
-          "a": "Yes. Washing the ledge before the net is fitted is included in the netting installation, so droppings and debris are not trapped behind the mesh. If you only need the wash on its own, a standalone ledge wash starts from {ledge_wash} per unit."
+          "a": "Yes. Washing the ledge before the net is fitted is included in the netting installation, so droppings and debris are not trapped behind the mesh. If you only need the wash on its own, a standalone ledge wash is {ledge_wash} per unit."
         }
       ],
       "from_price": "from $480",
@@ -76,7 +76,7 @@
       ],
       "faqs": [
         {
-          "a": "Ledge washing starts from {ledge_wash} per unit. Heavily soiled ledges or difficult access may affect the final quotation.",
+          "a": "Ledge washing is {ledge_wash} per unit for a standard ledge. Heavily soiled ledges or difficult access are quoted before work begins.",
           "q": "How much does a ledge wash cost?"
         },
         {
@@ -131,7 +131,7 @@
       "q": "How much does aircon servicing cost in Singapore?"
     },
     {
-      "a": "For aircons used daily, general servicing every three to four months keeps filters, coils and drainage in good shape. Units used only now and then can usually be serviced about twice a year. A deeper chemical clean once or twice a year helps if dirt and odours build up.",
+      "a": "For daily use, service every three to four months; for occasional use, about twice a year. A deeper chemical clean once or twice a year helps if dirt and odours build up.",
       "q": "How often should I service my aircon?"
     },
     {
@@ -139,7 +139,7 @@
       "q": "What is the difference between a chemical wash and a chemical overhaul?"
     },
     {
-      "a": "Same-day appointments may be available depending on the day's schedule and your location. Contact us early in the day with your area and the service you need, and we will confirm the earliest slot we can offer.",
+      "a": "Same-day slots are subject to availability, depending on the day's schedule and your location. Servicing runs Mon–Sat and installation Mon–Fri plus Sat mornings, so same-day job slots are not available on Sundays, though customer care replies daily. Contact us early in the day and we will confirm the earliest slot we can offer.",
       "q": "Do you offer same-day aircon servicing?"
     },
     {
@@ -170,7 +170,7 @@
         "q": "Can technicians still service the outdoor unit?"
       },
       {
-        "a": "Yes, and it is included: a ledge wash is part of our netting installation, so droppings and debris are cleaned away before the net goes up rather than trapped behind it. If you only want the cleaning without netting, a standalone ledge wash starts from {ledge_wash} per unit.",
+        "a": "Yes, and it is included: a ledge wash is part of our netting installation, so droppings and debris are cleaned away before the net goes up rather than trapped behind it. If you only want the cleaning without netting, a standalone ledge wash is {ledge_wash} per unit.",
         "q": "Should the ledge be washed before netting is installed?"
       },
       {
@@ -289,7 +289,7 @@
       ],
       "faqs": [
         {
-          "a": "For a unit used daily, servicing every three to four months is a common routine. Units used only occasionally can usually be serviced less often, around twice a year.",
+          "a": "For daily use, service every three to four months; for occasional use, about twice a year.",
           "q": "How often should I book general servicing?"
         },
         {

@@ -6,7 +6,7 @@ All copy is original; photos are licensed stock plus client-supplied
 photos of completed work (see IMAGE-CREDITS.md);
 service icons are original inline SVG drawn for this project.
 """
-import json, os, re, shutil, html
+import json, os, re, shutil, html, datetime
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,15 +23,33 @@ NAME = CFG["business_name"]
 DOMAIN = CFG["domain"]
 EMAIL = CFG["email"]
 PAGES = []
+USED_IMAGES = set()
+_PAGE_FAQS = []
+BUILD_DATE = datetime.date.today().isoformat()
 
 def esc(s):
     return html.escape(str(s).replace("{ledge_wash}", LEDGE_WASH), quote=True)
 def is_todo(v): return (not v) or str(v).strip().upper().startswith("TODO")
 
-def img(file, cls="photo", eager=False):
+def img(file, cls="photo", eager=False, card=False):
     m = IMAGES[file]
-    return ('<img class="%s" src="/assets/images/%s" alt="%s" width="1200" height="800" '
-            'loading="%s" decoding="async">') % (cls, file, esc(m["alt"]), "eager" if eager else "lazy")
+    USED_IMAGES.add(file)
+    srcset = ""
+    if card:
+        base = file[:-len(".webp")] if file.endswith(".webp") else file
+        variants = []
+        for w in (480, 800):
+            vf = "%s-%d.webp" % (base, w)
+            if os.path.exists(os.path.join(ROOT, "assets", "images", vf)):
+                variants.append("/assets/images/%s %dw" % (vf, w)); USED_IMAGES.add(vf)
+        if variants:
+            variants.append("/assets/images/%s %dw" % (file, m.get("width", 1200)))
+            srcset = (' srcset="%s" sizes="(max-width:680px) 100vw, '
+                      '(max-width:1020px) 50vw, 400px"') % ", ".join(variants)
+    return ('<img class="%s" src="/assets/images/%s"%s alt="%s" width="%s" height="%s" '
+            'loading="%s" decoding="async">') % (
+        cls, file, srcset, esc(m["alt"]), m.get("width", 1200), m.get("height", 800),
+        "eager" if eager else "lazy")
 
 WA_NUM = CFG.get("whatsapp_number_e164", "")
 WA_OK = bool(re.fullmatch(r"\d{8,15}", str(WA_NUM).strip()))
@@ -54,8 +72,8 @@ WA_ICON_SM = WA_ICON.replace('width="18" height="18"', 'width="16" height="16"')
 WA_ICON_BIG = WA_ICON.replace('width="18" height="18"', 'width="27" height="27"')
 
 def logo_img(cls="logo-img"):
-    return ('<picture><source srcset="/assets/logo.webp" type="image/webp">'
-      '<img class="%s" src="/assets/logo.png" alt="Aircall Aircon" width="1088" height="671"></picture>') % cls
+    return ('<picture><source srcset="/assets/logo-small.webp" type="image/webp">'
+      '<img class="%s" src="/assets/logo-small.png" alt="Aircall Aircon" width="272" height="168"></picture>') % cls
 
 def logo_svg(light=False):
     """Compact one-line wordmark (~150x28 rendered, small in header)."""
@@ -159,11 +177,11 @@ def nav_html():
     return '''<header class="site"><div class="wrap header-in">
 <a class="logo" href="/" aria-label="%(name)s home">%(logo)s</a>
 <nav class="main" aria-label="Main navigation"><ul>
-<li><a class="top" href="/aircon-ledge-netting/">Bird / Ledge Netting <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+<li class="has-dd"><a class="top" href="/aircon-ledge-netting/" aria-haspopup="true" aria-expanded="false">Bird / Ledge Netting <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <ul class="dropdown"><li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
 <li><a class="areas" href="/aircon-ledge-netting/locations/">Service Areas</a></li></ul></li>
 <li><a class="top" href="/ledge-netting-gallery/">Gallery</a></li>
-<li><a class="top" href="/services/">Services <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+<li class="has-dd"><a class="top" href="/services/" aria-haspopup="true" aria-expanded="false">Services <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <ul class="dropdown">%(svc)s</ul></li>
 <li><a class="top" href="/rates/">Rates</a></li>
 <li><a class="top" href="/blogs/">Blogs</a></li>
@@ -171,9 +189,9 @@ def nav_html():
 <li><a class="top" href="/contact/">Contact</a></li>
 </ul></nav>
 <a class="btn btn-wa book-now" href="%(wa)s">%(waicon)s Book Now</a>
-<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </div>
-<div class="mobile-menu">
+<div class="mobile-menu" id="mobile-menu">
 <details><summary>Bird / Ledge Netting</summary><div class="sub">
 <a href="/aircon-ledge-netting/">Bird / Ledge Netting</a>
 <a href="/aircon-ledge-netting/locations/">Service Areas</a></div></details>
@@ -218,11 +236,11 @@ def footer_html():
 <div><a class="logo logo-plate" href="/" aria-label="%(name)s home">%(logo)s</a>
 <p class="foot-legal">%(legal)s</p>
 <p>Aircon servicing, repairs, installation and aircon ledge bird netting across Singapore.</p></div>
-<div><h4>Address</h4><p>%(addr)s%(hours)s</p></div>
-<div><h4>Contact</h4><ul>
+<div><h2 class="foot-h">Address</h2><p>%(addr)s%(hours)s</p></div>
+<div><h2 class="foot-h">Contact</h2><ul>
 <li><a href="%(wa)s">WhatsApp us</a></li>%(phone)s
 <li><a href="mailto:%(email)s">%(email)s</a></li></ul>%(social)s</div>
-<div><h4>Quick Links</h4><ul class="quick">
+<div><h2 class="foot-h">Quick Links</h2><ul class="quick">
 <li><a href="/aircon-ledge-netting/">Bird / Ledge Netting</a></li>
 <li><a href="/ledge-netting-gallery/">Gallery</a></li>
 <li><a href="/services/">Services</a></li>
@@ -237,53 +255,116 @@ def footer_html():
 </div><div class="bottom"><span>© 2026 %(name)s. All rights reserved.</span>
 <span>Aircon servicing &amp; ledge netting in Singapore</span></div></div></footer>
 <a class="wa-float" href="%(wa)s" aria-label="Chat with us on WhatsApp"><span style="color:#fff;display:grid;place-items:center">%(waicon)s</span></a>
-<script src="/assets/app.js?v=12" defer></script>''' % {
+<script src="/assets/app.js?v=13" defer></script>''' % {
   "name": NAME, "logo": logo_img("logo-img foot-logo"), "legal": legal_html, "addr": addr_html,
   "hours": hours_html, "phone": phone_html, "email": EMAIL, "social": social_html(),
   "wa": wa_link(), "waicon": WA_ICON_BIG}
 
-def layout(url, title, desc, body, schema_extra=""):
+def _external_links(html_text):
+    """External links open in a new tab with noopener (WhatsApp, socials, sources)."""
+    def fix(m):
+        tag = m.group(0)
+        if 'target=' not in tag:
+            tag = tag.replace('<a ', '<a target="_blank" ', 1)
+        if 'rel=' not in tag:
+            tag = tag.replace('<a ', '<a rel="noopener noreferrer" ', 1)
+        elif 'noopener' not in tag:
+            tag = re.sub(r'rel="([^"]*)"', r'rel="\1 noopener noreferrer"', tag, count=1)
+        return tag
+    return re.sub(r'<a [^>]*href="https?://[^"]*"[^>]*>', fix, html_text)
+
+def layout(url, title, desc, body, schema_extra="", noindex=False, og_type="website", published=None):
     canonical = "https://%s%s" % (DOMAIN, url)
-    schema = {"@context":"https://schema.org","@type":"LocalBusiness","name":NAME,
-      "url":"https://%s/"%DOMAIN,"email":EMAIL,"logo":"https://%s/assets/logo.png"%(DOMAIN),
-      "areaServed":{"@type":"Country","name":"Singapore"},
-      "description":"Aircon servicing, chemical wash, repairs and aircon ledge bird netting in Singapore."}
+    addr_m = re.match(r"(.+?),\s*Singapore\s+(\d{6})\s*$", CFG.get("address", ""))
+    if addr_m:
+        address = {"@type": "PostalAddress", "streetAddress": addr_m.group(1),
+                   "addressLocality": "Singapore", "postalCode": addr_m.group(2),
+                   "addressCountry": "SG"}
+    else:
+        address = {"@type": "PostalAddress", "streetAddress": CFG.get("address", ""),
+                   "addressLocality": "Singapore", "addressCountry": "SG"}
+    schema = {"@context": "https://schema.org", "@type": "LocalBusiness",
+      "@id": "https://%s/#business" % DOMAIN, "name": NAME,
+      "legalName": CFG.get("legal_name", NAME),
+      "url": "https://%s/" % DOMAIN, "email": EMAIL,
+      "logo": "https://%s/assets/logo.png" % DOMAIN,
+      "image": "https://%s/assets/og-image.png" % DOMAIN,
+      "priceRange": "$$",
+      "areaServed": {"@type": "Country", "name": "Singapore"},
+      "address": address,
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "name": "Customer Care",
+         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+         "opens": "00:00", "closes": "23:59"},
+        {"@type": "OpeningHoursSpecification", "name": "Servicing & Repair",
+         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+         "opens": "09:00", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "name": "Installation",
+         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+         "opens": "09:00", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "name": "Installation",
+         "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "13:00"}],
+      "description": "Aircon servicing, chemical wash, repairs and aircon ledge bird netting in Singapore."}
     if WA_OK: schema["telephone"] = "+" + WA_NUM.strip()
-    if not is_todo(CFG.get("address","")):
-        schema["address"] = {"@type":"PostalAddress","streetAddress":CFG["address"],"addressCountry":"SG"}
+    same_as = [v for v in CFG.get("social", {}).values()
+               if not is_todo(v) and str(v).startswith("http")]
+    if same_as: schema["sameAs"] = same_as
     preload = ('\n<link rel="preload" as="image" href="/assets/images/hero-family-desktop.webp" media="(min-width:681px)">'
                '\n<link rel="preload" as="image" href="/assets/images/hero-family-mobile.webp" media="(max-width:680px)">'
                if url == "/" else "")
-    return '''<!DOCTYPE html>
+    robots = '\n<meta name="robots" content="noindex, follow">' if noindex else ""
+    canon = "" if noindex else '\n<link rel="canonical" href="%s">' % canonical
+    article_meta = ""
+    if og_type == "article" and published:
+        article_meta = ('\n<meta property="article:published_time" content="%s">'
+                        '\n<meta property="article:modified_time" content="%s">') % (published, published)
+    page = '''<!DOCTYPE html>
 <html lang="en-SG"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
-<meta name="description" content="%s">
-<link rel="canonical" href="%s">
-<meta property="og:type" content="website">
+<meta name="description" content="%s">%s%s
+<meta name="theme-color" content="#0a6dbe">
+<meta property="og:type" content="%s">
+<meta property="og:locale" content="en_SG">
 <meta property="og:site_name" content="%s">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
 <meta property="og:image" content="https://%s/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%s — aircon servicing and ledge netting in Singapore">%s
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=12">%s
+<link rel="stylesheet" href="/assets/style.css?v=13">%s
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">%s</script>%s
 </head><body>
+<a class="skip-link" href="#main">Skip to content</a>
 %s
-<main>%s</main>
+<main id="main" tabindex="-1">%s</main>
 %s
-</body></html>''' % (esc(title), esc(desc), canonical, NAME, esc(title), esc(desc), canonical,
-  DOMAIN, preload, json.dumps(schema), schema_extra, nav_html(), body, footer_html())
+</body></html>''' % (esc(title), esc(desc), robots, canon, og_type, NAME, esc(title), esc(desc),
+  canonical, DOMAIN, NAME, article_meta, preload, json.dumps(schema), schema_extra,
+  nav_html(), body, footer_html())
+    return _external_links(page)
 
-def write_page(url, title, desc, body, schema_extra=""):
-    PAGES.append(url)
+def write_page(url, title, desc, body, schema_extra="", noindex=False,
+               og_type="website", published=None, lastmod=None):
+    PAGES.append((url, lastmod or BUILD_DATE))
+    if _PAGE_FAQS:
+        faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question",
+                          "name": f["q"].replace("{ledge_wash}", LEDGE_WASH),
+                          "acceptedAnswer": {"@type": "Answer",
+                            "text": f["a"].replace("{ledge_wash}", LEDGE_WASH)}}
+                         for f in _PAGE_FAQS]}
+        schema_extra += '<script type="application/ld+json">%s</script>' % json.dumps(faq_schema)
+        del _PAGE_FAQS[:]
     if url == "/":
         path = os.path.join(DIST, "index.html")
     elif url.endswith(".html"):
@@ -292,7 +373,7 @@ def write_page(url, title, desc, body, schema_extra=""):
         path = os.path.join(DIST, url.strip("/"), "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(layout(url, title, desc, body, schema_extra))
+        f.write(layout(url, title, desc, body, schema_extra, noindex, og_type, published))
 
 def page_head(title, sub="", back=None):
     b = '<p class="back-link"><a href="%s">← %s</a></p>' % (back[0], esc(back[1])) if back else ""
@@ -300,6 +381,7 @@ def page_head(title, sub="", back=None):
     return '<div class="page-head"><div class="wrap">%s<h1>%s</h1>%s</div></div>' % (b, esc(title), s)
 
 def faq_html(faqs, heading="Frequently Asked Questions"):
+    _PAGE_FAQS.extend(faqs)
     items = ""
     for i, f in enumerate(faqs):
         items += '<details%s><summary>%s</summary><div class="a"><p>%s</p></div></details>' % (
@@ -317,8 +399,13 @@ def cta_band(title="Ready to Book?",
 def price_line(s):
     if s["slug"] == "aircon-ledge-netting":
         return "from $%s · ledge wash included" % PR["netting_hdpe_from"]
+    if s["slug"] == "aircon-compressor-wash-singapore":
+        return "$%s/unit · $%s add-on" % (PR["other"]["compressor_wash_per_unit"],
+                                          PR["condenser_wash_addon"]["addon_price"])
+    if s["slug"] == "ledge-wash":
+        return "%s/unit" % LEDGE_WASH
     fp = s["from_price"]
-    if fp.startswith("$") or fp.startswith("{ledge_wash}"):
+    if fp.startswith("$"):
         fp = "from " + fp
     return esc(fp)
 
@@ -334,7 +421,7 @@ def post_card(a, with_image=False, image=None):
         return '''<article class="post-card" data-cat="%s"><a class="thumb" href="/post/%s/">%s</a>
 <div class="body"><span class="cat-text">%s</span><div class="meta">%s</div><h3><a href="/post/%s/">%s</a></h3>
 <p>%s</p><a class="more" href="/post/%s/">Read More →</a></div></article>''' % (
-            esc(a["category"]), a["slug"], img(image or article_image(a)), esc(a["category"]),
+            esc(a["category"]), a["slug"], img(image or article_image(a), card=True), esc(a["category"]),
             fmt_date(a["date"]), a["slug"], esc(a["title"]), esc(a["excerpt"]), a["slug"])
     return '''<article class="post-card text-card" data-cat="%s"><div class="body">
 <span class="cat-text">%s</span><h3><a href="/post/%s/">%s</a></h3>
@@ -343,11 +430,11 @@ def post_card(a, with_image=False, image=None):
         esc(a["category"]), esc(a["category"]), a["slug"], esc(a["title"]),
         fmt_date(a["date"]), a["read_minutes"], esc(a["excerpt"]), a["slug"])
 
-def unit_table(rows, price_head="Price"):
+def unit_table(rows, price_head="Price", label_head="Unit(s)"):
     """Vertical two-column table: label | price, plus 7+ quote row handled by caller rows."""
     trs = "".join('<tr><td>%s</td><td class="num">%s</td></tr>' % (esc(a), b) for a, b in rows)
-    return ('<div class="table-scroll narrow"><table><tr><th>Unit(s)</th>'
-            '<th class="num">%s</th></tr>%s</table></div>' % (esc(price_head), trs))
+    return ('<div class="table-scroll narrow"><table><tr><th>%s</th>'
+            '<th class="num">%s</th></tr>%s</table></div>' % (esc(label_head), esc(price_head), trs))
 
 def units_rows(vals, quote_from=None):
     rows = [("%d Unit%s" % (i + 1, "s" if i else ""), "$%s" % v) for i, v in enumerate(vals)]
@@ -356,8 +443,20 @@ def units_rows(vals, quote_from=None):
                      '<a href="%s">WhatsApp for quote</a>' % wa_link()))
     return rows
 
+WARRANTY_SCOPE = {
+ "aircon-general-servicing-singapore": "water leaking caused by insufficient cleaning",
+ "aircon-chemical-wash-singapore": "water leaking caused by insufficient cleaning",
+ "aircon-chemical-overhaul-singapore": "water leaking caused by insufficient cleaning",
+ "aircon-steam-boost-chemical-treatment-singapore": "water leaking caused by insufficient cleaning",
+ "aircon-gas-top-up-singapore": "the top-up workmanship (an underlying leak is covered only if we repair it)",
+ "aircon-compressor-wash-singapore": "the condenser wash workmanship",
+ "aircon-installation-singapore": "our installation workmanship",
+ "aircon-pressure-test-singapore": "the test findings and any repair we carry out from them",
+ "aircon-troubleshooting-repair-singapore": "the repair work, with the exact period confirmed on your service report",
+}
 def warranty_line(text):
-    return '<p class="warranty-line"><b>Warranty:</b> %s</p>' % esc(text)
+    # text is authored in build.py (may contain one internal link); not user input
+    return '<p class="warranty-line"><b>Warranty:</b> %s</p>' % text
 
 # ---------------- HOME ----------------
 def build_home():
@@ -365,25 +464,46 @@ def build_home():
     cards = "".join(service_card(s) for s in featured)
     def brand_cell(b):
         slug = re.sub(r"[^a-z0-9]+", "-", b.lower()).strip("-")
-        label = b
-        if b == "Mitsubishi Electric":
-            label = '<span class="bw-mark">◆</span><span class="bw-two">MITSUBISHI<small>ELECTRIC</small></span>'
-        elif b == "LG":
-            label = '<span class="bw-lgc">LG</span><span class="bw-lgt">LG</span>'
-        elif b == "Samsung":
-            label = '<span class="bw-oval">SAMSUNG</span>'
-        elif b == "EuropAce":
-            label = '<span class="bw-oval-red">EuropAce</span>'
+        svg = lambda inner, w=40, h=40: ('<svg class="bw-svg" width="%d" height="%d" '
+            'viewBox="0 0 %d %d" aria-hidden="true" focusable="false">%s</svg>' % (w, h, w, h, inner))
+        if b == "LG":
+            # Stylised L/G face inside the maroon ring, grey wordmark beside it.
+            mark = svg('<circle cx="20" cy="20" r="17.5" fill="none" stroke="#a50034" stroke-width="2.6"/>'
+                       '<path d="M28.5 13.8A8.6 8.6 0 1 0 28.5 26.2" fill="none" stroke="#a50034" stroke-width="2.5" stroke-linecap="round"/>'
+                       '<path d="M19.5 12.2v15.6h8.2" fill="none" stroke="#a50034" stroke-width="2.9" stroke-linecap="square"/>'
+                       '<circle cx="26.6" cy="12.6" r="2.1" fill="#a50034"/>')
+            label = mark + '<span class="bw-lgt">LG</span>'
+        elif b == "Mitsubishi Electric":
+            mark = svg('<g fill="#e60012">'
+                       '<polygon points="20,2 24.6,11.5 20,21 15.4,11.5"/>'
+                       '<polygon points="3.6,29.6 9.8,29 20,21 14.3,21.4"/>'
+                       '<polygon points="36.4,29.6 25.7,21.4 20,21 30.2,29"/></g>')
+            label = mark + '<span class="bw-two">MITSUBISHI<small>ELECTRIC</small></span>'
         elif b == "Daikin":
-            label = '<span class="bw-tri">▶</span>DAIKIN'
-        elif b == "Midea":
-            label = '<span class="bw-swirl">◉</span>Midea'
+            label = svg('<polygon points="4,5 20,20 4,35" fill="#0097d7"/>', 26, 40) + 'DAIKIN'
+        elif b == "Samsung":
+            label = svg('<ellipse cx="52" cy="20" rx="50" ry="17" fill="#1428a0"/>'
+                        '<text x="52" y="25" text-anchor="middle" font-family="Inter,Arial,sans-serif" '
+                        'font-size="13.5" font-weight="700" letter-spacing="2.5" fill="#fff">SAMSUNG</text>', 104, 40)
+        elif b == "EuropAce":
+            label = svg('<ellipse cx="54" cy="20" rx="52" ry="17" fill="none" stroke="#c8102e" stroke-width="2.2"/>'
+                        '<text x="54" y="26" text-anchor="middle" font-family="Inter,Arial,sans-serif" '
+                        'font-size="16" font-weight="700" font-style="italic" fill="#c8102e">EuropAce</text>', 108, 40)
         elif b == "York":
-            label = '<span class="bw-york">Y</span>YORK'
+            label = svg('<rect x="2" y="6" width="28" height="28" rx="4" fill="#003da5"/>'
+                        '<text x="16" y="28" text-anchor="middle" font-family="Inter,Arial,sans-serif" '
+                        'font-size="19" font-weight="800" fill="#fff">Y</text>', 32, 40) + 'YORK'
         elif b == "Hitachi":
-            label = '<span class="bw-hit">◎</span>HITACHI'
+            label = svg('<circle cx="20" cy="20" r="16.5" fill="none" stroke="#e60012" stroke-width="2.6"/>'
+                        '<path d="M14.5 11v18M25.5 11v18M14.5 20h11" stroke="#e60012" stroke-width="2.8" fill="none"/>') + 'HITACHI'
+        elif b == "Midea":
+            label = svg('<path d="M31 12a12 12 0 1 0 3 10" fill="none" stroke="#0097d7" stroke-width="3" stroke-linecap="round"/>'
+                        '<circle cx="20" cy="20" r="4" fill="#0097d7"/>') + 'Midea'
         elif b == "Fujitsu":
-            label = 'FUJITSU<span class="bw-fuji">∞</span>'
+            label = 'FUJITSU' + svg('<path d="M4 20c5-8 11-8 16 0s11 8 16 0c-5-8-11-8-16 0s-11 8-16 0z" '
+                                    'fill="none" stroke="#e60012" stroke-width="2.4"/>', 40, 40)
+        else:
+            label = b
         return '<span class="brand-card bw-%s">%s</span>' % (slug, label)
     brand_cells = "".join(brand_cell(b) for b in CFG["brands_serviced"])
     partners = CFG.get("partners") or []
@@ -407,10 +527,12 @@ def build_home():
              "outdoor-sky.webp", "living-room.webp", "tech-gauges.webp"]
     latest = "".join(post_card(a, with_image=True, image=_pool[i % len(_pool)])
                      for i, a in enumerate(ARTICLES[:3]))
-    trust = [("tag", "Transparent Pricing"), ("clock", "Same-Day Service Available"),
+    trust = [("tag", "Transparent Pricing"), ("clock", "Same-Day Slots Subject to Availability"),
              ("home", "HDB, Condos, Landed & Commercial"), ("net", "Ledge Netting Specialists")]
     trust_html = "".join('<div class="item"><span class="ic">%s</span><b>%s</b></div>'
                          % (icon(i, 26), esc(t)) for i, t in trust)
+    for _f in ("hero-family", "hero-ac", "hero-sky"):
+        USED_IMAGES.add(_f + "-desktop.webp"); USED_IMAGES.add(_f + "-mobile.webp")
     slides = "".join(
         '<div class="slide s%d"><picture>'
         '<source media="(max-width:680px)" srcset="/assets/images/%s-mobile.webp">'
@@ -438,7 +560,7 @@ def build_home():
 <div class="collage-small">%(about_img2)s</div>
 <div class="stat-card"><b>32</b><small>Areas covered islandwide</small></div></div>
 <div><h2 class="left">About %(name)s</h2>%(about)s
-<p class="about-stats"><b>11</b> services offered · <b>$50</b> servicing from, per unit</p>
+<p class="about-stats"><b>11</b> services offered · servicing from <b>$50</b> per unit</p>
 <div class="cta-row"><a class="btn btn-wa" href="%(wa)s">%(waicon)s WhatsApp Us</a>
 <a class="btn btn-outline-n" href="/services/">Our Services</a></div></div>
 </div></div></section>
@@ -449,7 +571,7 @@ def build_home():
 <div class="grid3">%(latest)s</div></div></section>
 ''' % {"name": NAME, "wa": wa_link(), "waicon": WA_ICON, "slides": slides, "trust": trust_html,
        "cards": cards, "brands": brand_cells, "partners": partners_html, "about": about,
-       "about_img": img("tech-inspect.webp"), "about_img2": img("family-couch.webp"),
+       "about_img": img("tech-inspect.webp", card=True), "about_img2": img("family-couch.webp", card=True),
        "faq": faq_html(SERV["home_faqs"]), "cta": cta_band(), "latest": latest}
     write_page("/", "%s | Aircon Servicing & Repair in Singapore" % NAME,
       "Aircon servicing from $50/unit, chemical wash, repairs, installation and aircon ledge bird netting across Singapore. Transparent prices — book on WhatsApp.", body)
@@ -460,7 +582,7 @@ def build_services_index():
     for s in ALL_SERVICES[:2]:
         wide += '''<article class="wide-card"><div class="wide-img">%s</div>
 <div><h3>%s</h3><p>%s</p><a class="more" href="%s">Learn More →</a></div></article>''' % (
-            img(SERVICE_IMAGES[s["slug"]]), esc(s["name"]), esc(s["short"]), service_href(s))
+            img(SERVICE_IMAGES[s["slug"]], card=True), esc(s["name"]), esc(s["short"]), service_href(s))
     cards = "".join(service_card(s, show_price=False) for s in ALL_SERVICES[2:])
     body = page_head("Our Services",
       "Professional aircon servicing and ledge netting for HDB, condos, landed and commercial spaces across Singapore.")
@@ -481,6 +603,10 @@ def service_rates_html(s):
                      '<p class="perks">%s</p>' % esc(" · ".join(PR["package_perks"])))
         out += block("Wall-Mounted — 8-Time Package", units_rows(w["general_8_time_package"], 7), "Package Price",
                      '<p class="perks">%s · Best value</p>' % esc(" · ".join(PR["package_perks"])))
+        out += ('<p class="note-line"><b>Package terms:</b> package visits cover the same '
+                'number and type of units booked; package validity and visit scheduling are '
+                'confirmed at booking on WhatsApp. Each package visit carries the same '
+                '7-day warranty against water leaking caused by insufficient cleaning.</p>')
         out += block("Cassette & Ducted", units_rows(c["general"], 7))
     elif slug == "aircon-chemical-wash-singapore":
         out += block("Wall-Mounted", units_rows(w["chemical_wash"], 7))
@@ -494,7 +620,7 @@ def service_rates_html(s):
         out += block("Cassette & Ducted", units_rows(c["steam_boost"], 7))
     elif slug == "aircon-gas-top-up-singapore":
         out += unit_table([("R22", "$%s" % o["gas_r22"]), ("R32", "$%s" % o["gas_r32"]),
-                           ("R410A", "$%s" % o["gas_r410a"])])
+                           ("R410A", "$%s" % o["gas_r410a"])], label_head="Refrigerant")
         out += ('<p class="note-line">If gas keeps dropping, a '
                 '<a href="/services/aircon-pressure-test-singapore/">pressure test</a> finds the leak first.</p>')
     elif slug == "aircon-compressor-wash-singapore":
@@ -502,6 +628,7 @@ def service_rates_html(s):
         out += unit_table([("Standalone, per unit", "$%s" % o["compressor_wash_per_unit"]),
                            ("Add-on with another service, per unit",
                             "$%s <s>u.p. $%s</s>" % (ad["addon_price"], ad["usual_price"]))])
+        out += '<p class="note-line">u.p. = usual price. Add-on price applies when booked with another service in the same visit.</p>'
     elif slug == "aircon-installation-singapore":
         out += unit_table([("Site survey & sizing", "Quote on WhatsApp"),
                            ("New system installation", "Quote on WhatsApp"),
@@ -517,7 +644,10 @@ def service_rates_html(s):
                            ("Diagnostic fee if repair proceeds", "Waived" if d["waived_if_repair_proceeds"] else "$%s" % d["amount"]),
                            ("Repair works", "Quoted before we start")])
     if s.get("warranty"):
-        out += warranty_line("%s coverage — see our warranty terms." % s["warranty"])
+        scope = WARRANTY_SCOPE.get(slug, "workmanship")
+        period = s["warranty"].replace(" days", "-day").replace(" months", "-month")
+        out += warranty_line("%s warranty covering %s. " % (period, scope) +
+                             'See our <a href="/warranty/">warranty terms</a>.')
     return out
 
 def build_service_detail(s):
@@ -542,8 +672,14 @@ def build_service_detail(s):
     body += '''<section><div class="wrap"><h2 class="left">Related Services</h2>
 <div class="grid3">%s</div></div></section>''' % rel
     body += cta_band("Book Your %s" % s["name"])
-    write_page("/services/%s/" % s["slug"], "%s Singapore | %s | %s" % (s["name"], esc(s["from_price"]), NAME),
-      "%s in Singapore, %s. %s" % (s["name"], esc(s["from_price"]), s["short"]), body)
+    write_page("/services/%s/" % s["slug"], "%s | %s | %s" % (s["name"], price_line(s), NAME),
+      "%s in Singapore, %s. %s" % (s["name"], price_line(s), s["short"]), body)
+
+def lightbox_html():
+    return ('<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" '
+            'aria-label="Image viewer"><div class="inner">'
+            '<button class="close" aria-label="Close image viewer">✕</button>'
+            '<div id="lightbox-body"></div><div class="cap" id="lightbox-cap"></div></div></div>')
 
 # ---------------- NETTING + GALLERY ----------------
 def group_buy_table():
@@ -599,12 +735,12 @@ def build_netting():
 <h2>What's Included</h2><ul class="check">%s</ul>
 <h2>How Installation Works</h2><ol class="steps-list">%s</ol>
 <h2>Before and After</h2>
-<div class="ba-pair"><figure>%s<figcaption>Before — open ledge, birds can land and nest (our work)</figcaption></figure>
-<figure>%s<figcaption>After — netting fitted, ledge closed to birds, airflow kept (our work)</figcaption></figure></div>
+<div class="ba-pair"><figure class="lb-fig" tabindex="0" role="button" aria-label="View larger image: ledge before netting">%s<figcaption>Before — open ledge, birds can land and nest (our work)</figcaption></figure>
+<figure class="lb-fig" tabindex="0" role="button" aria-label="View larger image: ledge after netting">%s<figcaption>After — netting fitted, ledge closed to birds, airflow kept (our work)</figcaption></figure></div>
 <p>See more examples in our <a href="/ledge-netting-gallery/">ledge netting gallery</a>.</p>
 <h2>Is Bird Netting Allowed in HDB and Condos?</h2>
 <ul class="check">
-<li><b>HDB:</b> netting fitted inside your own ledge, within the ledge boundary, generally does not need prior HDB approval. Keep the installation within your unit's ledge and avoid altering the facade.</li>
+<li><b>HDB:</b> rules differ between blocks, so check current HDB or Town Council guidance for your block before installation. Keep the netting within your unit's ledge boundary, avoid altering the facade, and keep any approval or guidance in writing. We can describe the proposed fitting if they ask for details.</li>
 <li><b>Condo:</b> check your MCST house rules before booking — many estates allow ledge netting, and stainless steel is a common choice for a neater finish.</li>
 <li><b>Landed:</b> netting can usually be fitted wherever the outdoor unit sits, subject to safe access.</li></ul>
 <h2>Where We Install</h2>
@@ -620,6 +756,7 @@ def build_netting():
     body += '''<section class="tight"><div class="wrap"><div class="faq-wrap">
 <h2 class="left">Read More</h2><ul class="read-more">%s</ul></div></div></section>''' % read_more
     body += cta_band("Ready to Get Your Ledge Netted?")
+    body += lightbox_html()
     write_page("/aircon-ledge-netting/", "Aircon Ledge Bird Netting Singapore | From $%s | %s" % (PR["netting_hdpe_from"], NAME),
       "HDPE and stainless steel aircon ledge netting for HDB and condo homes in Singapore, from $%s with ledge wash included." % PR["netting_hdpe_from"], body)
 
@@ -629,10 +766,10 @@ def build_gallery():
              ("pigeon-closeup.webp", "ladder-unit.webp", "representative photo")]
     ba = ""
     for i, (b, a, label) in enumerate(pairs):
-        ba += '''<div class="ba-pair"><figure><div class="art">%s</div>
+        ba += '''<div class="ba-pair"><figure class="lb-fig" tabindex="0" role="button" aria-label="View larger image: before, %s"><div class="art">%s</div>
 <figcaption>Before — %s</figcaption></figure>
-<figure><div class="art">%s</div>
-<figcaption>After — %s</figcaption></figure></div>''' % (img(b), label, img(a), label)
+<figure class="lb-fig" tabindex="0" role="button" aria-label="View larger image: after, %s"><div class="art">%s</div>
+<figcaption>After — %s</figcaption></figure></div>''' % (label, img(b), label, label, img(a), label)
     shots = [("work-netting-after.webp","Our work — ledge netting fitted"),
              ("work-netting-prism.webp","Our work — netting across a full ledge"),
              ("work-ledge-wash.webp","Our work — ledge wash in progress"),
@@ -645,8 +782,9 @@ def build_gallery():
              ("pigeon-closeup.webp","Representative photo"),
              ("residential-unit.webp","Representative photo"),
              ("ladder-unit.webp","Representative photo")]
-    figs = "".join('<figure tabindex="0"><div class="art">%s<span class="plus">+</span></div>'
-                   '<figcaption>%s</figcaption></figure>' % (img(f), esc(cap)) for f, cap in shots)
+    figs = "".join('<figure class="lb-fig" tabindex="0" role="button" '
+                   'aria-label="View larger image: %s"><div class="art">%s</div>'
+                   '<figcaption>%s</figcaption></figure>' % (esc(cap), img(f), esc(cap)) for f, cap in shots)
     without = [
       ("pigeons-ledge.webp", "Droppings build up around the outdoor unit"),
       ("pigeon-closeup.webp", "Birds return to the same roosting spot daily"),
@@ -655,8 +793,9 @@ def build_gallery():
       ("pigeons-balcony.webp", "Nesting material blocks drainage points"),
       ("pigeons-roof.webp", "Noise and odour drift into the home"),
     ]
-    wfigs = "".join('<figure tabindex="0"><div class="art">%s</div><figcaption>%s</figcaption></figure>'
-                    % (img(f), esc(c)) for f, c in without)
+    wfigs = "".join('<figure class="lb-fig" tabindex="0" role="button" '
+                    'aria-label="View larger image: %s"><div class="art">%s</div>'
+                    '<figcaption>%s</figcaption></figure>' % (esc(c), img(f), esc(c)) for f, c in without)
     body = page_head("Ledge Netting Gallery",
       "Aircon ledges, outdoor units and the pigeon problem netting solves. Send us a photo of your ledge on WhatsApp for a quote.")
     body += '''<section class="tight"><div class="wrap">
@@ -678,9 +817,7 @@ def build_gallery():
 <div class="note" style="margin-top:28px">Photos marked &ldquo;our work&rdquo; show completed jobs. The remaining photos are representative stock photos illustrating typical ledges and conditions.</div>
 </div></section>''' % (figs, wfigs)
     body += cta_band("Want Your Ledge Protected?")
-    body += '''<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><div class="inner">
-<button class="close" aria-label="Close">✕</button><div id="lightbox-body"></div>
-<div class="cap" id="lightbox-cap"></div></div></div>'''
+    body += lightbox_html()
     write_page("/ledge-netting-gallery/", "Aircon Ledge Netting Gallery | %s" % NAME,
       "See examples of aircon ledges, outdoor units and bird netting for HDB and condo homes in Singapore.", body)
 
@@ -699,56 +836,71 @@ def build_rates():
 <div class="rates-banner" id="ledge-wash"><div>
 <h2>Aircon Ledge Wash — %s/unit</h2>
 <p>Standalone ledge washing at %s per unit. Book ledge netting and the ledge wash is included in the installation.</p>
-<p class="addon-line">Add-on: Outdoor Condenser Chemical Wash <b>$%s</b> per unit <s>u.p. $%s</s></p>
+<p class="addon-line">Add-on: Outdoor Condenser Chemical Wash <b>$%s</b> per unit <s>u.p. $%s</s> (u.p. = usual price)</p>
+<p class="warranty-line"><b>Warranty:</b> 7-day warranty covering the ledge wash workmanship. See our <a href="/warranty/">warranty terms</a>.</p>
 </div><div class="rates-banner-img">%s</div></div>
+<div class="note"><b>Pricing notes:</b> Prices shown are in SGD; your final quote is confirmed on WhatsApp before work begins. If transport, parking, tax or any other charge applies to your job, it will be stated in that confirmed quote — nothing is added afterwards without your approval. The only published surcharge is the BTU surcharge on chemical overhaul for units above 17,000 BTU, shown with those tables below.</div>
 <h2 class="left">Wall-Mounted Aircon Servicing</h2>
-%s%s%s%s%s%s
+%s%s%s
+<p class="note-line"><b>Package terms:</b> package visits cover the same number and type of units booked; package validity and visit scheduling are confirmed at booking on WhatsApp. Free troubleshooting during the package period covers diagnosis of faults on the packaged units; parts and repair work are quoted before we start.</p>
+%s%s%s
 <h2 class="left">Cassette &amp; Ducted Aircon Servicing</h2>
 %s%s%s
 <h2 class="left">Gas Top-Up &amp; Pressure Test</h2>
-<div class="grid2 rates-duo"><div><h3>Gas Top-Up</h3>%s</div>
-<div><h3>Pressure Test</h3>%s</div></div>
+<div class="grid2 rates-duo"><div><h3>Gas Top-Up</h3>%s
+<p class="warranty-line"><b>Warranty:</b> 7-day warranty covering the top-up workmanship; an underlying leak is covered only if we repair it.</p></div>
+<div><h3>Pressure Test</h3>%s
+<p class="warranty-line"><b>Warranty:</b> 7-day warranty covering the test findings and any repair we carry out from them.</p></div></div>
 <h2 class="left">Bird / Ledge Netting</h2>
 %s
 <p class="note-line">Ledge wash is included with every netting installation. Standalone ledge wash: %s per unit.</p>
+<p class="warranty-line"><b>Warranty:</b> 12-month workmanship warranty on netting installation. See our <a href="/warranty/">warranty terms</a>.</p>
 <h2 class="left">Other Services</h2>
 %s
-<div class="note" style="margin-top:28px"><b>Good to know:</b> prices are starting points for standard jobs. If your unit needs parts or extra work, we explain the options and cost first, and only proceed with your approval. Same-day appointments are subject to availability.</div>
+<p class="warranty-line"><b>Warranty:</b> Outdoor condenser chemical wash — 7-day warranty covering the wash workmanship. Aircon installation — 12-month warranty covering our installation workmanship. Troubleshooting &amp; repair — 7–30-day warranty depending on repair scope, confirmed on your service report. See our <a href="/warranty/">warranty terms</a>.</p>
+<div class="note" style="margin-top:28px"><b>Good to know:</b> prices are starting points for standard jobs. If your unit needs parts or extra work, we explain the options and cost first, and only proceed with your approval. Same-day slots are subject to availability; servicing runs Mon–Sat and installation Mon–Fri plus Sat mornings, so same-day job slots are not available on Sundays (customer care still replies daily).</div>
 </div></section>''' % (
       LEDGE_WASH, LEDGE_WASH, ad["addon_price"], ad["usual_price"], img("work-ledge-wash.webp"),
       rates_section("General Servicing", "", unit_table(units_rows(w["general_1_time"], 7)),
-                    "7-day coverage against water leaking due to insufficient cleaning."),
+                    "7-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("General Servicing — 4-Time Package", "",
                     unit_table(units_rows(w["general_4_time_package"], 7), "Package Price") +
-                    '<p class="perks">%s</p>' % esc(" · ".join(PR["package_perks"]))),
+                    '<p class="perks">%s</p>' % esc(" · ".join(PR["package_perks"])),
+                    "Each package visit: 7-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("General Servicing — 8-Time Package", "",
                     unit_table(units_rows(w["general_8_time_package"], 7), "Package Price") +
-                    '<p class="perks">%s · Best value</p>' % esc(" · ".join(PR["package_perks"]))),
+                    '<p class="perks">%s · Best value</p>' % esc(" · ".join(PR["package_perks"])),
+                    "Each package visit: 7-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("Chemical Wash",
                     "A thorough clean of the coil, blower and drainage to remove dirt, mould and odour.",
                     unit_table(units_rows(w["chemical_wash"], 7)),
-                    "7-day coverage against water leaking due to insufficient cleaning."),
+                    "7-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("Steam-Boost Chemical Treatment",
                     "High-temperature steam with coil cleanser, targeting biofilm and mould standard cleaning misses.",
                     unit_table(units_rows(w["steam_boost"], 7)),
-                    "90-day coverage against water leaking due to insufficient cleaning."),
+                    "90-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("Chemical Overhaul",
                     "Full strip-down deep clean for heavily soiled units — fan coil, blower and drainage fully cleaned and reassembled.",
                     unit_table(units_rows(w["chemical_overhaul"], 4)) +
                     '<p class="note-line">Additional $%s per unit if capacity exceeds %s BTU.</p>' % (
                         PR["btu_surcharge"]["amount_per_unit"],
                         format(PR["btu_surcharge"]["threshold_btu"], ",")),
-                    "90-day coverage against water leakage due to insufficient cleaning."),
+                    "90-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("General Servicing", "", unit_table(units_rows(c["general"], 7)),
-                    "7-day coverage against water leaking due to insufficient cleaning."),
+                    "7-day warranty covering water leaking caused by insufficient cleaning."),
       rates_section("Steam-Boost Chemical Treatment", "", unit_table(units_rows(c["steam_boost"], 7)),
-                    "90-day coverage against water leaking due to insufficient cleaning."),
-      rates_section("Chemical Overhaul", "", unit_table(units_rows(c["chemical_overhaul"], 4)),
-                    "90-day coverage against water leakage due to insufficient cleaning."),
+                    "90-day warranty covering water leaking caused by insufficient cleaning."),
+      rates_section("Chemical Overhaul",
+                    "Additional $%s per unit if capacity exceeds %s BTU (chemical overhaul only)." % (
+                        PR["btu_surcharge"]["amount_per_unit"],
+                        format(PR["btu_surcharge"]["threshold_btu"], ",")),
+                    unit_table(units_rows(c["chemical_overhaul"], 4)),
+                    "90-day warranty covering water leaking caused by insufficient cleaning."),
       unit_table([("R22", "$%s" % o["gas_r22"]), ("R32", "$%s" % o["gas_r32"]),
-                  ("R410A", "$%s" % o["gas_r410a"])]),
+                  ("R410A", "$%s" % o["gas_r410a"])], label_head="Refrigerant"),
       unit_table([("%d System%s" % (i + 1, "s" if i else ""), "$%s" % v)
-                  for i, v in enumerate(PR["pressure_test_tiers"])]),
+                  for i, v in enumerate(PR["pressure_test_tiers"])] +
+                 [("5 or more systems", '<a href="%s">WhatsApp for quote</a>' % wa_link())]),
       group_buy_table(), LEDGE_WASH,
       unit_table([("Outdoor Condenser Chemical Wash", "$%s/unit" % o["compressor_wash_per_unit"]),
                   ("Condenser wash add-on (with another service)",
@@ -782,7 +934,10 @@ def build_reviews():
         inner = '''<div class="empty-state"><h3>Customer Reviews Coming Soon</h3>
 <p>We are collecting reviews from our first customers. Verified reviews will be published here exactly as customers wrote them — we do not post made-up testimonials.</p>
 <p>Used our service recently? We would love to hear how we did — message us on WhatsApp or email <a href="mailto:%s">%s</a>.</p></div>''' % (EMAIL, EMAIL)
-    body = page_head("Customer Reviews", "What Singapore homeowners say about our aircon servicing and ledge netting work.")
+    subtitle = ("What Singapore homeowners say about our aircon servicing and ledge netting work."
+                if reviews else
+                "Verified customer reviews will appear here as we collect them from our first customers.")
+    body = page_head("Customer Reviews", subtitle)
     body += '<section class="tight"><div class="wrap">%s</div></section>' % inner
     body += cta_band("Experience It Yourself")
     write_page("/testimonials/", "Customer Reviews | %s" % NAME,
@@ -812,7 +967,7 @@ def build_contact():
     call_btn = ('<a class="btn btn-outline-n" href="%s">Call %s</a>' % (tel_link(), esc(PHONE))) if PHONE_OK else ""
     body = page_head("Contact Us",
       "The fastest way to reach us is WhatsApp — send your aircon type, number of units and preferred timing, and we will confirm price and slot.")
-    body += '''<section class="tight"><div class="wrap"><div class="grid2">
+    body += '''<section class="tight"><div class="wrap"><div class="grid2 contact-grid">
 <div>
 <div class="contact-card contact-logo-card" style="margin-bottom:18px">%(logo)s</div>
 <div class="contact-card" style="margin-bottom:18px"><h3>WhatsApp</h3>
@@ -847,9 +1002,9 @@ def build_404():
     body = '''<section><div class="wrap" style="text-align:center;padding:40px 0">
 <h1>Page Not Found</h1>
 <p class="lead">The page you are looking for may have moved. Try our services, rates or blog instead.</p>
-<p><a class="btn btn-navy" href="/">Back to Home</a>
-<a class="btn btn-wa" href="%s" style="margin-left:10px">%s WhatsApp Us</a></p></div></section>''' % (wa_link(), WA_ICON)
-    write_page("/404.html", "Page Not Found | %s" % NAME, "The page you requested could not be found.", body)
+<div class="cta-row center notfound-btns"><a class="btn btn-navy" href="/">Back to Home</a>
+<a class="btn btn-wa" href="%s">%s WhatsApp Us</a></div></div></section>''' % (wa_link(), WA_ICON)
+    write_page("/404.html", "Page Not Found | %s" % NAME, "The page you requested could not be found.", body, noindex=True)
 
 # ---------------- LOCATIONS ----------------
 def area_grid(prefix, areas=None):
@@ -868,10 +1023,10 @@ def region_groups(prefix):
 def why_choose_html(area_name):
     items = [("tag", "Published Prices", "Rates are listed upfront and confirmed before we start."),
              ("clock", "Flexible Slots", "Same-day appointments subject to availability in %s." % area_name),
-             ("shield", "Warranty Cover", "Every job carries the warranty period stated on our Rates page.")]
+             ("shield", "Warranty Cover", 'Every job carries the warranty period and scope stated in our <a href="/warranty/">warranty terms</a>.')]
     return '<div class="grid3">%s</div>' % "".join(
         '<article class="card icon-card"><div class="ic">%s</div><h3>%s</h3><p>%s</p></article>'
-        % (icon(i, 40), esc(t), esc(x)) for i, t, x in items)
+        % (icon(i, 40), esc(t), x) for i, t, x in items)
 
 def location_common(a, netting=False):
     """Sub-areas, areas covered, MRT, services, why-choose-us, other areas."""
@@ -931,7 +1086,7 @@ def build_locations():
           "slug": a["slug"], "common": location_common(a, netting=False)}
         body += faq_html(faqs, "Aircon Servicing in %s — FAQs" % a["name"])
         body += cta_band("Book Aircon Servicing in %s" % a["name"])
-        write_page("/locations/%s/" % a["slug"], "Aircon Servicing %s | From $50/Unit | %s" % (a["name"], NAME),
+        write_page("/locations/%s/" % a["slug"], "Aircon Servicing in %s | From $50 | %s" % (a["name"], NAME),
           "Aircon servicing, chemical wash and repairs in %s, Singapore. General servicing from $50/unit — book on WhatsApp." % a["name"], body)
 
         faqs_n = [{"q": f["q"].replace("{area}", a["name"]), "a": f["a"].replace("{area}", a["name"])}
@@ -955,7 +1110,7 @@ def build_locations():
         body += faq_html(faqs_n, "Ledge Netting in %s — FAQs" % a["name"])
         body += cta_band("Protect Your %s Ledge" % a["name"])
         write_page("/aircon-ledge-netting/locations/%s/" % a["slug"],
-          "Aircon Ledge Netting %s | From $%s | %s" % (a["name"], PR["netting_hdpe_from"], NAME),
+          "Ledge Netting in %s | From $%s | %s" % (a["name"], PR["netting_hdpe_from"], NAME),
           "Bird-proof aircon ledge netting in %s, Singapore. HDPE from $%s with ledge wash included." % (a["name"], PR["netting_hdpe_from"]), body)
 
 # ---------------- BLOG ----------------
@@ -970,13 +1125,13 @@ def blog_price_table():
     return unit_table(rows)
 
 def build_blog():
-    pills = '<button class="pill active" data-cat="All">All</button>' + "".join(
-        '<button class="pill" data-cat="%s">%s</button>' % (esc(c), esc(c)) for c in CATS)
+    pills = '<button class="pill active" data-cat="All" aria-pressed="true">All</button>' + "".join(
+        '<button class="pill" data-cat="%s" aria-pressed="false">%s</button>' % (esc(c), esc(c)) for c in CATS)
     cards = "".join(post_card(a) for a in ARTICLES)
     body = page_head("Blog & Guides",
       "Practical guides on aircon care, servicing costs and keeping pigeons off your ledge, written for Singapore homeowners.")
     body += '''<section class="tight"><div class="wrap"><div class="pills">%s</div>
-<p id="post-count" class="muted" style="font-weight:600">%d articles</p>
+<p id="post-count" class="muted" style="font-weight:600" aria-live="polite">%d articles</p>
 <div class="grid3" id="post-list">%s</div>
 <div class="pager"><button id="pg-prev">← Prev</button><span id="pg-info"></span><button id="pg-next">Next →</button></div>
 </div></section>''' % (pills, len(ARTICLES), cards)
@@ -1003,8 +1158,12 @@ def build_blog():
         if len(related) < 3:
             related += [x for x in ARTICLES if x not in related and x["slug"] != a["slug"]][:3 - len(related)]
         schema = {"@context":"https://schema.org","@type":"Article","headline":a["title"],
-          "datePublished":a["date"],"author":{"@type":"Organization","name":NAME},
-          "publisher":{"@type":"Organization","name":NAME}}
+          "image":"https://%s/assets/images/%s" % (DOMAIN, article_image(a)),
+          "datePublished":a["date"],"dateModified":a["date"],
+          "mainEntityOfPage":{"@type":"WebPage","@id":"https://%s/post/%s/" % (DOMAIN, a["slug"])},
+          "author":{"@type":"Organization","name":NAME},
+          "publisher":{"@type":"Organization","name":NAME,
+                       "logo":{"@type":"ImageObject","url":"https://%s/assets/logo.png" % DOMAIN}}}
         quick = ('<div class="callout quick"><b>Quick Answer</b><p>%s</p></div>' % esc(a["quick_answer"])) \
                 if a.get("quick_answer") else ""
         facts = ""
@@ -1045,7 +1204,8 @@ def build_blog():
             prev_html, next_html, "".join(post_card(x, with_image=True) for x in related))
         body += cta_band("Questions About Your Aircon or Ledge?")
         write_page("/post/%s/" % a["slug"], "%s | %s" % (a["title"], NAME), a["excerpt"], body,
-          '<script type="application/ld+json">%s</script>' % json.dumps(schema))
+          '<script type="application/ld+json">%s</script>' % json.dumps(schema),
+          og_type="article", published=a["date"], lastmod=a["date"])
 
 # ---------------- ASSETS / SEO FILES / MAIN ----------------
 OLD_AREA_SLUGS = {"downtown": "downtown-core-marina-bay-outram",
@@ -1061,23 +1221,47 @@ def build_assets():
     shutil.copy(os.path.join(ROOT, "src/app.js"), os.path.join(assets, "app.js"))
     img_src = os.path.join(ROOT, "assets", "images")
     img_dst = os.path.join(assets, "images"); os.makedirs(img_dst, exist_ok=True)
-    for fn in sorted(os.listdir(img_src)):
-        if fn.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
-            shutil.copy(os.path.join(img_src, fn), os.path.join(img_dst, fn))
-    for fn in ["logo.png", "logo.webp", "favicon.png", "apple-touch-icon.png", "og-image.png"]:
+    # Only images actually referenced by a page are published; unused source
+    # photos stay in the repo but out of dist/.
+    for fn in sorted(USED_IMAGES):
+        shutil.copy(os.path.join(img_src, fn), os.path.join(img_dst, fn))
+    for fn in ["logo.png", "logo-small.png", "logo-small.webp",
+               "favicon.png", "apple-touch-icon.png", "og-image.png"]:
         shutil.copy(os.path.join(ROOT, "assets", fn), os.path.join(assets, fn))
-    urls = [u for u in PAGES if not u.endswith("404.html")]
+    urls = [(u, lm) for u, lm in PAGES if not u.endswith("404.html")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        sm.append("<url><loc>https://%s%s</loc></url>" % (DOMAIN, u))
+    for u, lm in urls:
+        sm.append("<url><loc>https://%s%s</loc><lastmod>%s</lastmod></url>" % (DOMAIN, u, lm))
     sm.append("</urlset>")
     open(os.path.join(DIST, "sitemap.xml"), "w").write("\n".join(sm))
     open(os.path.join(DIST, "robots.txt"), "w").write(
       "User-agent: *\nAllow: /\n\nSitemap: https://%s/sitemap.xml\n" % DOMAIN)
+    # Cache: HTML revalidates; versioned CSS/JS immutable; images/logo/favicon
+    # 30 days (filenames are not versioned, so a replaced photo must not be
+    # pinned for a year). CSP allows Google Fonts + Maps embed + the small
+    # inline 'js' class script; everything else is same-origin.
     open(os.path.join(DIST, "_headers"), "w").write(
-      "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-      "  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+      "/*\n"
+      "  X-Content-Type-Options: nosniff\n"
+      "  Referrer-Policy: strict-origin-when-cross-origin\n"
+      "  X-Frame-Options: SAMEORIGIN\n"
+      "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()\n"
+      "  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; "
+      "frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https:; "
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+      "font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; "
+      "frame-src https://www.google.com https://maps.google.com; connect-src 'self'\n"
+      "  Cache-Control: public, max-age=0, must-revalidate\n"
+      "/assets/style.css\n  Cache-Control: public, max-age=31536000, immutable\n"
+      "/assets/app.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+      "/assets/images/*\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/logo.png\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/logo-small.png\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/logo-small.webp\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/favicon.png\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/apple-touch-icon.png\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/og-image.png\n  Cache-Control: public, max-age=2592000\n")
     redirects = ["/gallery /ledge-netting-gallery/ 301", "/gallery/ /ledge-netting-gallery/ 301",
                  "/reviews /testimonials/ 301", "/reviews/ /testimonials/ 301",
                  "/service-areas /locations/ 301", "/service-areas/ /locations/ 301"]

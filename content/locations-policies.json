@@ -742,7 +742,7 @@
     },
     {
       "q": "How often should I service my aircon in {area}?",
-      "a": "For most homes in {area}, general servicing every three to six months is a sensible starting point, depending on daily usage, dust levels and whether pets or young children are at home. Units used overnight every day usually benefit from the shorter interval."
+      "a": "For most homes in {area}: for daily use, service every three to four months; for occasional use, about twice a year. Dust levels and pets or young children at home can shorten the interval."
     },
     {
       "q": "What should I prepare before the technician arrives in {area}?",
@@ -784,7 +784,7 @@
     },
     {
       "q": "Can you wash my aircon ledge in {area} without installing netting?",
-      "a": "Yes, a standalone ledge wash in {area} is $150 per unit. If you go ahead with a netting installation instead, the ledge wash is included as part of that installation, so you do not need to book it separately."
+      "a": "Yes, a standalone ledge wash in {area} is {ledge_wash} per unit. If you go ahead with a netting installation instead, the ledge wash is included as part of that installation, so you do not need to book it separately."
     }
   ],
   "policies": {
@@ -903,17 +903,19 @@
             "Each period runs from the date the work was completed:"
           ],
           "list": [
-            "General servicing — 7 days",
-            "Chemical cleaning (chemical wash) — 7 days",
-            "Chemical overhaul — 90 days",
-            "Steam-Boost chemical treatment — 90 days",
-            "Gas top-up — 7 days",
-            "Repair works — 7 to 30 days, depending on the scope of the repair (confirmed on your service report)",
-            "New aircon installation (our installation workmanship) — 12 months",
+            "General servicing — 7 days (water leaking caused by insufficient cleaning)",
+            "General servicing packages — each package visit carries the same 7-day cover as general servicing",
+            "Chemical wash — 7 days (water leaking caused by insufficient cleaning)",
+            "Chemical overhaul — 90 days (water leaking caused by insufficient cleaning)",
+            "Steam-Boost chemical treatment — 90 days (water leaking caused by insufficient cleaning)",
+            "Gas top-up — 7 days (top-up workmanship; an underlying leak is covered only if we repair it)",
+            "Outdoor condenser chemical wash — 7 days (wash workmanship)",
+            "Pressure test — 7 days (test findings and any repair we carry out from them)",
+            "Troubleshooting & repair — 7 to 30 days depending on repair scope, confirmed on your service report",
+            "New aircon installation — 12 months (our installation workmanship)",
             "Brand new aircon units — compressor covered for 5 years and parts for 1 year, under the manufacturer's terms",
-            "Pressure test — 7 days",
-            "Aircon ledge cleaning — 7 days",
-            "Aircon ledge netting installation — 12 months"
+            "Aircon ledge wash — 7 days (wash workmanship)",
+            "Aircon ledge netting installation — 12 months (installation workmanship)"
           ]
         },
         {
