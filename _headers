@@ -13,9 +13,9 @@
   Cache-Control: public, max-age=2592000
 /assets/logo.png
   Cache-Control: public, max-age=2592000
-/assets/logo-small.png
+/assets/logo.png
   Cache-Control: public, max-age=2592000
-/assets/logo-small.webp
+/assets/logo.webp
   Cache-Control: public, max-age=2592000
 /assets/favicon.png
   Cache-Control: public, max-age=2592000

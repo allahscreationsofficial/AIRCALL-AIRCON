@@ -9,6 +9,7 @@ service icons are original inline SVG drawn for this project.
 import json, os, re, shutil, html, datetime
 from urllib.parse import quote
 
+USE_CARD_VARIANTS = False  # TEMP 2026-12-23: QC variant images not uploaded yet; set True after upload
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 CFG = json.load(open(os.path.join(ROOT, "site-config.json"), encoding="utf-8"))
@@ -35,7 +36,7 @@ def img(file, cls="photo", eager=False, card=False):
     m = IMAGES[file]
     USED_IMAGES.add(file)
     srcset = ""
-    if card:
+    if card and USE_CARD_VARIANTS:
         base = file[:-len(".webp")] if file.endswith(".webp") else file
         variants = []
         for w in (480, 800):
@@ -72,8 +73,8 @@ WA_ICON_SM = WA_ICON.replace('width="18" height="18"', 'width="16" height="16"')
 WA_ICON_BIG = WA_ICON.replace('width="18" height="18"', 'width="27" height="27"')
 
 def logo_img(cls="logo-img"):
-    return ('<picture><source srcset="/assets/logo-small.webp" type="image/webp">'
-      '<img class="%s" src="/assets/logo-small.png" alt="Aircall Aircon" width="272" height="168"></picture>') % cls
+    return ('<picture><source srcset="/assets/logo.webp" type="image/webp">'
+      '<img class="%s" src="/assets/logo.png" alt="Aircall Aircon" width="272" height="168"></picture>') % cls
 
 def logo_svg(light=False):
     """Compact one-line wordmark (~150x28 rendered, small in header)."""
@@ -1257,8 +1258,8 @@ def build_assets():
       "/assets/app.js\n  Cache-Control: public, max-age=31536000, immutable\n"
       "/assets/images/*\n  Cache-Control: public, max-age=2592000\n"
       "/assets/logo.png\n  Cache-Control: public, max-age=2592000\n"
-      "/assets/logo-small.png\n  Cache-Control: public, max-age=2592000\n"
-      "/assets/logo-small.webp\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/logo.png\n  Cache-Control: public, max-age=2592000\n"
+      "/assets/logo.webp\n  Cache-Control: public, max-age=2592000\n"
       "/assets/favicon.png\n  Cache-Control: public, max-age=2592000\n"
       "/assets/apple-touch-icon.png\n  Cache-Control: public, max-age=2592000\n"
       "/assets/og-image.png\n  Cache-Control: public, max-age=2592000\n")
